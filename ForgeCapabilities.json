@@ -52,6 +52,13 @@
       "minimumVersion": "1.0.0",
       "required": true,
       "detail": "Runtime sample controls."
+    },
+    {
+      "id": "com.geurts.gameforge.multiplayerprayers.steam",
+      "kind": "package",
+      "minimumVersion": "0.2.0",
+      "required": false,
+      "detail": "Separate optional dependency-ordered native transport lifetime, required only for Steam P2P."
     }
   ],
   "features": [

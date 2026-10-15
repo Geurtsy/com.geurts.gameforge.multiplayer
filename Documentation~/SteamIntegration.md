@@ -19,6 +19,12 @@ Tested Steamworks.NET Git package source:
 
     https://github.com/rlabrecque/Steamworks.NET.git?path=/com.rlabrecque.steamworks.net#c21a8f0e31c56ae8707130967faf491f7dd7c0d8
 
+Install the optional lifetime integration from the same reviewed repository commit:
+
+    https://github.com/Geurtsy/com.geurts.gameforge.multiplayerprayers.git?path=/Integrations~/Steam#<same_reviewed_commit>
+
+This separate God owner depends on both multiplayer and Steam. It closes transport sockets/callbacks before God stops either owner, while the base multiplayer brick still requires only God. Enable it in God before Steam Host/Join. Dependency-order tests cover deliberate stop/restart; the existing Steam 0.3.0 owner's internal callback-pump failure cleanup still needs real-native fault acceptance and native-owner cooperation before release.
+
 ## Deliberate native setup
 
 1. Install/configure the optional Steam brick through its supported workflow. It owns the only initialization, callback pump and shutdown. Keep native services off for ordinary local development.

@@ -249,7 +249,7 @@ namespace Geurts.GameForge.MultiplayerPrayers
             }
             _steamLifetime?.Dispose(); _steamLifetime = null;
             _diagnosticsRegistration?.Dispose(); _diagnosticsRegistration = null;
-            _admissions.Clear(); _latency.Clear(); State = COOP_SESSION_STATE.DISPOSED; Result = "Multiplayer brick stopped.";
+            _admissions.Clear(); _latency.Clear(); State = COOP_SESSION_STATE.DISPOSED; Result = string.IsNullOrEmpty(CleanupFailure) ? "Multiplayer brick stopped." : "Multiplayer stopped with " + CleanupFailure;
         }
     }
 }

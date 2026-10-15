@@ -7,6 +7,7 @@ using FishNet.Managing;
 using Geurts.GameForge.God;
 using Geurts.GameForge.MultiplayerPrayers;
 using UnityEngine;
+using UnityEngine.SceneManagement;
 
 namespace Geurts.GameForge.MultiplayerPrayers.Validation
 {
@@ -18,7 +19,7 @@ namespace Geurts.GameForge.MultiplayerPrayers.Validation
         [Serializable] private sealed class Position { public int owner; public float x, z; }
         [Serializable] private sealed class Receipt
         {
-            public bool success, hostAuthority, bootstrapOwned, cleanup, wasConnected, predictedLocally, captured;
+            public bool success, hostAuthority, bootstrapOwned, bootstrapRetained, cleanup, wasConnected, predictedLocally, captured;
             public string role, state, result, error = "", unityVersion, transport = "Tugboat";
             public int maximumPlayers, maximumObserved, reconciliations, rttSamples, maximumPacketBytes;
             public double rttP95, rttVariationP95, firstLocalResponseMilliseconds = -1, seconds, receivedBytes, receivedPackets;
@@ -35,6 +36,8 @@ namespace Geurts.GameForge.MultiplayerPrayers.Validation
         private bool _expectFailure, _inputSent, _reconnect, _reconnected;
         private Vector3 _inputPosition;
         private CoopPredictedPawn _owner;
+        private AsyncOperation _contentOperation;
+        private int _contentPhase;
 
         private void Start()
         {
@@ -71,6 +74,12 @@ namespace Geurts.GameForge.MultiplayerPrayers.Validation
             }
             if (_phase == 1)
             {
+                if (elapsed > 6 && _contentPhase == 0 && _session.IsConnected)
+                { _contentOperation = SceneManager.UnloadSceneAsync("SCN_DevPlayground"); _contentPhase = 1; }
+                if (_contentPhase == 1 && (_contentOperation == null || _contentOperation.isDone))
+                { _contentOperation = SceneManager.LoadSceneAsync("Assets/_Project/Scenes/Test/SCN_DevPlayground.unity", LoadSceneMode.Additive); _contentPhase = 2; }
+                if (_contentPhase == 2 && _contentOperation.isDone)
+                { SceneManager.SetActiveScene(SceneManager.GetSceneByName("SCN_DevPlayground")); _receipt.bootstrapRetained = _session.Manager.gameObject.scene.name == "SCN_BigBang" && _session.IsConnected; _contentPhase = 3; }
                 _receipt.wasConnected |= _session.IsConnected; _receipt.maximumPlayers = Math.Max(_receipt.maximumPlayers, _session.AdmittedPlayers);
                 int observed = _session.Manager.ClientManager.Objects.Spawned.Count; _receipt.maximumObserved = Math.Max(_receipt.maximumObserved, observed);
                 if (!_owner || !_owner.IsOwner)
@@ -91,7 +100,7 @@ namespace Geurts.GameForge.MultiplayerPrayers.Validation
                 {
                     if (!_receipt.captured) Capture(elapsed);
                     _receipt.success = _expectFailure ? _session.State == COOP_SESSION_STATE.FAILED : _receipt.wasConnected && _receipt.maximumObserved >= _expected &&
-                        _receipt.predictedLocally && (_role == "host" || _receipt.reconciliations > 0) && (_role != "host" || _receipt.maximumPlayers >= _expected);
+                        _receipt.predictedLocally && _receipt.bootstrapRetained && (_role == "host" || _receipt.reconciliations > 0) && (_role != "host" || _receipt.maximumPlayers >= _expected);
                     _session.Leave(); _phase = 2; _cleanupAt = elapsed + .5;
                 }
             }
@@ -101,7 +110,9 @@ namespace Geurts.GameForge.MultiplayerPrayers.Validation
             }
             if (_phase == 3 && elapsed >= _cleanupAt)
             {
-                _receipt.cleanup = NetworkManager.Instances.Count == 0; _receipt.success &= _receipt.cleanup; Finish(_receipt.success);
+                _receipt.cleanup = NetworkManager.Instances.Count == 0 && string.IsNullOrEmpty(_session.CleanupFailure) && ForgeDiagnostics.Network == null;
+                if (!string.IsNullOrEmpty(_session.CleanupFailure)) _receipt.error = _session.CleanupFailure;
+                _receipt.success &= _receipt.cleanup; Finish(_receipt.success);
             }
         }
         private void Capture(double elapsed)

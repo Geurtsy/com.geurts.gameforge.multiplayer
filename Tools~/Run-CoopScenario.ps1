@@ -1,7 +1,7 @@
 param(
     [string]$ProjectRoot = 'C:\Dev\MP2',
     [ValidateRange(2,8)][int]$Players = 2,
-    [ValidateSet('Baseline','Adverse','Rejoin','Mismatch','Capacity','HostLoss','SteamGate')][string]$Scenario = 'Baseline',
+    [ValidateSet('Baseline','Adverse','Rejoin','Mismatch','Capacity','HostLoss','HostCrash','SteamGate')][string]$Scenario = 'Baseline',
     [int]$DurationSeconds = 24,
     [int]$Port = 17770
 )
@@ -33,25 +33,33 @@ else {
     Start-CoopProbe 'host' 0 $false $taskHostCapture $false
     Start-Sleep -Seconds 2
     for ($taskIndex=1; $taskIndex -lt $Players; $taskIndex++) {
-        Start-CoopProbe 'client' $taskIndex ($Scenario -eq 'HostLoss') $taskCapture ($Scenario -eq 'Rejoin' -and $taskIndex -eq 1)
+        Start-CoopProbe 'client' $taskIndex ($Scenario -in @('HostLoss','HostCrash')) $taskCapture ($Scenario -eq 'Rejoin' -and $taskIndex -eq 1)
     }
     if ($Scenario -eq 'Mismatch') { Start-CoopProbe 'mismatch' $Players $true $taskCapture $false }
     if ($Scenario -eq 'Capacity') { Start-Sleep -Seconds 3; Start-CoopProbe 'client' $Players $true $taskCapture $false }
 }
 $taskDeadline = [DateTime]::UtcNow.AddSeconds($DurationSeconds + 120)
+$taskCrashAt = [DateTime]::UtcNow.AddSeconds(8)
+$taskCrashed = $false
 while (@($taskProcesses | Where-Object { -not $_.Process.HasExited }).Count -gt 0) {
+    if ($Scenario -eq 'HostCrash' -and -not $taskCrashed -and [DateTime]::UtcNow -ge $taskCrashAt) {
+        if ($taskProcesses[0].Process.HasExited) { throw 'Host exited before the explicit crash simulation.' }
+        $taskProcesses[0].Process.Kill(); $taskCrashed=$true
+    }
     if ([DateTime]::UtcNow -gt $taskDeadline) { throw ('Owned probe did not exit in its bounded interval. Inspect ' + $taskRoot) }
     Start-Sleep -Milliseconds 500
 }
 $taskRecords = @()
 foreach ($taskItem in $taskProcesses) {
+    if ($Scenario -eq 'HostCrash' -and $taskItem.Index -eq 0) { continue }
     if (-not (Test-Path -LiteralPath $taskItem.Output)) { throw ('Missing process receipt: ' + $taskItem.Output) }
     $taskRecord = Get-Content -LiteralPath $taskItem.Output -Raw | ConvertFrom-Json
     $taskRecords += $taskRecord
     if ($taskItem.Process.ExitCode -ne 0 -or -not $taskRecord.success) { throw ('Probe failed: ' + $taskItem.Output + '; exit ' + $taskItem.Process.ExitCode + '; ' + $taskRecord.error) }
+    if ($Scenario -in @('HostLoss','HostCrash') -and $taskItem.Role -eq 'client' -and (-not $taskRecord.wasConnected -or $taskRecord.state -ne 'FAILED')) { throw 'Host-loss client must first connect and then observe an explicit failed session.' }
 }
 $taskMaximumPositionError = 0.0
-if ($Scenario -notin @('SteamGate','HostLoss','Rejoin')) {
+if ($Scenario -notin @('SteamGate','HostLoss','HostCrash','Rejoin')) {
     $taskHost = $taskRecords[0]
     foreach ($taskRecord in $taskRecords | Where-Object { $_.wasConnected -and $_.role -ne 'host' }) {
         foreach ($taskPosition in $taskHost.positions) {
