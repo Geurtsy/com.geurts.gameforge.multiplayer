@@ -19,9 +19,9 @@ namespace Geurts.GameForge.MultiplayerPrayers
     {
         [ForgeSection("Network profile"), BoxGroup("Network profile/Values", false), SerializeField, Tooltip("Selected local or Steam P2P transport. Steam requires the optional Steam brick's ready native session.")]
         private COOP_TRANSPORT _transport;
-        [ForgeSection("Network profile"), BoxGroup("Network profile/Values", false), SerializeField, Tooltip("Inactive root prefab with one NetworkManager, persistence disabled before Awake, and automatic headless hosting disabled.")]
+        [ForgeSection("Network profile"), BoxGroup("Network profile/Values", false), Required, SerializeField, Tooltip("Inactive root prefab with one NetworkManager, persistence disabled before Awake, and automatic headless hosting disabled.")]
         private NetworkManager _managerPrefab;
-        [ForgeSection("Network profile"), BoxGroup("Network profile/Values", false), SerializeField, Tooltip("Predicted plane-movement example registered in the manager's explicit spawnable collection. Replace through a new compatible profile when adding game-specific behavior.")]
+        [ForgeSection("Network profile"), BoxGroup("Network profile/Values", false), Required, SerializeField, Tooltip("Predicted plane-movement example registered in the manager's explicit spawnable collection. Replace through a new compatible profile when adding game-specific behavior.")]
         private CoopPredictedPawn _playerPrefab;
         [ForgeSection("Network profile"), BoxGroup("Network profile/Values", false), SerializeField, Tooltip("Explicit lower_snake_case gameplay compatibility identity. Change it when game rules or replicated content change.")]
         private string _compatibilityId = "coop_plane_v1";
@@ -37,13 +37,14 @@ namespace Geurts.GameForge.MultiplayerPrayers
             if (!Enum.IsDefined(typeof(COOP_TRANSPORT), _transport)) return "Select a supported transport.";
             if (!_managerPrefab || !_playerPrefab) return "Create and assign a network root and predicted pawn using Multiplayer Prayers Setup.";
             if (_managerPrefab.gameObject.activeSelf || _managerPrefab.transform.parent) return "The manager prefab must be an inactive root.";
+            if (!_managerPrefab.enabled || _managerPrefab.GetComponentsInChildren<NetworkManager>(true).Length != 1) return "Keep exactly one enabled NetworkManager component on the inactive root.";
             if (JsonUtility.FromJson<ManagerPolicy>(JsonUtility.ToJson(_managerPrefab))._dontDestroyOnLoad)
                 return "Disable FishNet Dont Destroy On Load on the prefab before activation.";
             var server = _managerPrefab.GetComponent<FishNet.Managing.Server.ServerManager>();
             if (!server || server.GetStartOnHeadless()) return "Disable automatic headless hosting on the authored ServerManager.";
             var transport = _managerPrefab.GetComponent<FishNet.Managing.Transporting.TransportManager>();
             var transports = _managerPrefab.GetComponentsInChildren<Transport>(true);
-            if (!transport || transports.Length != 1 || transport.Transport != transports[0]) return "Assign exactly one root transport to TransportManager.";
+            if (!transport || transports.Length != 1 || transport.Transport != transports[0] || transports[0].gameObject != _managerPrefab.gameObject) return "Assign exactly one root transport to TransportManager.";
             if (_transport == COOP_TRANSPORT.LOCAL_TUGBOAT && !(transport.Transport is Tugboat)) return "Local profile requires Tugboat.";
             if (_transport == COOP_TRANSPORT.STEAM_P2P && (transport.Transport.GetType().FullName != "FishySteamworks.FishySteamworks" ||
                 !JsonUtility.FromJson<SteamPolicy>(JsonUtility.ToJson(transport.Transport))._peerToPeer)) return "Steam profile requires FishySteamworks with Peer To Peer enabled.";

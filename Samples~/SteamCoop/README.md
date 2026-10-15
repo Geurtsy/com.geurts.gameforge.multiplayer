@@ -1,7 +1,7 @@
-# Steam co-op test recipe
+# Steam co-op example — 0.2.0
 
-Version 0.1.0. Human implementation/acceptance recipe; native integration is pending.
+Follow Documentation~/SteamIntegration.md for the exact unmodified FishySteamworks import layout and Steamworks.NET pin. Preserve provenance/licences and use the existing Steam brick's native owner. Never import a second SteamManager.
 
-After a compatible adapter exists, deliberately configure the existing Steam native owner and FishySteamworks peer-to-peer transport. Use distinct accounts on separate devices. One host executable runs both server and local client. Join remote clients using the supported authenticated session flow; a raw Steam ID alone is not gameplay authorization.
+Create Steam P2P assets, place the Steam Session Controls prefab in retained bootstrap, then Host only after the Steam owner reports READY. Join by host SteamID64 from a distinct account on another device. The same prediction and host authority apply.
 
-Record real devices, roles, dependency commits, AppID context, backend, network conditions, relay observations, performance and cleanup. Keep credentials and tickets out of diagnostics. Compare against local Tugboat evidence without claiming equivalence. Follow Documentation~/SteamIntegration.md.
+Compiling the transport and testing native-off rejection do not establish actual relay latency or account policy. Native acceptance remains separate. Lobby/invites, ticket authentication and migration are not implemented.

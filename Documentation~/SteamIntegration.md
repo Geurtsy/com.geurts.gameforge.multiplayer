@@ -1,25 +1,33 @@
-# Steam integration boundary
+# Steam integration — 0.2.0
 
-Package version: 0.1.0. No native Steam networking is implemented or certified by this preparation candidate.
+## Help and dependency profile
 
-Selected stack: FishNet client-host, FishySteamworks transport through Steamworks.NET. Local development uses Tugboat and keeps native Steam inactive. The existing Steam brick owns initialization, one main-thread callback pump, platform identity and shutdown. Reuse its successfully owned session; never import the vendor SteamManager example as a second owner.
+Steam P2P uses FishySteamworks through Steamworks.NET and the existing Steam brick's native session. Both transports share Host / Join / Leave and host-authoritative prediction. Actual Steam routing requires deliberately configured separate native testing.
 
-Inspected external sources:
+| Dependency | Immutable source | Declared version |
+|---|---|---|
+| FishNet tag 4.7.3, Assets/FishNet | 73f30cf2425dc808a4f463f0a233d386010810b3 | Package/runtime 4.7.2 |
+| FishySteamworks tag 4.1.1, FishNet/Plugins/FishySteamworks | 21e858249249e2c322365fe9fefbe865f290b0d9 | Nested package 4.1.1; root package 4.1.0 |
+| Steamworks.NET | c21a8f0e31c56ae8707130967faf491f7dd7c0d8 | 2025.164.1 / SDK 1.64 |
+| Optional existing Steam brick | God-neutral platform capabilities | Steam 0.3.0 |
 
-| Source | Inspected commit | Declared package version | Status |
-|---|---|---|---|
-| FishNet tag 4.7.3 | `73f30cf2425dc808a4f463f0a233d386010810b3` | 4.7.2 | Source inspected; compatibility unverified. |
-| FishySteamworks tag 4.1.1 | `21e858249249e2c322365fe9fefbe865f290b0d9` | 4.1.0 | Source inspected; compatibility unverified. |
-| Existing Steam owner's Steamworks.NET profile | `c21a8f0e31c56ae8707130967faf491f7dd7c0d8` | 2025.164.1 / SDK 1.64 | Existing owner's recorded profile; this networking cohort remains unverified. |
+Acquire external sources manually and preserve licences/provenance. This repository redistributes none of them. FishNet remains an unmodified external add-on dependency.
 
-Do not convert these observations into a dependency compatibility claim. FishySteamworks' inspected source has no asmdef; confirm its supported import/assembly layout before choosing a separately compiled adapter. Preserve vendor source and licence notices. FishNet is an external dependency/add-on target, not code to copy into a competing networking implementation. No vendor code or licensed libraries are distributed in this candidate.
+The inspected FishySteamworks folder has no asmdef. The validation layout imports the unmodified transport folder under Assets/Plugins/FishySteamworks, where Assembly-CSharp automatically references FishNet.Runtime and Steamworks.NET. If an enclosing project asmdef exists, explicitly reference those assemblies there. A Git UPM installation of asmdef-free source alone is not the tested compiled transport layout. Do not import its example SteamManager unitypackage. Do not set FISHYSTEAMWORKS, which excludes the inspected implementation.
 
-For explicit Steam testing, require the existing native owner to report real readiness before transport service access. Relay initialization by a transport does not create gameplay authority. Lobby membership, an observed Steam ID or a connected socket is not authorization to mutate game state. Validate session membership, authenticated identities, ownership, payload limits, request rates and current server state.
+Tested Steamworks.NET Git package source:
 
-Transport peer-to-peer routing is compatible with host-server gameplay authority. Host upload and simulation remain limiting resources. Steam relay may improve some routes and is a connectivity/privacy mechanism; it cannot guarantee a particular RTT.
+    https://github.com/rlabrecque/Steamworks.NET.git?path=/com.rlabrecque.steamworks.net#c21a8f0e31c56ae8707130967faf491f7dd7c0d8
 
-Use separate devices with distinct Steam accounts for real Steam host/client testing, as [FishySteamworks documents](https://github.com/FirstGearGames/FishySteamworks). Two builds on one device with one account do not establish this path. One executable containing the host server and its local client is supported by the selected topology. Tugboat localhost results remain separate evidence.
+## Deliberate native setup
 
-AppID 480 remains a development sample, never this game's identity. Customer Steam launch/overlay, account admission, relay routes, invites/lobbies, depot delivery and clean-machine acceptance require their actual configured context. This package creates no AppID file, credentials, partner settings, uploads or store configuration.
+1. Install/configure the optional Steam brick through its supported workflow. It owns the only initialization, callback pump and shutdown. Keep native services off for ordinary local development.
+2. Setup > Create Steam P2P assets discovers the installed transport and enables P2P on the inactive prefab. It creates the same example/control assets under the separate Steam folder and initializes no native session.
+3. Assign the Steam Session Controls profile in retained bootstrap. Enter the deliberately configured Steam launch context and verify the native owner reports READY and NativeSessionReady.
+4. Host on one device and Join its exact SteamID64 from another account/device. The host's local client uses the owner's cached identity. Missing/stopped ownership fails closed. Multiplayer never shuts down another brick's Steam session.
 
-On failed start, disconnect, module disable, host loss, domain reload and process exit, release owned connections, callback tokens and work. Disabling multiplayer must not shut down a Steam session owned by another brick. Keep the manager in retained SCN_BigBang, and preserve bootstrap during additive content transitions.
+Use distinct accounts on separate devices as [upstream documents](https://github.com/FirstGearGames/FishySteamworks). A single client-host executable is supported; two independent builds with one local Steam account are not a substitute. Steam peer routing does not distribute gameplay authority.
+
+No ticket validation, entitlement policy, private lobby membership, discovery or invite flow is implemented. A compatible connected peer is not proof of game authorization. No AppID file, credentials, store settings or depot uploads are created. AppID 480 remains development-only.
+
+Native host/join, relay behavior, callback cooperation on actual Steam loss, account policy, overlay and customer distribution are separate acceptance gates. Local Tugboat, compiled prefabs and native-off rejection cannot pass them.

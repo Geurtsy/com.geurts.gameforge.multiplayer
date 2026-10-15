@@ -2,7 +2,9 @@ param(
     [string]$ProjectRoot = 'C:\Dev\MPT',
     [string]$PackageRoot = (Split-Path -Parent $PSScriptRoot),
     [string]$VendorProject = 'C:\Dev\SRP',
-    [string]$MinimumProject = 'C:\Dev\SR'
+    [string]$MinimumProject = 'C:\Dev\SR',
+    [string]$FishNetRoot = 'C:\Dev\MPN',
+    [string]$FishySteamworksRoot = 'C:\Dev\MPF'
 )
 $ErrorActionPreference = 'Stop'
 $taskTarget = [IO.Path]::GetFullPath($ProjectRoot)
@@ -29,6 +31,13 @@ foreach ($taskProperty in $taskOriginal.dependencies.PSObject.Properties) {
 }
 $taskDependencies['com.geurts.gameforge.god'] = 'git+file:///C:/Dev/SRS/God#5e1c38f0be577c68bb4e49b0e872440d5015ac81'
 $taskDependencies['com.geurts.gameforge.multiplayerprayers'] = 'git+file:///' + ([IO.Path]::GetFullPath($PackageRoot) -replace '\\','/') + '#' + $taskCandidate
+$taskDependencies['com.firstgeargames.fishnet'] = 'git+file:///' + ([IO.Path]::GetFullPath($FishNetRoot) -replace '\\','/') + '?path=/Assets/FishNet#73f30cf2425dc808a4f463f0a233d386010810b3'
+$taskFishyTransport = Join-Path $FishySteamworksRoot 'FishNet\Plugins\FishySteamworks'
+if (-not (Test-Path -LiteralPath $taskFishyTransport)) { throw 'Acquire the pinned unmodified FishySteamworks source before creating the networking fixture.' }
+$taskFishyCommit = (git -C $FishySteamworksRoot rev-parse HEAD).Trim()
+if ($taskFishyCommit -ne '21e858249249e2c322365fe9fefbe865f290b0d9' -or @(git -C $FishySteamworksRoot status --porcelain).Count) { throw 'FishySteamworks fixture source must be the clean inspected pin.' }
+Copy-Item -LiteralPath $taskFishyTransport -Destination (Join-Path $taskTarget 'Assets\Plugins\FishySteamworks') -Recurse
+Copy-Item -LiteralPath (Join-Path $FishySteamworksRoot 'LICENSE.txt') -Destination (Join-Path $taskTarget 'Assets\Plugins\FishySteamworks\LICENSE.txt')
 $taskManifest = [ordered]@{ dependencies = $taskDependencies; testables = @('com.geurts.gameforge.multiplayerprayers') }
 $taskText = ($taskManifest | ConvertTo-Json -Depth 10) -replace "`r?`n", "`r`n"
 [IO.File]::WriteAllText((Join-Path $taskTarget 'Packages\manifest.json'), $taskText + "`r`n", [Text.UTF8Encoding]::new($false))

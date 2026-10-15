@@ -22,7 +22,7 @@ namespace Geurts.GameForge.MultiplayerPrayers
         /// <param name="json">The complete settings payload inside God's per-brick envelope.</param>
         public void ValidateSettingsJson(string json) => BrickSettingsStore.ValidateJson<MultiplayerConfiguration>(json);
 
-        /// <summary>Loads validated defaults and publishes one preparation service; starting never opens a connection or writes settings.</summary>
+        /// <summary>Loads validated defaults and publishes preparation/session services; starting never opens a connection or writes settings.</summary>
         /// <param name="context">God's capability, settings and disposal owner.</param>
         public void Start(BrickContext context)
         {

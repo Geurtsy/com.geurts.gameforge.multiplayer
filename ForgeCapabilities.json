@@ -57,7 +57,7 @@
   "features": [
     {
       "id": "configuration_preparation",
-      "description": "Offline co-op defaults with strict God settings admission and explicit Editor saves; no network configuration is applied.",
+      "description": "God-owned validated defaults; capacity and timing apply at explicit connection. Setup creates new assets without replacing existing content.",
       "implemented": true,
       "maturity": "candidate",
       "provider": "editor",
@@ -81,7 +81,7 @@
     },
     {
       "id": "bounded_rtt_window",
-      "description": "Fixed-memory main-thread RTT sample statistics utility; no automatic telemetry source or loss inference.",
+      "description": "Fixed-memory actual FishNet RTT observations and delivered received-byte/packet counters; no loss or queue-age inference.",
       "implemented": true,
       "maturity": "candidate",
       "provider": "runtime",
@@ -93,52 +93,53 @@
     },
     {
       "id": "fishnet_client_host",
-      "description": "Planned explicit FishNet host/join/leave, bootstrap ownership and host-server authority.",
-      "implemented": false,
-      "maturity": "planned",
-      "provider": "none",
+      "description": "Explicit Host/Join/Leave, 2–8 total players, bounded protocol admission, scene readiness, authoritative spawning and bootstrap-owned cleanup.",
+      "implemented": true,
+      "maturity": "candidate",
+      "provider": "runtime",
       "operations": [],
       "validation": [
-        "not_implemented"
+        "isolated_unity_acceptance_recorded_separately",
+        "native_ui_and_real_steam_pending"
       ]
     },
     {
       "id": "steam_transport",
-      "description": "Planned FishySteamworks cooperation with one Steamworks.NET native owner.",
-      "implemented": false,
-      "maturity": "planned",
-      "provider": "none",
+      "description": "Optional authored FishySteamworks P2P profile gated by the existing Steam native owner; no duplicate native lifecycle.",
+      "implemented": true,
+      "maturity": "candidate",
+      "provider": "runtime",
       "operations": [],
       "validation": [
-        "not_implemented",
-        "real_devices_accounts_required"
+        "isolated_unity_acceptance_recorded_separately",
+        "native_ui_and_real_steam_pending"
       ]
     },
     {
       "id": "replication_prediction",
-      "description": "Planned workload-specific compact replication, observers and prediction/reconciliation.",
-      "implemented": false,
-      "maturity": "planned",
-      "provider": "none",
+      "description": "FishNet owner prediction/reconciliation, bounded quantized plane movement and state forwarding to the ready co-op party.",
+      "implemented": true,
+      "maturity": "candidate",
+      "provider": "runtime",
       "operations": [],
       "validation": [
-        "not_implemented",
-        "game_design_required"
+        "isolated_unity_acceptance_recorded_separately",
+        "native_ui_and_real_steam_pending"
       ]
     }
   ],
   "operations": [],
   "validation": {
     "unityVersion": "6000.6.3f1",
-    "scope": "16 focused preparation tests passed on each of Unity 6000.6.3f1 and 6000.6.5f1. A 6000.6.3f1 Windows x64 Mono High-stripped player passed six preparation checks. Exact source/evidence is recorded in Documentation~/ValidationResults.json. Empty operations means no ForgeOperations provider is declared.",
+    "scope": "Networking integration candidate; exact accepted Editor/player evidence in Documentation~/ValidationResults.json. No ForgeOperations provider is declared.",
     "unverified": [
-      "network_connections",
-      "native_editor_interaction",
-      "il2cpp_and_other_player_profiles",
-      "native_steam",
-      "multi_device_latency_bandwidth",
-      "immutable_package_release",
-      "consumer_installation"
+      "native_editor_player_ui",
+      "real_steam_devices_accounts",
+      "wire_upload_queue_age_actual_path_loss",
+      "il2cpp_other_backends",
+      "game_specific_authentication",
+      "arbitrary_network_scene_transitions",
+      "immutable_release_consumer_adoption"
     ]
   }
 }

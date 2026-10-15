@@ -1,34 +1,15 @@
-# Latency and bandwidth review
+# Latency — 0.2.0
 
-Package version: 0.1.0. First workload: 2–8 player action co-op.
+Responsiveness is the highest multiplayer priority. The defaults separate 60 Hz simulation (16.67 ms) from 30 Hz authoritative snapshots (33.33 ms). An owner predicts on the next input tick and reconciles through FishNet instead of waiting for a round trip.
 
-The Commandments multiplayer priority applies to implementation choices. This candidate adds review tools, not a claim of lower measured latency. Defaults are provisional and editable; acceptance thresholds must be agreed against actual gameplay and measured conditions.
+Movement uses unreliable delivery to avoid old motion accumulating behind reliable retries. Two quantized signed bytes carry input; two millimetre integers carry authoritative plane position. Framework ticks, identifiers, batching, redundant history and transport overhead add to these payloads. Admission is finite and reliable. The three-input server queue drops excessive input, and a simulation guard prevents extra authoritative movement steps per tick. There is no custom unbounded input/retry queue.
 
-## Current review model
+Visual smoothing defaults to one owner tick and two spectator ticks. Setup bakes requested snapshot interpolation into generated assets with a one-tick minimum; saving defaults preserves existing prefabs. This is presentation delay, not measured network latency.
 
-| Setting | Initial value | Meaning |
-|---|---:|---|
-| Simulation | 60 Hz | Planned 16.67 ms tick interval; not applied to FishNet yet. |
-| Snapshots | 30 Hz | Planned 33.33 ms send interval, independent of simulation. |
-| Interpolation | 1 snapshot | Planned 33.33 ms remote presentation buffer; actual framework smoothing remains unconfigured. |
-| p95 application RTT | 100 ms | Provisional review target; not an Internet guarantee or one-way delay. |
-| p95 RTT variation | 20 ms | Absolute change between consecutive measured RTTs, not one-way packet jitter. |
-| Packet loss | 2% | Provisional test budget; never inferred from RTT samples. |
-| Application message | 1000 bytes | Review threshold before headers; not a transport MTU or enforced limit. |
-| Total host upload | 512 kbit/s | Decimal kilobits including all actual overhead/retries when measured. |
-| Reliable queue age | 50 ms | Review target; no queue monitoring or enforcement is implemented yet. |
+Default p95 RTT 100 ms, RTT variation 20 ms, loss 2%, total host upload 512 kbit/s, message review threshold 1000 bytes and reliable queue age 50 ms remain provisional review budgets. These values are neither universal acceptance limits nor transport enforcement. Equal-recipient budget estimates are not measured upload.
 
-At the example estimate of 4000 payload bytes/second per remote client, an eight-player host sends `4000 × 7 × 8 / 1000 = 224 kbit/s` of payload. The hosting client's local path adds no remote upload recipient. This equal-recipient estimate excludes headers, acknowledgements, retransmissions, control traffic and bursts, so it is a lower bound for that workload, not a passing total-bandwidth result. Real interest management can give different recipients different payload rates.
+The service uses actual FishNet RTT updates, including framework scheduling/smoothing. LatencyWindow computes nearest-rank p95 and chronological absolute RTT variation using reusable storage; recording allocates nothing. Empty observations are unknown, never zero. Samples reset when sessions change/fail. No extra ping stream is added.
 
-The calculator displays timing components separately. It does not add RTT, scheduling and interpolation into a supposedly exact action latency: input sampling, tick phases, prediction, processing, batching and rendering must be measured at the correct endpoints.
+Received-byte counters exclude transport framing/retries. Measure actual host egress separately before release. Do not infer packet loss or queue age from RTT. FishySteamworks send flags remain unchanged; no unmeasured NoNagle benefit is claimed.
 
-## Adapter requirements
-
-- Keep host/server authority while using supported client prediction/reconciliation for game-owned responsive actions. Apply identical validation to the hosting player's client and remote clients.
-- Use observers/interest management and changed-state replication. Quantize only with gameplay-supported precision. Cosmetic state should be derived locally when possible.
-- Separate replaceable state and reliable control. Batch within latency budgets, avoid fragmenting hot-path messages, and measure retransmission/head-of-line effects. Bulk transfer must not crowd gameplay queues.
-- Measure real message bytes/rates, host upload, queue age, sample age, application RTT distributions, correction/resimulation work, main-thread cost and allocation. Reading no sample must remain Unknown, not zero latency.
-- Reuse FishNet timing/transport observations. `LatencyWindow.Record` is O(1), bounded and allocation-free after construction. `Read` sorts fixed reusable scratch space on demand; do not poll it every frame. It is a rolling sample window, not a time window or full-session distribution.
-- Record transport overhead and actual unreliable drops independently. Build a game-specific action-to-response measurement; ping alone cannot certify responsiveness.
-
-Inspect Steam batching configuration against the exact transport/SDK. The inspected FishySteamworks candidate sends ordinary reliable/unreliable Steam flags; it does not add NoNagle flags. Do not patch vendor code or force a global zero Nagle delay based on assumption. Measure the exact Steam path and choose a supported integration configuration if transport batching materially affects the agreed budget. [Valve's sockets API](https://partner.steamgames.com/doc/api/ISteamNetworkingSockets) describes send buffering and real-time connection/queue observations.
+Measure two-player and eight-player workloads, owner response, reconciliations and settled authority under baseline and varying delay/loss/reordering. Exercise late join, capacity/profile rejection, leave/rejoin and host loss. Include host simulation/rendering cost. Loopback and injected conditions do not establish real-device Steam or Internet performance.

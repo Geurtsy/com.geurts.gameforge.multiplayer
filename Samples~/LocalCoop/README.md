@@ -1,7 +1,7 @@
-# Local co-op test recipe
+# Local co-op example — 0.2.0
 
-Version 0.1.0. Human implementation/acceptance recipe; no playable sample is included yet.
+Use Multiplayer Prayers > Setup > Create local Tugboat assets to generate the playable sample with Unity-authored metadata. Place its Session Controls prefab in retained SCN_BigBang and explicitly Host / Join in Play. Follow Documentation~/GettingStarted.md.
 
-After the FishNet adapter exists, place the manager and transport in retained SCN_BigBang with automatic vendor persistence disabled before activation. Start one explicit host (server and local client), then join separate Tugboat Windows clients. Use 2, 4 and 8 total players. Native Steam remains inactive.
+Use 2–8 players including host, WASD / left stick, and a host IP/DNS address with matching UDP port 7770. This is predicted bounded plane movement without collision/combat. Compatibility and initial scene readiness precede spawn. Rejoining is explicit; host departure ends the session.
 
-Measure the actual workload, authority rejection, application response, upload fan-out, adverse networks, host loss and cleanup. Do not treat configuration defaults or simulated RTT utility samples as transport evidence. See Documentation~/Validation.md for the complete gate.
+Test two/eight processes, late join, capacity/profile rejection, immediate owner response, settled authority, leave/rejoin, host loss and cleanup. Repeat with delay variation, loss and reordering and record observations. These results cannot establish Steam routing.

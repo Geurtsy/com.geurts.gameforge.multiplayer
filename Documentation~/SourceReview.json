@@ -1,6 +1,6 @@
 {
   "schemaVersion": "1.0.0",
-  "packageVersion": "0.1.0",
+  "packageVersion": "0.2.0",
   "recordedDate": "2026-10-15",
   "commandmentsCommit": "2d7e3ff8038da1398532786f0f53206b1345d5c1",
   "target": "2–8 player action co-op",
@@ -100,6 +100,30 @@
       "source": "https://github.com/Geurtsy/com.geurts.gameforge.objectpooling.git#1aba149fc7687d9976c4cfd7d18221e0d888b4b4",
       "localCheckout": "C:\\Dev\\SRS\\Pools",
       "scope": "Exact pinned package metadata inspected; selected lifecycle/settings/runtime and Editor implementations inspected separately."
+    }
+  ],
+  "externalSources": [
+    {
+      "name": "FishNet",
+      "tag": "4.7.3",
+      "packageVersion": "4.7.2",
+      "commit": "73f30cf2425dc808a4f463f0a233d386010810b3",
+      "subpath": "Assets/FishNet"
+    },
+    {
+      "name": "FishySteamworks",
+      "tag": "4.1.1",
+      "packageVersion": "4.1.1",
+      "rootPackageVersion": "4.1.0",
+      "commit": "21e858249249e2c322365fe9fefbe865f290b0d9",
+      "subpath": "FishNet/Plugins/FishySteamworks",
+      "scope": "Unmodified transport imported privately under Assets with licence; no example SteamManager."
+    },
+    {
+      "name": "Steamworks.NET",
+      "packageVersion": "2025.164.1",
+      "commit": "c21a8f0e31c56ae8707130967faf491f7dd7c0d8",
+      "scope": "Compiled wrapper; no native activation requested."
     }
   ]
 }

@@ -6,7 +6,7 @@ using UnityEngine;
 
 namespace Geurts.GameForge.MultiplayerPrayers
 {
-    /// <summary>Reviewable co-op preparation defaults; these values do not configure or start a transport.</summary>
+    /// <summary>Frozen co-op session defaults and separate provisional review targets; reading or saving never starts a transport.</summary>
     [Serializable]
     public sealed class MultiplayerConfiguration : IValidatedBrickSettings
     {
@@ -14,11 +14,11 @@ namespace Geurts.GameForge.MultiplayerPrayers
         public int schemaVersion = 1;
         [ForgeSection("Session"), BoxGroup("Session/Values", false), Range(2, 8), Tooltip("Total players including the hosting player's local client. The first target is 2–8 player co-op.")]
         public int maximumPlayers = 8;
-        [ForgeSection("Timing"), BoxGroup("Timing/Values", false), MinValue(10), MaxValue(120), Tooltip("Provisional FishNet simulation ticks per second. Apply and verify in the future transport adapter; this package reviews the budget only.")]
+        [ForgeSection("Timing"), BoxGroup("Timing/Values", false), MinValue(10), MaxValue(120), Tooltip("FishNet simulation ticks per second, applied before connecting. Peers must use matching timing.")]
         public int simulationTickRate = 60;
-        [ForgeSection("Timing"), BoxGroup("Timing/Values", false), MinValue(1), MaxValue(120), Tooltip("Planned gameplay snapshots per second, independently of simulation ticks. Must divide the tick rate for this initial budget model.")]
+        [ForgeSection("Timing"), BoxGroup("Timing/Values", false), MinValue(1), MaxValue(120), Tooltip("Authoritative example position snapshots per second, independently of input simulation. Must divide the tick rate.")]
         public int snapshotRate = 30;
-        [ForgeSection("Timing"), BoxGroup("Timing/Values", false), MinValue(0), MaxValue(4), Tooltip("Planned remote interpolation buffer in snapshot intervals. More buffering adds presentation delay; zero may expose jitter. Does not change FishNet smoothing.")]
+        [ForgeSection("Timing"), BoxGroup("Timing/Values", false), MinValue(0), MaxValue(4), Tooltip("Requested spectator smoothing in snapshot intervals, baked only when Setup creates assets. FishNet uses at least one tick; saving defaults preserves existing prefab smoothing.")]
         public int interpolationSnapshots = 1;
         [ForgeSection("Review budgets"), BoxGroup("Review budgets/Values", false), MinValue(1), MaxValue(2000), Tooltip("Provisional p95 application RTT target in milliseconds; not a measured result or universal Internet guarantee.")]
         public int targetP95RttMilliseconds = 100;
@@ -30,7 +30,7 @@ namespace Geurts.GameForge.MultiplayerPrayers
         public int applicationMessageBudgetBytes = 1000;
         [ForgeSection("Review budgets"), BoxGroup("Review budgets/Values", false), MinValue(1), Tooltip("Provisional total host upload budget in decimal kilobits per second, including eventual transport overhead and all remote recipients.")]
         public int hostUploadBudgetKilobitsPerSecond = 512;
-        [ForgeSection("Review budgets"), BoxGroup("Review budgets/Values", false), MinValue(1), MaxValue(1000), Tooltip("Planned reliable-send queue-age budget in milliseconds. No queue is created, monitored or capped by this preparation package.")]
+        [ForgeSection("Review budgets"), BoxGroup("Review budgets/Values", false), MinValue(1), MaxValue(1000), Tooltip("Reliable-send queue-age review target in milliseconds. Framework queue age is not exposed or measured by this brick.")]
         public int reliableQueueAgeBudgetMilliseconds = 50;
 
         /// <summary>Checks the supported schema and all values without repairing or persisting configuration.</summary>

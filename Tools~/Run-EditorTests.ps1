@@ -21,4 +21,7 @@ if ($taskProcess.ExitCode -ne 0 -or [int]$taskRun.total -eq 0 -or [int]$taskRun.
 $taskLock = Get-Content -LiteralPath (Join-Path $taskProject 'Packages\packages-lock.json') -Raw | ConvertFrom-Json
 $taskDependency = $taskLock.dependencies.'com.geurts.gameforge.multiplayerprayers'
 if ($taskDependency.source -ne 'git' -or $taskDependency.hash -notmatch '^[a-f0-9]{40}$') { throw 'The tested package is not resolved from an exact Git source.' }
+$taskManifest = Get-Content -LiteralPath (Join-Path $taskProject 'Packages\manifest.json') -Raw | ConvertFrom-Json
+$taskExpected = ($taskManifest.dependencies.'com.geurts.gameforge.multiplayerprayers' -split '#')[-1]
+if ($taskExpected -ne $taskDependency.hash) { throw 'Resolved test source differs from the explicit candidate manifest pin.' }
 [PSCustomObject]@{Result='passed';Total=[int]$taskRun.total;Passed=[int]$taskRun.passed;Skipped=[int]$taskRun.skipped;Candidate=$taskDependency.hash;ExitCode=$taskProcess.ExitCode;Xml=$taskXml;Log=$taskLog} | ConvertTo-Json

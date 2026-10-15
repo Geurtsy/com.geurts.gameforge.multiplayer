@@ -9,7 +9,7 @@ using UnityEngine.UIElements;
 
 namespace Geurts.GameForge.MultiplayerPrayers.Editor
 {
-    /// <summary>Standalone and God-embedded offline setup, budget review and Help using the canonical Forge theme and Odin draft inspector.</summary>
+    /// <summary>Standalone and God-embedded create-only network setup, configuration and budget review using the canonical Forge theme and Odin draft inspector.</summary>
     public sealed class MultiplayerWindow : EditorWindow
     {
         [SerializeField, Tooltip("Unsaved draft retained across this window's script reload, without changing project settings.")]
@@ -100,7 +100,7 @@ namespace Geurts.GameForge.MultiplayerPrayers.Editor
                 var input = new DoubleField("Payload bytes per remote / second") { value = _estimatedPayload };
                 input.RegisterValueChangedCallback(evt => { _estimatedPayload = evt.newValue; Estimate(); }); section.Controls.Add(input);
                 _estimate = Text(""); section.Controls.Add(_estimate); Estimate();
-                section.Controls.Add(ForgeAuthoringPresentation.Callout("Warning", "Payload estimates exclude protocol headers, acknowledgements, retries and bursts. Passing this estimate cannot establish a measured upload pass. No actual RTT, loss or queue measurements are available until an adapter supplies them.", FORGE_AUTHORING_SEVERITY.WARNING));
+                section.Controls.Add(ForgeAuthoringPresentation.Callout("Warning", "Payload estimates exclude protocol headers, acknowledgements, retries and bursts. Passing this estimate cannot establish measured upload. Runtime session status supplies actual FishNet RTT and received segments; wire upload, packet loss and reliable queue age require separate measurement.", FORGE_AUTHORING_SEVERITY.WARNING));
             }
             else
             {

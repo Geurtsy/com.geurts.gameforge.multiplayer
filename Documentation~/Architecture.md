@@ -1,35 +1,31 @@
-# Package architecture
+# Architecture — 0.2.0
 
-Package version: 0.1.0. Commandments source: 0.62.0 at `2d7e3ff8038da1398532786f0f53206b1345d5c1`, read from the clean `C:/Dev/SRCmd` checkout and checked against remote main on 15 October 2026.
+## Help and lifecycle
 
-## Existing brick review
+MultiplayerPrayersBrick follows IBrick discovery, God settings validation, context-provided capabilities and idempotent stop. It publishes MultiplayerPreparationService, MultiplayerSessionService and neutral IForgeNetworkContext. Starting the brick creates no object, socket or native session.
 
-The current catalogue contains twelve published owners. God supplies brick discovery, lifecycle, capability ownership, per-brick settings, platform/network/scene contracts and the canonical Editor theme. Steam owns native activation, callback pumping, shutdown and platform identity. Scene Loading owns retained bootstrap and content transitions; its neutral network coordinator contract is not an installed networking implementation. Diagnostics owns optional capture and developer presentation. Save and Load owns local gameplay persistence; Settings owns preferences. Audio, Object Pooling and User Interface retain their existing specialized APIs. Angels owns project tools; BigBang owns initial installation; the old Commandments package is a passive compatibility adapter.
+Explicit Host / Join validates an authored inactive root before FishNet Awake. Persistence and automatic headless hosting must already be off. One selected transport and an explicit predicted pawn collection are required. The clone moves to ordinary retained bootstrap before activation. God stop releases connections, events, broadcasts, diagnostics registration and the root. No first-party DontDestroyOnLoad path is used.
 
-The concrete preparation templates inspected were Save and Load's `SaveLoadBrick`, Steam's configuration/window/authoring, and God's actual runtime and Editor contracts. Exact catalogue source references are recorded in `SourceReview.json`. No existing owner is modified by this candidate. The assigned Unity folder was empty during inspection; this short source root avoids putting package authoring files into a consumer project or pretending a Unity project was available there.
+God has no FishNet or Steam SDK dependency. This package references external FishNet. Steam profile setup discovers the installed FishySteamworks component through TypeCache and serializes it on the prefab, without a core compile dependency on Steam. Native initialization, callbacks and shutdown remain with the existing Steam owner.
 
-## Layout and ownership
+## Admission and authority
 
-| Path | Responsibility |
-|---|---|
-| `Runtime/` | Attributed brick, strict serializable configuration, preparation service, budget calculation, bounded RTT utility and stripping declarations. |
-| `Editor/` | Editor-only menu/God embedding, shared Forge theme, real Odin configuration inspector, inline findings and guarded explicit saves. |
-| `Tests/Editor/` | Behavioral configuration, preservation, lifecycle and telemetry checks. |
-| `Documentation~/` | This package's usage, integration plan and evidence boundaries. |
-| `Samples~/` | Explicitly imported human local/Steam test recipes; no sample network implementation is claimed. |
-| `Tools~/` | Source validation and isolated-fixture/player verification tooling, excluded from normal Unity imports. |
+Host starts a server, then its local client after server Started. Every client passes the same authenticated FishNet connection path and fixed-size hello. The server checks protocol/fingerprint and initial scene readiness before spawning one owned pawn and sending a reliable welcome. Repeated or incompatible hello messages disconnect. Capacity includes the host and is limited to 2–8.
 
-`MultiplayerPrayersBrick` implements God's `IBrick` and `IBrickSettingsValidation`, has a parameterless constructor, `[Brick]` and `[Preserve]`, exact package/version constants and `link.xml`. God is its only required Forge brick. `Start` reads validated defaults and publishes one offline service; `Stop` invalidates it. Startup writes no settings and creates no objects, callbacks or sockets.
+At most that many authenticated pending records are retained, with eight-second expiration; startup times out at 15 seconds. Generated prediction settings drop excess input with a three-input server queue. The example additionally permits at most one authoritative movement step per server tick. Local host input uses the same clamp/step path.
 
-The Editor assembly alone references God's Editor API. The standalone opener carries `BrickEditorMenu` and uses `ForgeEditorTheme.OpenWindow`; the view uses `ApplyToolkit`, `ForgeAuthoringSection` and `ForgeThemedEditor`. Configuration findings remain visible in the always-visible summary even while another tab is selected. There are no package management controls or automatic online checks.
+IDLE -> STARTING_HOST/JOINING -> HOSTING/CONNECTED -> LEAVING -> IDLE is the normal flow. Failure stops the transport and retains a reason; retry is explicit after stop. Stale welcome messages cannot reactivate a leaving session. Host loss ends the session; migration is unsupported.
 
-## Networking implementation sequence
+FishNet connection authentication and compatibility do not implement Steam tickets, entitlement, private lobby membership or game permissions. The compatibility hash detects declared drift; it is not an authentication credential.
 
-1. Establish reproducible external versions and compile the actual FishNet/FishySteamworks/Steamworks.NET cohort. Inspected upstream tags and their package metadata differ: FishNet tag **4.7.3** declares **4.7.2**, and FishySteamworks tag **4.1.1** declares **4.1.0**. Record both identities, not an invented matching version. These are inspected candidates, not a certified compatibility profile.
-2. Add the FishNet adapter under this owning networking package, using supported public APIs. It must retain bootstrap scene ownership and disable the vendor's automatic persistence before initialization. No alternative networking stack or independent lifecycle initializer is introduced.
-3. Provide explicit no-code Host, Join, Leave and observed-session controls using the same public service path. Keep unconfigured local development available with Tugboat. Joining or starting a host must be deliberate.
-4. Integrate Steam through God's neutral platform status and one existing native owner. Concrete cooperation with an optional peer belongs in a separate integration owner; no Steam SDK types enter God or unrelated bricks.
-5. Add game-owned replication/prediction examples with host validation, interest management, compact serializers and bounded workloads. Player movement, combat semantics and join permissions require the actual consuming game's design.
-6. Adapt God's existing network/scene contracts only when their complete authority, readiness, disconnect and cleanup behavior is implemented. An offline preparation service must never advertise an active `IForgeNetworkContext` or scene coordinator.
+## Replication
 
-Host migration, replacement-session reconnection, dedicated servers, lobby/invite UI and gameplay rollback are not implicit capabilities of the first client-host milestone. Departed-host handling must have an explicit outcome before release.
+Owners submit two signed-byte direction axes through supported FishNet prediction. FishNet provides ownership checks, tick ordering, redundant history and reconciliation. The host rejects reserved -128 input, caps diagonal magnitude, applies authored speed/bounds and accepts no client position.
+
+The example simulates an XZ plane at 60 Hz and sends eight-byte millimetre XZ authoritative state at 30 Hz. Clients create local recovery state each tick. Movement/reconcile delivery is unreliable; admission is reliable. State forwarding makes the small party relevant to one another. SceneCondition restricts visibility to the ready retained party scene. Larger worlds need game-specific interest management.
+
+The visual child smooths the owner by one tick and spectators by two default ticks. Setup bakes requested snapshot interpolation into the prefab with a minimum of one FishNet tick. Saving defaults never silently rewrites existing prefab smoothing. There is no duplicate NetworkTransform stream, Rigidbody, collision, combat or inventory simulation.
+
+## Observations
+
+Latency retains 256 actual FishNet RTT samples. Consecutive absolute RTT variation is not one-way jitter. Incoming byte/packet counters measure transport-delivered FishNet segments, excluding IP/UDP/Steam headers and retransmissions. Summed remote receive rates are a limited delivered host fan-out observation, not wire upload. Packet loss and reliable queue age remain unknown. Diagnostics receives read-only connection/authority facts while the manager is owned.

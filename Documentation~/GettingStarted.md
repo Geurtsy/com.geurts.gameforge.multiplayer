@@ -1,23 +1,33 @@
-# Getting started
+# Getting started — 0.2.0
 
-Package version: 0.1.0. Scope: offline preparation, not playable multiplayer.
+## Help and prerequisites
 
-## Help
+Use this unreleased source candidate in an isolated project first. Minimum Unity is 6000.6.3f1, Windows x64. Preserve God's supported licensed Odin / Quantum Console installation and the project's dependency graph.
 
-1. Open **Multiplayer Prayers** from God's installed brick menu or **Tools > Geurts Game Forge**. This does not start a service, load native Steam or fetch dependencies.
-2. In **Configuration**, edit total players, timing and provisional review budgets. Maximum players includes the host's local client. Snapshot frequency is separate from simulation frequency.
-3. Choose **Save preparation defaults**. God's owning store writes only `ProjectSettings/GeurtsGameForge/com.geurts.gameforge.multiplayerprayers.json`, retaining the enabled preference. Play, compilation, imports or build activity block saves through God's Editor operation guard. A stale saved revision blocks replacement.
-4. In **Budget review**, enter an estimated payload rate to each remote client. Review tick/snapshot intervals, planned interpolation delay and equal-recipient upload fan-out. Header/retry/burst costs remain additional; this is not a measured pass.
-5. God reads the defaults on its next start and publishes `MultiplayerPreparationService`. Disabling this brick withdraws the capability and invalidates retained service references. Re-enabling starts a fresh service.
+Install God through the existing Forge workflow. Explicitly resolve FishNet in the consumer's Packages/manifest.json using this immutable Git source:
 
-Do not create an independent manager to use this preparation service. Resolve its concrete package-owned API with the existing God's registry `TryGet<MultiplayerPreparationService>`. `CopyConfiguration` returns a caller-owned copy, `Review` evaluates a payload estimate, and disposal makes further use fail explicitly. Normal preparation needs no C#.
+    https://github.com/FirstGearGames/FishNet.git?path=/Assets/FishNet#73f30cf2425dc808a4f463f0a233d386010810b3
 
-`LatencyWindow` is an extension utility for the future networking adapter. Feed only real measured RTT samples through `Record`, call `Read` on demand and `Clear` when the connection/session changes. It is main-thread owned and not thread safe. It sends no pings, subscribes to no transport and cannot establish packet loss or gameplay authority. Unknown samples remain unknown.
+The tag is 4.7.3, while that source declares package/runtime 4.7.2. The package prerequisite intentionally says 4.7.2. Pin Multiplayer Prayers to the reviewed source commit from its owning repository. Input System 1.20.0 is required. Steam / FishySteamworks are optional for local Tugboat; see SteamIntegration.md before Steam setup. This guide installs nothing automatically.
 
-## Settings failures
+## Create and run
 
-The supported configuration schema is 1. Wrong types, invalid values, malformed envelopes, wrong identities and unsupported schemas are rejected through God's settings validation. No automatic migration or reset occurs. Preserve the original file and follow God's documented manual repair/reset workflow. Unrecognized saved fields must be retained safely by God's store or the save remains blocked; the draft is not permission to discard newer data.
+1. Enable Multiplayer Prayers in God. Open Tools > Geurts Game Forge > Multiplayer Prayers, or its God brick menu.
+2. Review Configuration and save defaults. The next brick start freezes player capacity and simulation/snapshot cadence. Use matching timing on all peers. Saving opens no connection.
+3. Setup > Create local Tugboat assets creates new assets under Assets/_Generated/MultiplayerPrayers/Local: inactive network root, predicted pawn with visual smoothing, Input System actions, scene observer, explicit spawnables, profile and Session Controls prefab. Existing folders stop creation. Failed partial assets remain available for inspection.
+4. Place UI_Multiplayer_SessionControls.prefab in retained SCN_BigBang and save. Keep one enabled Forge Bootstrap, bootstrap first and content second in the Windows Build Profile. Setup does not edit scenes or the build list.
+5. Enter Play from bootstrap and explicitly Host in the runtime panel or Session Controls Inspector. The host contains server plus local client and counts as one player.
+6. Run another compatible Windows build. Join localhost on this PC, or the host's LAN address and matching UDP port (default 7770). Move with WASD / left stick. Each owner has a private Input System action clone.
+7. Leave removes the client pawn; the host leaving ends everyone's session. Rejoining is explicit. To change transport profiles, leave and wait for stop, then disable/re-enable the brick to release the previous manager.
 
-Closing a window retains its draft across that window's script reload; saving is explicit. An independent standalone window and God-embedded view use separate drafts. Reload prompts before discarding a loaded draft. A failed reload preserves the existing view.
+## Problems and extensions
 
-God's build export owns project defaults; player overrides belong below `Application.persistentDataPath/GeurtsGameForge`. These settings are module configuration, never gameplay saves or Steam Cloud payloads.
+Read Last Action and Session Result in the controls. Incompatible timing, declared content or example movement rules fail admission. A missing native prerequisite opens no Steam connection. Active/persistent manager prefabs, missing registered pawns and competing managers fail before use. A full session rejects another player.
+
+Startup/admission has a 15-second deadline; authenticated pending admission expires after eight seconds. Tugboat's disconnect timeout is eight seconds. Retry only after the previous transport stops. No automatic retry or migration occurs.
+
+The manager and example party pawns stay in retained bootstrap during ordinary additive content changes. Synchronizing arbitrary game-scene transitions is additional scene-owner integration work; this foundation does not claim readiness across every game transition.
+
+Resolve MultiplayerSessionService through God for Host(profile, port), Join(profile, address, port), Leave(), state, result, authority and observations. MultiplayerSessionControls exposes UnityEvent methods. CoopPredictedPawn.SubmitInput submits owner intent through the same prediction path; ReleaseSubmittedInput restores the authored action. MultiplayerPreparationService remains supported for configuration copies and estimates.
+
+Change Compatibility Id when adding replicated content or game rules. The fingerprint checks declared identity, protocol, timing, speed and bounds; it is not a cryptographic build hash or account authentication. Add actual game permissions, membership, entitlement and combat rules through their owners.
