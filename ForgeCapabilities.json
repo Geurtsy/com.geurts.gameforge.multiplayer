@@ -71,7 +71,8 @@
       "operations": [],
       "validation": [
         "focused_editor_tests",
-        "native_editor_acceptance_pending"
+        "batch_create_only_assets",
+        "native_ui_pending"
       ]
     },
     {
@@ -83,7 +84,8 @@
       "operations": [],
       "validation": [
         "focused_editor_tests",
-        "windows_player_acceptance_pending"
+        "windows_mono_player",
+        "wire_upload_pending"
       ]
     },
     {
@@ -94,8 +96,9 @@
       "provider": "runtime",
       "operations": [],
       "validation": [
-        "focused_editor_tests",
-        "actual_transport_measurements_pending"
+        "allocation_tests",
+        "production_tugboat_observations",
+        "simulator_framework_rtt_unavailable"
       ]
     },
     {
@@ -106,8 +109,9 @@
       "provider": "runtime",
       "operations": [],
       "validation": [
-        "isolated_unity_acceptance_recorded_separately",
-        "native_ui_and_real_steam_pending"
+        "two_eight_players",
+        "capacity_admission_rejoin_host_loss",
+        "bootstrap_transition_cleanup"
       ]
     },
     {
@@ -118,8 +122,9 @@
       "provider": "runtime",
       "operations": [],
       "validation": [
-        "isolated_unity_acceptance_recorded_separately",
-        "native_ui_and_real_steam_pending"
+        "dependency_order_test",
+        "native_off_gate",
+        "real_native_acceptance_pending"
       ]
     },
     {
@@ -130,15 +135,17 @@
       "provider": "runtime",
       "operations": [],
       "validation": [
-        "isolated_unity_acceptance_recorded_separately",
-        "native_ui_and_real_steam_pending"
+        "two_eight_player_tugboat",
+        "content_transition",
+        "development_adverse_echo",
+        "native_ui_pending"
       ]
     }
   ],
   "operations": [],
   "validation": {
     "unityVersion": "6000.6.3f1",
-    "scope": "Networking integration candidate; exact accepted Editor/player evidence in Documentation~/ValidationResults.json. No ForgeOperations provider is declared.",
+    "scope": "21 tests passed on each of Unity6000.6.3f1 and6000.6.5f1. Production Windows Mono High players verify two/eight-player replication and failure cases; development simulation has independent delay proof. Exact source and limits are in ValidationResults.json.",
     "unverified": [
       "native_editor_player_ui",
       "real_steam_devices_accounts",

@@ -57,10 +57,11 @@ namespace Geurts.GameForge.MultiplayerPrayers.Validation
             settings.RegisterValidation(Geurts.GameForge.Steam.SteamBrick.PackageId, new Geurts.GameForge.Steam.SteamBrick().ValidateSettingsJson);
             settings.Save(Geurts.GameForge.Steam.SteamBrick.PackageId, new Geurts.GameForge.Steam.SteamConfiguration { windowsBackend = "Mono" });
             AssetDatabase.SaveAssets();
-            string evidence = project + "E"; string output = evidence + "/WinMono/CoopProbe.exe"; Directory.CreateDirectory(Path.GetDirectoryName(output));
+            bool development = Array.IndexOf(Environment.GetCommandLineArgs(), "--coop-development") >= 0;
+            string evidence = project + "E"; string output = evidence + (development ? "/WinDev/CoopProbe.exe" : "/WinMono/CoopProbe.exe"); Directory.CreateDirectory(Path.GetDirectoryName(output));
             var report = BuildPipeline.BuildPlayer(new BuildPlayerOptions { scenes = new[] { boot, content }, locationPathName = output,
-                target = BuildTarget.StandaloneWindows64, options = BuildOptions.None });
-            File.WriteAllText(evidence + "/WindowsBuild.json", JsonUtility.ToJson(new BuildReceipt { success = report.summary.result == BuildResult.Succeeded,
+                target = BuildTarget.StandaloneWindows64, options = development ? BuildOptions.Development : BuildOptions.None });
+            File.WriteAllText(evidence + (development ? "/WindowsDevelopmentBuild.json" : "/WindowsBuild.json"), JsonUtility.ToJson(new BuildReceipt { success = report.summary.result == BuildResult.Succeeded, development = development,
                 errors = report.summary.totalErrors, warnings = report.summary.totalWarnings, unityVersion = Application.unityVersion, backend = "Mono", stripping = "High",
                 candidate = Newtonsoft.Json.Linq.JObject.Parse(File.ReadAllText(project + "/Packages/packages-lock.json"))["dependencies"]["com.geurts.gameforge.multiplayerprayers"]["hash"].ToString() }, true));
             if (report.summary.result != BuildResult.Succeeded) throw new InvalidOperationException("Co-op build failed: " + report.summary.result);
@@ -73,6 +74,6 @@ namespace Geurts.GameForge.MultiplayerPrayers.Validation
         }
         private static void Folder(string path)
         { if (AssetDatabase.IsValidFolder(path)) return; string parent = Path.GetDirectoryName(path).Replace('\\', '/'); Folder(parent); AssetDatabase.CreateFolder(parent, Path.GetFileName(path)); }
-        [Serializable] private sealed class BuildReceipt { public bool success; public int errors, warnings; public string unityVersion, backend, stripping, candidate; }
+        [Serializable] private sealed class BuildReceipt { public bool success, development; public int errors, warnings; public string unityVersion, backend, stripping, candidate; }
     }
 }

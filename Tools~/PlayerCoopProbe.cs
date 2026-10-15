@@ -3,7 +3,10 @@ using System;
 using System.Collections.Generic;
 using System.Globalization;
 using System.IO;
+using FishNet.Broadcast;
+using FishNet.Connection;
 using FishNet.Managing;
+using FishNet.Transporting;
 using Geurts.GameForge.God;
 using Geurts.GameForge.MultiplayerPrayers;
 using UnityEngine;
@@ -14,15 +17,19 @@ namespace Geurts.GameForge.MultiplayerPrayers.Validation
     /// <summary>Private multi-process Windows acceptance driver. This file is excluded from the distributed runtime assembly.</summary>
     public sealed class PlayerCoopProbe : MonoBehaviour
     {
+        /// <summary>Private fixed-size timestamp echo used only to prove injected transport delay in this validation executable.</summary>
+        public struct ProbeEcho : IBroadcast { public long Timestamp; public uint Sequence; }
         [SerializeField, Tooltip("Private fixture's local profile.")] private MultiplayerNetworkProfile _local;
         [SerializeField, Tooltip("Private fixture's optional Steam profile; used for native-off gating only.")] private MultiplayerNetworkProfile _steam;
         [Serializable] private sealed class Position { public int owner; public float x, z; }
         [Serializable] private sealed class Receipt
         {
-            public bool success, hostAuthority, bootstrapOwned, bootstrapRetained, cleanup, wasConnected, predictedLocally, captured;
+            public bool success, developmentBuild, hostAuthority, bootstrapOwned, bootstrapRetained, cleanup, wasConnected, predictedLocally, captured;
             public string role, state, result, error = "", unityVersion, transport = "Tugboat";
             public int maximumPlayers, maximumObserved, reconciliations, rttSamples, maximumPacketBytes;
-            public double rttP95, rttVariationP95, firstLocalResponseMilliseconds = -1, seconds, receivedBytes, receivedPackets;
+            public double rttP95, rttVariationP95, probeEchoP95 = -1, firstLocalResponseMilliseconds = -1, seconds, receivedBytes, receivedPackets;
+            public long rawFrameworkRtt;
+            public int probeEchoSamples;
             public float maximumCorrectionMetres;
             public Position[] positions;
         }
@@ -38,6 +45,9 @@ namespace Geurts.GameForge.MultiplayerPrayers.Validation
         private CoopPredictedPawn _owner;
         private AsyncOperation _contentOperation;
         private int _contentPhase;
+        private readonly LatencyWindow _echoLatency = new LatencyWindow();
+        private double _nextEcho;
+        private uint _echoSequence;
 
         private void Start()
         {
@@ -46,7 +56,8 @@ namespace Geurts.GameForge.MultiplayerPrayers.Validation
             _expected = int.Parse(Arg("--coop-expected", "2"), CultureInfo.InvariantCulture);
             _latency = float.Parse(Arg("--coop-latency", "0"), CultureInfo.InvariantCulture); _loss = float.Parse(Arg("--coop-loss", "0"), CultureInfo.InvariantCulture); _jitter = float.Parse(Arg("--coop-jitter", "0"), CultureInfo.InvariantCulture);
             _expectFailure = Arg("--coop-failure", "0") == "1"; _reconnect = Arg("--coop-reconnect", "0") == "1";
-            _receipt = new Receipt { role = _role, unityVersion = Application.unityVersion }; _start = Time.realtimeSinceStartupAsDouble;
+            _receipt = new Receipt { role = _role, unityVersion = Application.unityVersion, developmentBuild = Debug.isDebugBuild }; _start = Time.realtimeSinceStartupAsDouble;
+            if ((_latency > 0 || _loss > 0) && !Debug.isDebugBuild) throw new InvalidOperationException("FishNet's simulator requires an actual development player. No adverse-condition pass may be claimed from a production build.");
             Application.targetFrameRate = 120; QualitySettings.vSyncCount = 0;
         }
         private void Update()
@@ -72,6 +83,8 @@ namespace Geurts.GameForge.MultiplayerPrayers.Validation
                 _session.Manager.ClientManager.SetFrameRate(120); _session.Manager.ServerManager.SetFrameRate(120);
                 var simulator = _session.Manager.TransportManager.LatencySimulator;
                 simulator.SetLatency((long)_latency); simulator.SetPacketLoss(_loss); simulator.SetOutOfOrder(_loss * .5); simulator.SetEnabled(_latency > 0 || _loss > 0);
+                if (_latency > 0 || _loss > 0)
+                { _session.Manager.ServerManager.RegisterBroadcast<ProbeEcho>(Echo); _session.Manager.ClientManager.RegisterBroadcast<ProbeEcho>(ReceiveEcho); }
                 _reconnectAt = elapsed + 8; _phase = 1;
             }
             if (_phase == 1)
@@ -83,6 +96,8 @@ namespace Geurts.GameForge.MultiplayerPrayers.Validation
                 if (_contentPhase == 2 && _contentOperation.isDone)
                 { SceneManager.SetActiveScene(SceneManager.GetSceneByName("SCN_DevPlayground")); _receipt.bootstrapRetained = _session.Manager.gameObject.scene.name == "SCN_BigBang" && _session.IsConnected; _contentPhase = 3; }
                 _receipt.wasConnected |= _session.IsConnected; _receipt.maximumPlayers = Math.Max(_receipt.maximumPlayers, _session.AdmittedPlayers);
+                if ((_latency > 0 || _loss > 0) && _session.IsConnected && elapsed >= _nextEcho)
+                { _nextEcho = elapsed + 1; _session.Manager.ClientManager.Broadcast(new ProbeEcho { Timestamp = System.Diagnostics.Stopwatch.GetTimestamp(), Sequence = ++_echoSequence }, Channel.Unreliable); }
                 int observed = _session.Manager.ClientManager.Objects.Spawned.Count; _receipt.maximumObserved = Math.Max(_receipt.maximumObserved, observed);
                 if (!_owner || !_owner.IsOwner)
                     foreach (var pair in _session.Manager.ClientManager.Objects.Spawned) if (pair.Value.TryGetComponent<CoopPredictedPawn>(out var pawn) && pawn.IsOwner) { _owner = pawn; break; }
@@ -122,6 +137,8 @@ namespace Geurts.GameForge.MultiplayerPrayers.Validation
             _receipt.captured = true; _receipt.seconds = elapsed; _receipt.hostAuthority = _session.HasHostAuthority; _receipt.state = _session.State.ToString(); _receipt.result = _session.Result;
             var latency = _session.Latency; _receipt.rttSamples = latency.Count; _receipt.rttP95 = latency.HasSamples ? latency.P95Milliseconds : -1; _receipt.rttVariationP95 = latency.HasVariation ? latency.P95VariationMilliseconds : -1;
             _receipt.receivedBytes = _session.ClientReceivedBytes; _receipt.receivedPackets = _session.ClientReceivedPackets; _receipt.maximumPacketBytes = _session.MaximumReceivedPacketBytes;
+            _receipt.rawFrameworkRtt = _session.Manager.TimeManager.RoundTripTime;
+            var echo = _echoLatency.Read(); _receipt.probeEchoSamples = echo.Count; _receipt.probeEchoP95 = echo.HasSamples ? echo.P95Milliseconds : -1;
             if (_owner) { _receipt.reconciliations = (int)_owner.Reconciliations; _receipt.maximumCorrectionMetres = _owner.MaximumCorrectionMetres; }
             var positions = new List<Position>();
             foreach (var pair in _session.Manager.ClientManager.Objects.Spawned) positions.Add(new Position { owner = pair.Value.OwnerId, x = pair.Value.transform.position.x, z = pair.Value.transform.position.z });
@@ -135,5 +152,12 @@ namespace Geurts.GameForge.MultiplayerPrayers.Validation
         }
         private static string Arg(string key, string fallback)
         { string[] arguments = Environment.GetCommandLineArgs(); for (int i = 0; i < arguments.Length - 1; i++) if (arguments[i] == key) return arguments[i + 1]; return fallback; }
+        private void Echo(NetworkConnection connection, ProbeEcho value, Channel channel) => _session.Manager.ServerManager.Broadcast(connection, value, true, Channel.Unreliable);
+        private void ReceiveEcho(ProbeEcho value, Channel channel)
+        {
+            if (value.Sequence != _echoSequence) return;
+            double milliseconds = (System.Diagnostics.Stopwatch.GetTimestamp() - value.Timestamp) * 1000d / System.Diagnostics.Stopwatch.Frequency;
+            if (milliseconds >= 0 && milliseconds <= 5000) _echoLatency.Record(milliseconds);
+        }
     }
 }

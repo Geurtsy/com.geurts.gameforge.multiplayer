@@ -17,7 +17,7 @@ The tag is 4.7.3, while that source declares package/runtime 4.7.2. The package 
 3. Setup > Create local Tugboat assets creates new assets under Assets/_Generated/MultiplayerPrayers/Local: inactive network root, predicted pawn with visual smoothing, Input System actions, scene observer, explicit spawnables, profile and Session Controls prefab. Existing folders stop creation. Failed partial assets remain available for inspection.
 4. Place UI_Multiplayer_SessionControls.prefab in retained SCN_BigBang and save. Keep one enabled Forge Bootstrap, bootstrap first and content second in the Windows Build Profile. Setup does not edit scenes or the build list.
 5. Enter Play from bootstrap and explicitly Host in the runtime panel or Session Controls Inspector. The host contains server plus local client and counts as one player.
-6. Run another compatible Windows build. Join localhost on this PC, or the host's LAN address and matching UDP port (default 7770). Move with WASD / left stick. Each owner has a private Input System action clone.
+6. Run another compatible Windows build. Join localhost on this PC, or the host's LAN address and matching UDP port (default 7770). Move with WASD / left stick. Each owner has a private Input System action clone. View the example through a content-scene camera aimed at the XZ area from -32 to32 metres.
 7. Leave removes the client pawn; the host leaving ends everyone's session. Rejoining is explicit. To change transport profiles, leave and wait for stop, then disable/re-enable the brick to release the previous manager.
 
 ## Problems and extensions

@@ -9,10 +9,11 @@ $ErrorActionPreference = 'Stop'
 $taskProject = [IO.Path]::GetFullPath($ProjectRoot)
 if ($taskProject -notin @('C:\Dev\MP2','C:\Dev\MP2N')) { throw 'Private probe orchestrator accepts only MP2 / MP2N fixtures.' }
 $taskEvidence = $taskProject + 'E'
-$taskPlayer = Join-Path $taskEvidence 'WinMono\CoopProbe.exe'
+$taskPlayer = Join-Path $taskEvidence $(if ($Scenario -eq 'Adverse') { 'WinDev\CoopProbe.exe' } else { 'WinMono\CoopProbe.exe' })
 if (-not (Test-Path -LiteralPath $taskPlayer)) { throw 'Build the isolated co-op probe first.' }
-$taskBuild = Get-Content -LiteralPath (Join-Path $taskEvidence 'WindowsBuild.json') -Raw | ConvertFrom-Json
+$taskBuild = Get-Content -LiteralPath (Join-Path $taskEvidence $(if ($Scenario -eq 'Adverse') { 'WindowsDevelopmentBuild.json' } else { 'WindowsBuild.json' })) -Raw | ConvertFrom-Json
 if (-not $taskBuild.success -or $taskBuild.candidate -notmatch '^[a-f0-9]{40}$') { throw 'The player build must record its exact package candidate.' }
+if ($Scenario -eq 'Adverse' -and -not $taskBuild.development) { throw 'FishNet simulation requires a development build.' }
 $taskRoot = Join-Path $taskEvidence ($Scenario + '-' + $Players + '-' + [DateTime]::UtcNow.ToString('yyyyMMdd-HHmmss'))
 New-Item -ItemType Directory -Path $taskRoot | Out-Null
 $taskCapture = [DateTimeOffset]::UtcNow.ToUnixTimeMilliseconds() + ($DurationSeconds * 1000)
@@ -57,6 +58,7 @@ foreach ($taskItem in $taskProcesses) {
     $taskRecords += $taskRecord
     if ($taskItem.Process.ExitCode -ne 0 -or -not $taskRecord.success) { throw ('Probe failed: ' + $taskItem.Output + '; exit ' + $taskItem.Process.ExitCode + '; ' + $taskRecord.error) }
     if ($Scenario -in @('HostLoss','HostCrash') -and $taskItem.Role -eq 'client' -and (-not $taskRecord.wasConnected -or $taskRecord.state -ne 'FAILED')) { throw 'Host-loss client must first connect and then observe an explicit failed session.' }
+    if ($Scenario -eq 'Adverse' -and (-not $taskRecord.developmentBuild -or $taskRecord.probeEchoSamples -lt 4 -or $taskRecord.probeEchoP95 -lt 60)) { throw 'Injected delay was not independently observed; reject this adverse-condition run.' }
 }
 $taskMaximumPositionError = 0.0
 if ($Scenario -notin @('SteamGate','HostLoss','HostCrash','Rejoin')) {

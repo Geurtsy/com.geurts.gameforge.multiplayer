@@ -9,6 +9,20 @@ if ($taskPackage.version -ne $taskCapabilities.packageVersion -or $taskPackage.v
 if ($taskPackage.version -ne '0.2.0') { throw 'Update the networking-candidate source gate deliberately for a new release.' }
 $taskBrick = [IO.File]::ReadAllText((Join-Path $taskRoot 'Runtime/MultiplayerPrayersBrick.cs'))
 if (-not $taskBrick.Contains('PackageVersion = "' + $taskPackage.version + '"')) { throw 'Runtime version differs.' }
+$taskIntegrationRoot = Join-Path $taskRoot 'Integrations~\Steam'
+$taskIntegration = Get-Content -LiteralPath (Join-Path $taskIntegrationRoot 'package.json') -Raw | ConvertFrom-Json
+$taskIntegrationCapabilities = Get-Content -LiteralPath (Join-Path $taskIntegrationRoot 'ForgeCapabilities.json') -Raw | ConvertFrom-Json
+$taskIntegrationDocuments = Get-Content -LiteralPath (Join-Path $taskIntegrationRoot 'ReleaseDocumentation.json') -Raw | ConvertFrom-Json
+if ($taskIntegration.version -ne $taskPackage.version -or $taskIntegrationCapabilities.packageVersion -ne $taskIntegration.version -or $taskIntegrationDocuments.packageVersion -ne $taskIntegration.version) { throw 'Steam integration cohort versions differ.' }
+if ($taskIntegration.name -ne $taskIntegrationCapabilities.packageId -or $taskIntegration.name -ne $taskIntegrationDocuments.packageId) { throw 'Steam integration identities differ.' }
+foreach ($taskDependency in $taskIntegration.dependencies.PSObject.Properties) {
+    if ($taskDependency.Value -match '(git|https?|file):') { throw 'Steam integration prerequisite is not semantic.' }
+    if (@($taskIntegrationCapabilities.prerequisites | Where-Object { $_.id -eq $taskDependency.Name -and $_.required -and $_.minimumVersion -eq $taskDependency.Value }).Count -ne 1) { throw 'Steam integration prerequisite mismatch.' }
+}
+foreach ($taskDocument in $taskIntegrationDocuments.currentDocuments) { if (-not (Test-Path -LiteralPath (Join-Path $taskIntegrationRoot $taskDocument))) { throw 'Missing Steam integration guide.' } }
+foreach ($taskFile in Get-ChildItem -LiteralPath $taskIntegrationRoot -File -Recurse) {
+    if ($taskFile.Extension -ne '.meta' -and -not (Test-Path -LiteralPath ($taskFile.FullName + '.meta'))) { throw ('Missing integration import metadata: ' + $taskFile.FullName) }
+}
 foreach ($taskDependency in $taskPackage.dependencies.PSObject.Properties) {
     if ($taskDependency.Value -match '(git|https?|file):') { throw 'A package dependency contains a non-semantic source.' }
     $taskMatch = @($taskCapabilities.prerequisites | Where-Object { $_.id -eq $taskDependency.Name -and $_.required -and $_.minimumVersion -eq $taskDependency.Value })

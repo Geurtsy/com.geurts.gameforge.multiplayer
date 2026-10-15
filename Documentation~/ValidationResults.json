@@ -1,108 +1,311 @@
 {
   "schemaVersion": "1.0.0",
-  "packageVersion": "0.1.0",
+  "packageVersion": "0.2.0",
   "recordedDate": "2026-10-15",
-  "status": "validated_preparation_source_candidate_unreleased",
-  "testedGitCommit": "67ecfcce0df2138a2f4f6c8fa56395df69162b19",
-  "testedSourceScope": "Runtime, Editor and Tests files including metadata match both Git-resolved fixtures byte-for-byte. Subsequent changes are excluded tooling and package-only documentation/capability/sample declarations.",
+  "status": "validated_local_network_source_candidate_unreleased",
+  "testedGitCommit": "e502bc79a3391df7f4635265f3de00b50289dfb7",
+  "testedSourceScope": "54 Runtime/Editor/Tests files including Unity metadata across core and optional Steam integration match both exact Git-resolved fixtures byte-for-byte. Final excluded tools and documentation/evidence changes do not alter these tested sources.",
+  "commandmentsCommit": "2d7e3ff8038da1398532786f0f53206b1345d5c1",
   "minimumEditor": {
-    "result": "Passed",
-    "exitEvidence": "Completed log reports test-run exit code 0",
-    "skipped": 0,
     "version": "6000.6.3f1",
-    "total": 16,
-    "log": "C:/Dev/MPTE/MinimumFinal.log",
-    "xml": "C:/Dev/MPTE/MinimumFinal.xml",
-    "failed": 0
+    "total": 21,
+    "passed": 21,
+    "failed": 0,
+    "skipped": 0,
+    "exitCode": 0,
+    "xml": "C:/Dev/MP2E/Editor-20261015-085231-606.xml",
+    "log": "C:/Dev/MP2E/Editor-20261015-085231-606.log"
   },
   "newerEditor": {
-    "result": "Passed",
-    "exitCode": 0,
-    "skipped": 0,
     "version": "6000.6.5f1",
-    "total": 16,
-    "log": "C:/Dev/MPTNE/Newer.log",
-    "xml": "C:/Dev/MPTNE/Newer.xml",
-    "failed": 0
-  },
-  "windowsPlayer": {
-    "result": "C:/Dev/MPTE/Player.json",
-    "buildWarnings": 12,
-    "artifact": "C:/Dev/MPTE/WinMono/PreparationProbe.exe",
-    "buildSucceeded": true,
-    "warningOwner": "Existing Quantum Console source; no vendor files patched",
-    "probe": {
-      "success": true,
-      "checks": 6,
-      "unityVersion": "6000.6.3f1",
-      "scope": "Windows x64 Mono preparation only; no networking or native Steam",
-      "error": ""
-    },
-    "buildErrors": 0,
-    "editor": "6000.6.3f1",
-    "backend": "Mono",
+    "total": 21,
+    "passed": 21,
+    "failed": 0,
+    "skipped": 0,
     "exitCode": 0,
-    "stripping": "High"
+    "xml": "C:/Dev/MP2NE/Editor-20261015-085317-820.xml",
+    "log": "C:/Dev/MP2NE/Editor-20261015-085317-820.log"
   },
-  "vendor": {
-    "redistributed": false,
-    "odinVersion": "4.0.2.4",
-    "source": "C:/Dev/SRP/Assets/Plugins",
-    "privateCopiedNonMetadataPayloads": 327,
-    "quantumConsoleVersion": "2.6.7",
-    "changedPayloads": []
+  "windowsProduction": {
+    "build": {
+      "success": true,
+      "errors": 0,
+      "warnings": 0,
+      "unityVersion": "6000.6.3f1",
+      "backend": "Mono",
+      "stripping": "High",
+      "candidate": "e502bc79a3391df7f4635265f3de00b50289dfb7"
+    },
+    "artifact": "C:/Dev/MP2E/WinMono/CoopProbe.exe",
+    "log": "C:/Dev/MP2E/WindowsBuildRetained.log",
+    "scope": "Windows x64 Mono High-stripped production player; native Steam kept off."
   },
-  "supersededAttempt": {
-    "reason": "Zero tests; missing import metadata meant candidate code was ignored. Corrected through Unity-generated metadata before accepted runs.",
-    "accepted": false,
-    "xml": "C:/Dev/MPTE/Minimum.xml",
-    "candidate": "a9b6370a381a554233094bc16e262e61bf1cd6a5"
+  "windowsAdverseDevelopment": {
+    "build": {
+      "success": true,
+      "development": true,
+      "errors": 0,
+      "warnings": 0,
+      "unityVersion": "6000.6.3f1",
+      "backend": "Mono",
+      "stripping": "High",
+      "candidate": "e502bc79a3391df7f4635265f3de00b50289dfb7"
+    },
+    "artifact": "C:/Dev/MP2E/WinDev/CoopProbe.exe",
+    "log": "C:/Dev/MP2E/WindowsDevelopmentEcho.log",
+    "conditions": "FishNet DEVELOPMENT simulator: per-endpoint outgoing 50ms delay varied +/-10ms every half second, unreliable loss probability0.02 and reorder probability0.01. Synthetic conditions, not measured physical path loss.",
+    "observations": "17 independent test-only monotonic timestamp echoes each: host-local p95 339.392ms, remote p95 247.2425ms. State convergence and cleanup passed. Framework RTT samples were unavailable under this simulator and remain unknown."
   },
-  "unverified": [
-    "Native no-code and appearance acceptance",
-    "Actual network traffic and latency",
-    "FishNet/FishySteamworks cohort",
-    "IL2CPP and other player profiles",
-    "Steam accounts/AppID/session/overlay",
-    "Catalogue entry and consumer installation",
-    "Immutable versioned package release"
+  "scenarios": [
+    {
+      "result": "passed",
+      "scenario": "Baseline",
+      "players": 2,
+      "processes": 2,
+      "candidate": "e502bc79a3391df7f4635265f3de00b50289dfb7",
+      "unity": "6000.6.3f1",
+      "backend": "Mono",
+      "stripping": "High",
+      "transport": "Tugboat",
+      "maximumSettledPositionErrorMetres": 4.76837158203125E-07,
+      "evidence": "C:\\Dev\\MP2E\\Baseline-2-20261015-090950",
+      "scope": "Separate local Windows processes; received segments exclude transport overhead/retries. SteamGate checks native-off rejection only."
+    },
+    {
+      "result": "passed",
+      "scenario": "Baseline",
+      "players": 8,
+      "processes": 8,
+      "candidate": "e502bc79a3391df7f4635265f3de00b50289dfb7",
+      "unity": "6000.6.3f1",
+      "backend": "Mono",
+      "stripping": "High",
+      "transport": "Tugboat",
+      "maximumSettledPositionErrorMetres": 4.76837158203125E-07,
+      "evidence": "C:\\Dev\\MP2E\\Baseline-8-20261015-085446",
+      "scope": "Separate local Windows processes; received segments exclude transport overhead/retries. SteamGate checks native-off rejection only."
+    },
+    {
+      "result": "passed",
+      "scenario": "Rejoin",
+      "players": 2,
+      "processes": 2,
+      "candidate": "e502bc79a3391df7f4635265f3de00b50289dfb7",
+      "unity": "6000.6.3f1",
+      "backend": "Mono",
+      "stripping": "High",
+      "transport": "Tugboat",
+      "maximumSettledPositionErrorMetres": 0.0,
+      "evidence": "C:\\Dev\\MP2E\\Rejoin-2-20261015-085659",
+      "scope": "Separate local Windows processes; received segments exclude transport overhead/retries. SteamGate checks native-off rejection only."
+    },
+    {
+      "result": "passed",
+      "scenario": "Mismatch",
+      "players": 2,
+      "processes": 3,
+      "candidate": "e502bc79a3391df7f4635265f3de00b50289dfb7",
+      "unity": "6000.6.3f1",
+      "backend": "Mono",
+      "stripping": "High",
+      "transport": "Tugboat",
+      "maximumSettledPositionErrorMetres": 4.76837158203125E-07,
+      "evidence": "C:\\Dev\\MP2E\\Mismatch-2-20261015-085731",
+      "scope": "Separate local Windows processes; received segments exclude transport overhead/retries. SteamGate checks native-off rejection only."
+    },
+    {
+      "result": "passed",
+      "scenario": "Capacity",
+      "players": 8,
+      "processes": 9,
+      "candidate": "e502bc79a3391df7f4635265f3de00b50289dfb7",
+      "unity": "6000.6.3f1",
+      "backend": "Mono",
+      "stripping": "High",
+      "transport": "Tugboat",
+      "maximumSettledPositionErrorMetres": 4.76837158203125E-07,
+      "evidence": "C:\\Dev\\MP2E\\Capacity-8-20261015-085757",
+      "scope": "Separate local Windows processes; received segments exclude transport overhead/retries. SteamGate checks native-off rejection only."
+    },
+    {
+      "result": "passed",
+      "scenario": "HostLoss",
+      "players": 2,
+      "processes": 2,
+      "candidate": "e502bc79a3391df7f4635265f3de00b50289dfb7",
+      "unity": "6000.6.3f1",
+      "backend": "Mono",
+      "stripping": "High",
+      "transport": "Tugboat",
+      "maximumSettledPositionErrorMetres": 0.0,
+      "evidence": "C:\\Dev\\MP2E\\HostLoss-2-20261015-085906",
+      "scope": "Separate local Windows processes; received segments exclude transport overhead/retries. SteamGate checks native-off rejection only."
+    },
+    {
+      "result": "passed",
+      "scenario": "HostCrash",
+      "players": 2,
+      "processes": 2,
+      "candidate": "e502bc79a3391df7f4635265f3de00b50289dfb7",
+      "unity": "6000.6.3f1",
+      "backend": "Mono",
+      "stripping": "High",
+      "transport": "Tugboat",
+      "maximumSettledPositionErrorMetres": 0.0,
+      "evidence": "C:\\Dev\\MP2E\\HostCrash-2-20261015-085934",
+      "scope": "Separate local Windows processes; received segments exclude transport overhead/retries. SteamGate checks native-off rejection only."
+    },
+    {
+      "result": "passed",
+      "scenario": "SteamGate",
+      "players": 2,
+      "processes": 1,
+      "candidate": "e502bc79a3391df7f4635265f3de00b50289dfb7",
+      "unity": "6000.6.3f1",
+      "backend": "Mono",
+      "stripping": "High",
+      "transport": "Tugboat",
+      "maximumSettledPositionErrorMetres": 0.0,
+      "evidence": "C:\\Dev\\MP2E\\SteamGate-2-20261015-090007",
+      "scope": "Separate local Windows processes; received segments exclude transport overhead/retries. SteamGate checks native-off rejection only."
+    },
+    {
+      "result": "passed",
+      "scenario": "Adverse",
+      "players": 2,
+      "processes": 2,
+      "candidate": "e502bc79a3391df7f4635265f3de00b50289dfb7",
+      "unity": "6000.6.3f1",
+      "backend": "Mono",
+      "stripping": "High",
+      "transport": "Tugboat",
+      "maximumSettledPositionErrorMetres": 4.76837158203125E-07,
+      "evidence": "C:\\Dev\\MP2E\\Adverse-2-20261015-090806",
+      "scope": "Separate local Windows processes; received segments exclude transport overhead/retries. SteamGate checks native-off rejection only."
+    },
+    {
+      "result": "passed",
+      "scenario": "Baseline",
+      "players": 2,
+      "processes": 2,
+      "candidate": "e502bc79a3391df7f4635265f3de00b50289dfb7",
+      "unity": "6000.6.5f1",
+      "backend": "Mono",
+      "stripping": "High",
+      "transport": "Tugboat",
+      "maximumSettledPositionErrorMetres": 6.29425048828125E-05,
+      "evidence": "C:\\Dev\\MP2NE\\Baseline-2-20261015-091819",
+      "scope": "Separate local Windows processes; received segments exclude transport overhead/retries. SteamGate checks native-off rejection only."
+    },
+    {
+      "result": "passed",
+      "scenario": "SteamGate",
+      "players": 2,
+      "processes": 1,
+      "candidate": "e502bc79a3391df7f4635265f3de00b50289dfb7",
+      "unity": "6000.6.5f1",
+      "backend": "Mono",
+      "stripping": "High",
+      "transport": "Tugboat",
+      "maximumSettledPositionErrorMetres": 0.0,
+      "evidence": "C:\\Dev\\MP2NE\\SteamGate-2-20261015-091845",
+      "scope": "Separate local Windows processes; received segments exclude transport overhead/retries. SteamGate checks native-off rejection only."
+    }
   ],
-  "sourceFiles": [
+  "measurementLimits": [
+    "Received segments exclude UDP/IP/Steam framing, retransmissions and full wire egress. The provisional512kbit host budget is not certified.",
+    "Baseline eight-player framework p95 RTT range27-50ms and first-owner application response6.36-12.24ms were observed on local headless processes; not Internet or rendered-user latency.",
+    "MaximumCorrectionMetres in the probe is the raw distance to historical reconcile state before replay, not post-replay prediction error or visible rubber-banding.",
+    "FishNet RTT updates were absent during the injected simulator run; the production service correctly reported unknown, and independent test-only echoes proved delay.",
+    "This workload is bounded plane movement and a retained co-op party, not collision/combat or arbitrary network scene synchronization."
+  ],
+  "externalDependencies": [
     {
-      "path": "Editor/Geurts.GameForge.MultiplayerPrayers.Editor.asmdef",
-      "sha256": "fa6be940b181c42274565bf126f390be8ba7e9f34d357c6a040cb3d30f8fc0bf"
+      "id": "com.geurts.gameforge.god",
+      "version": "git+file:///C:/Dev/SRS/God#5e1c38f0be577c68bb4e49b0e872440d5015ac81",
+      "source": "git",
+      "hash": "5e1c38f0be577c68bb4e49b0e872440d5015ac81"
     },
     {
-      "path": "Editor/Geurts.GameForge.MultiplayerPrayers.Editor.asmdef.meta",
-      "sha256": "17225f4ff693bcd2d2e319d83ef02428c4c39ebd44e1daf2a1737265e380bddf"
+      "id": "com.geurts.gameforge.steam",
+      "version": "git+file:///C:/Dev/SRS/Steam#df6e482690631f580cc40e26fc3b194b59fc5216",
+      "source": "git",
+      "hash": "df6e482690631f580cc40e26fc3b194b59fc5216"
     },
     {
-      "path": "Editor/MultiplayerPreparation.cs",
-      "sha256": "14acab6dd8c390bcc3441fd49c580821af24ba013397cf568c03a15576eedb20"
+      "id": "com.geurts.gameforge.multiplayerprayers.steam",
+      "version": "git+file:///C:/Dev/MP?path=/Integrations~/Steam#e502bc79a3391df7f4635265f3de00b50289dfb7",
+      "source": "git",
+      "hash": "e502bc79a3391df7f4635265f3de00b50289dfb7"
     },
     {
-      "path": "Editor/MultiplayerPreparation.cs.meta",
-      "sha256": "6370f21d2283ae365642fe72a0df11420c927f2ba224ef2a73e1ee9ee7d99ddf"
+      "id": "com.firstgeargames.fishnet",
+      "version": "git+file:///C:/Dev/MPN?path=/Assets/FishNet#73f30cf2425dc808a4f463f0a233d386010810b3",
+      "source": "git",
+      "hash": "73f30cf2425dc808a4f463f0a233d386010810b3"
     },
     {
-      "path": "Editor/MultiplayerSettingsView.cs",
-      "sha256": "1cf0d1989b646a1633eff8e45ace0d8a893ddc0b09736311ecf59e9c194210a2"
+      "id": "com.rlabrecque.steamworks.net",
+      "version": "https://github.com/rlabrecque/Steamworks.NET.git?path=/com.rlabrecque.steamworks.net#c21a8f0e31c56ae8707130967faf491f7dd7c0d8",
+      "source": "git",
+      "hash": "c21a8f0e31c56ae8707130967faf491f7dd7c0d8"
     },
     {
-      "path": "Editor/MultiplayerSettingsView.cs.meta",
-      "sha256": "aca5280d0fd3fa93c952cefb0471c6b70ca5f31cc4707bd6d85ab94ce18aa23b"
+      "id": "com.unity.inputsystem",
+      "version": "1.20.0",
+      "source": "registry",
+      "hash": null
+    }
+  ],
+  "vendors": {
+    "redistributed": false,
+    "odin": "4.0.2.4",
+    "quantumConsole": "2.6.7",
+    "licensedPayloadsCompared": 327,
+    "changedLicensedPayloads": 0,
+    "fishyTransportPayloadsCompared": 10,
+    "changedFishyPayloads": 0,
+    "fishyCommit": "21e858249249e2c322365fe9fefbe865f290b0d9",
+    "fishyLicencePreserved": true,
+    "warningScope": "Fresh full builds report existing Quantum Console obsolete Unity API warnings; no vendor files patched."
+  },
+  "supersededAttempts": [
+    {
+      "accepted": false,
+      "evidence": "C:/Dev/MP2E/Baseline-8-20261015-084902",
+      "reason": "Content unload destroyed remote pawn instances. Fixed by moving runtime pawn roots into retained bootstrap on both peers; accepted regression is the later eight-player run."
     },
     {
-      "path": "Editor/MultiplayerWindow.cs",
-      "sha256": "cdf636764673ff208818aedaf261015d4c40fbe9b591df1cdb94682aae01dfeb"
+      "accepted": false,
+      "evidence": "C:/Dev/MP2E/Adverse-2-20261015-085627",
+      "reason": "Production player compiles the FishNet simulator out. This was not an adverse-condition pass."
     },
     {
-      "path": "Editor/MultiplayerWindow.cs.meta",
-      "sha256": "035acecbb90ce5f826573699de28e95f2d14cc92951626083868647af1d47f4c"
+      "accepted": false,
+      "evidence": "C:/Dev/MP2E/Adverse-2-20261015-090220",
+      "reason": "Development simulation worked but the framework RTT window was unavailable, so delay proof was missing. Accepted later run adds a private monotonic echo."
+    }
+  ],
+  "unverified": [
+    "Real Steam routing, distinct devices/accounts, native callbacks/relay, ticket/entitlement/private-session authorization.",
+    "Existing Steam0.3.0 internal callback-pump failure cleanup requires native-owner cooperation and real-native acceptance. Dependency ordering tests cover deliberate God stop/restart.",
+    "Native rendered Editor/runtime UI and actual Input System device interaction.",
+    "IL2CPP, other backends/platforms, real physical networks and representative game workloads.",
+    "Wire upload, actual packet loss and reliable queue age.",
+    "Immutable tagged release, catalogue entry and live consumer installation."
+  ],
+  "testedFiles": [
+    {
+      "path": "Runtime/CoopPredictedPawn.cs",
+      "sha256": "50422c83d62e323488036fcf2f30ff55dab3302ffccb5cb1c5604e15d292ae76"
+    },
+    {
+      "path": "Runtime/CoopPredictedPawn.cs.meta",
+      "sha256": "686d6b11999780a5c0f646082e6c384f08b9512b9b324338de62a4958edf13fa"
     },
     {
       "path": "Runtime/Geurts.GameForge.MultiplayerPrayers.asmdef",
-      "sha256": "c6e17f6f9905f11945c5f6a146ff42d093894974c442f4f4bbee204adf6072bc"
+      "sha256": "af210d4ebef0c250a402bed59d1484d3cb2ef57fc3e9aacf48bff9560bb499cb"
     },
     {
       "path": "Runtime/Geurts.GameForge.MultiplayerPrayers.asmdef.meta",
@@ -134,15 +337,31 @@
     },
     {
       "path": "Runtime/MultiplayerConfiguration.cs",
-      "sha256": "96c850d527a2a58014c899fa0220349df044e0d85d9713a704cde051c4477ca7"
+      "sha256": "ed25de62967b2f9f8e48ebee014c892756fd787885f7e7e90f255a33d8a3c5ec"
     },
     {
       "path": "Runtime/MultiplayerConfiguration.cs.meta",
       "sha256": "4c43fed9d68f4fda6470aa78f3bb460fea43f43990662f177ae69e4fcdf28198"
     },
     {
+      "path": "Runtime/MultiplayerNetworkDriver.cs",
+      "sha256": "bf284eea4d097ec09d5bc0abe2cc762901138b96c75f76ee774c576db46a1198"
+    },
+    {
+      "path": "Runtime/MultiplayerNetworkDriver.cs.meta",
+      "sha256": "a8115fd2f863a331413c05cc68aa7b4b6b2922c1f66dfdb6ab6910747ce1ffde"
+    },
+    {
+      "path": "Runtime/MultiplayerNetworkProfile.cs",
+      "sha256": "1f9ba505f31fe07c74672cf7f07fa9a4f6d972a6bff066f15e22168ee694abb7"
+    },
+    {
+      "path": "Runtime/MultiplayerNetworkProfile.cs.meta",
+      "sha256": "27fe90baa380f453fa5c09afb6ffbfcec710ea5ba23853f1a3e87c077e967066"
+    },
+    {
       "path": "Runtime/MultiplayerPrayersBrick.cs",
-      "sha256": "941c5747979f13656df9b138b692db72577c976cdfbef3166a9f6a301ef45610"
+      "sha256": "b02c2ff1e3f2392621a045fbb1b710dd73613de1494414e97170d723fe5f8d70"
     },
     {
       "path": "Runtime/MultiplayerPrayersBrick.cs.meta",
@@ -157,12 +376,92 @@
       "sha256": "4a5004cd46d21b1663803c4bd96fcd54cc066c3c940d869e953736bd92b6e275"
     },
     {
+      "path": "Runtime/MultiplayerSessionControls.cs",
+      "sha256": "ee37604915f7bd15d24d0631102dd6d21007eafd8e5b475fe35bd0d359ab5bac"
+    },
+    {
+      "path": "Runtime/MultiplayerSessionControls.cs.meta",
+      "sha256": "4afd6c206698988dcf72a639cf46e22c31a9d3d79061286d0ef42b70f34976cd"
+    },
+    {
+      "path": "Runtime/MultiplayerSessionPanel.cs",
+      "sha256": "3a24f9e299c78ca6c34e33752f82ddeb5b978216d6795dc5d449c2677b8cc739"
+    },
+    {
+      "path": "Runtime/MultiplayerSessionPanel.cs.meta",
+      "sha256": "bdf20aad934f2a4c39d325a14a310e63797b03338a9ee943db44aaaae8fe5522"
+    },
+    {
+      "path": "Runtime/MultiplayerSessionService.cs",
+      "sha256": "560f2c20c0eeea7e60a4a774ff42274c9fec3e368e61d1abd4974bb8de6034f4"
+    },
+    {
+      "path": "Runtime/MultiplayerSessionService.cs.meta",
+      "sha256": "282fcffcdea7976c9c7acc7561570b9bffee6af721e61b322ac539a11a62bedc"
+    },
+    {
+      "path": "Editor/Geurts.GameForge.MultiplayerPrayers.Editor.asmdef",
+      "sha256": "2cfa429e1a354ad168c50b020293176e2c2595d371ec470fc78b9e987d645366"
+    },
+    {
+      "path": "Editor/Geurts.GameForge.MultiplayerPrayers.Editor.asmdef.meta",
+      "sha256": "17225f4ff693bcd2d2e319d83ef02428c4c39ebd44e1daf2a1737265e380bddf"
+    },
+    {
+      "path": "Editor/MultiplayerInspectors.cs",
+      "sha256": "1ae8e18f5f68d323fca41612950d6a5e25e66a1f431fda1967853da22d4b7a63"
+    },
+    {
+      "path": "Editor/MultiplayerInspectors.cs.meta",
+      "sha256": "1ff182f84896b74deca763e3248a34817a2b35c0a8a2efe859f0c99d4140f17d"
+    },
+    {
+      "path": "Editor/MultiplayerNetworkSetup.cs",
+      "sha256": "ca7279e10b48ee2b433db131510715ba3034543e9953509b215cae088aefdb77"
+    },
+    {
+      "path": "Editor/MultiplayerNetworkSetup.cs.meta",
+      "sha256": "6233490d915a0af5fca662c068f2072b8992b307e3ccf841cf2ac9281f543ff3"
+    },
+    {
+      "path": "Editor/MultiplayerPreparation.cs",
+      "sha256": "14acab6dd8c390bcc3441fd49c580821af24ba013397cf568c03a15576eedb20"
+    },
+    {
+      "path": "Editor/MultiplayerPreparation.cs.meta",
+      "sha256": "6370f21d2283ae365642fe72a0df11420c927f2ba224ef2a73e1ee9ee7d99ddf"
+    },
+    {
+      "path": "Editor/MultiplayerSettingsView.cs",
+      "sha256": "2efe05abe3f0b6dd600092a895d92e9f3804108712018adc6f4d71f9ac406ad7"
+    },
+    {
+      "path": "Editor/MultiplayerSettingsView.cs.meta",
+      "sha256": "aca5280d0fd3fa93c952cefb0471c6b70ca5f31cc4707bd6d85ab94ce18aa23b"
+    },
+    {
+      "path": "Editor/MultiplayerWindow.cs",
+      "sha256": "8b09e2b9956dfd56f47d87b5f831f9214dc28345fef7639ac32d1eee38b097aa"
+    },
+    {
+      "path": "Editor/MultiplayerWindow.cs.meta",
+      "sha256": "035acecbb90ce5f826573699de28e95f2d14cc92951626083868647af1d47f4c"
+    },
+    {
       "path": "Tests/Editor.meta",
       "sha256": "64faa9e0a61dd5d27fe37ee64813523fc633e90ea683de522fe92ef0c9f44868"
     },
     {
+      "path": "Tests/Editor/CoopAdmissionTests.cs",
+      "sha256": "a400c71e56ec62590aa1e4dcf1b7b239b72d7777dc6da1f71c4a6be2cf1a44b2"
+    },
+    {
+      "path": "Tests/Editor/CoopAdmissionTests.cs.meta",
+      "sha256": "7bdc9ab7077a73255719403787eaa7073fdc15ebe43f867a89e42e2766d70c1a"
+    },
+    {
       "path": "Tests/Editor/Geurts.GameForge.MultiplayerPrayers.Editor.Tests.asmdef",
-      "sha256": "e6a2fb85719290fbac8a384b5264e8d5b312e80b5867542735d3df54fabe24dd"
+      "sha256": "162bb67ecc6085e3a155d4cd2a910826bc7541870fd13684750bd3020d301b67"
     },
     {
       "path": "Tests/Editor/Geurts.GameForge.MultiplayerPrayers.Editor.Tests.asmdef.meta",
@@ -175,6 +474,57 @@
     {
       "path": "Tests/Editor/MultiplayerFoundationTests.cs.meta",
       "sha256": "d2e3f791014f516c9f41f4e867882e95a34bb7c7f03cc31a799e40a8a24efae8"
+    },
+    {
+      "path": "Integrations~/Steam/Runtime/Geurts.GameForge.MultiplayerPrayers.Steam.asmdef",
+      "sha256": "0f91e78f1e1e8d60baa5ea20f77e69ceb8a9f082e4161e9fa26f277d41ce1afa"
+    },
+    {
+      "path": "Integrations~/Steam/Runtime/Geurts.GameForge.MultiplayerPrayers.Steam.asmdef.meta",
+      "sha256": "7fc710260d348bdc5370fd3ea6342630f11419fb5f808ec4a51153308faed618"
+    },
+    {
+      "path": "Integrations~/Steam/Runtime/SteamMultiplayerIntegrationBrick.cs",
+      "sha256": "f55c4cbd205dfcb8f119c8742455ea635ff135c33d68252f8f434237985bd171"
+    },
+    {
+      "path": "Integrations~/Steam/Runtime/SteamMultiplayerIntegrationBrick.cs.meta",
+      "sha256": "58c454147af5da4610df628413e630ad0561d0395599aad61e469fc795d5b10a"
+    },
+    {
+      "path": "Integrations~/Steam/Tests/Editor.meta",
+      "sha256": "ef2af95430621dfbcca911ef34ae0e2ed7e3284396cb59ec4c04b46707ce2ebf"
+    },
+    {
+      "path": "Integrations~/Steam/Tests/Editor/Geurts.GameForge.MultiplayerPrayers.Steam.Editor.Tests.asmdef",
+      "sha256": "68af3e579982a092332b23b0766ffe0faef907cb07f425316422ee8b12e9276a"
+    },
+    {
+      "path": "Integrations~/Steam/Tests/Editor/Geurts.GameForge.MultiplayerPrayers.Steam.Editor.Tests.asmdef.meta",
+      "sha256": "85270d63c5984ec4d12f7066546517b00cf47a7f828c7a7a46b4109d3e532fcc"
+    },
+    {
+      "path": "Integrations~/Steam/Tests/Editor/SteamLifetimeTests.cs",
+      "sha256": "24eb54ab2e669adf2dbe8674e8b5fa99b872dacdefc77b068a68259a4989fb14"
+    },
+    {
+      "path": "Integrations~/Steam/Tests/Editor/SteamLifetimeTests.cs.meta",
+      "sha256": "d1ae66e9acddaca7e83cfb2db51bb01e3bea182c74812ccb85bf633813942f67"
     }
-  ]
+  ],
+  "windowsNewerProduction": {
+    "build": {
+      "success": true,
+      "development": false,
+      "errors": 0,
+      "warnings": 12,
+      "unityVersion": "6000.6.5f1",
+      "backend": "Mono",
+      "stripping": "High",
+      "candidate": "e502bc79a3391df7f4635265f3de00b50289dfb7"
+    },
+    "artifact": "C:/Dev/MP2NE/WinMono/CoopProbe.exe",
+    "log": "C:/Dev/MP2NE/WindowsBuild.log",
+    "scope": "Unity6000.6.5f1 Windows x64 Mono High-stripped production player: two-player baseline, content transition, cleanup and native-off Steam gate."
+  }
 }
