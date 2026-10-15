@@ -45,7 +45,7 @@ namespace Geurts.GameForge.MultiplayerPrayers.Editor
             try
             {
                 var actions = ScriptableObject.CreateInstance<InputActionAsset>();
-                var map = new InputActionMap("coop"); var move = map.AddAction("move", InputActionType.Value, expectedControlType: "Vector2");
+                var map = new InputActionMap("coop"); var move = map.AddAction("move", InputActionType.Value); move.expectedControlType = "Vector2";
                 move.AddCompositeBinding("2DVector").With("Up", "<Keyboard>/w").With("Down", "<Keyboard>/s").With("Left", "<Keyboard>/a").With("Right", "<Keyboard>/d");
                 move.AddBinding("<Gamepad>/leftStick"); actions.AddActionMap(map);
                 AssetDatabase.CreateAsset(actions, root + "/DATA_Multiplayer_MoveActions.asset");
