@@ -68,6 +68,8 @@ namespace Geurts.GameForge.MultiplayerPrayers.Validation
                 ushort port = ushort.Parse(Arg("--coop-port", "17770"), CultureInfo.InvariantCulture);
                 if (_role == "host") _session.Host(profile, port); else _session.Join(profile, "127.0.0.1", port);
                 _receipt.bootstrapOwned = _session.Manager.gameObject.scene.name == "SCN_BigBang";
+                // Bound this multi-process fixture's rendering/worker load without changing the production transport profile.
+                _session.Manager.ClientManager.SetFrameRate(120); _session.Manager.ServerManager.SetFrameRate(120);
                 var simulator = _session.Manager.TransportManager.LatencySimulator;
                 simulator.SetLatency((long)_latency); simulator.SetPacketLoss(_loss); simulator.SetOutOfOrder(_loss * .5); simulator.SetEnabled(_latency > 0 || _loss > 0);
                 _reconnectAt = elapsed + 8; _phase = 1;

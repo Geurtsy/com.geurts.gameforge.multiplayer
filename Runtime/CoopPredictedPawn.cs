@@ -64,6 +64,10 @@ namespace Geurts.GameForge.MultiplayerPrayers
         public override void OnStartNetwork()
         {
             base.OnStartNetwork();
+            // FishNet instantiates remote runtime prefabs into the client's active content scene.
+            // Retain the entire party on both peers, so ordinary additive content unload cannot destroy replication state.
+            if (gameObject.scene != NetworkManager.gameObject.scene)
+                UnityEngine.SceneManagement.SceneManager.MoveGameObjectToScene(gameObject, NetworkManager.gameObject.scene);
             var driver = NetworkManager.GetComponent<MultiplayerNetworkDriver>();
             _snapshotDivisor = driver.Configuration.simulationTickRate / driver.Configuration.snapshotRate;
             _lastServerTick = uint.MaxValue;

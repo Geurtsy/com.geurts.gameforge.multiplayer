@@ -53,6 +53,9 @@ namespace Geurts.GameForge.MultiplayerPrayers.Validation
             PlayerSettings.SetScriptingBackend(NamedBuildTarget.Standalone, ScriptingImplementation.Mono2x);
             PlayerSettings.SetApiCompatibilityLevel(NamedBuildTarget.Standalone, ApiCompatibilityLevel.NET_Standard);
             PlayerSettings.SetManagedStrippingLevel(NamedBuildTarget.Standalone, ManagedStrippingLevel.High);
+            var settings = new BrickSettingsStore(project + "/ProjectSettings/GeurtsGameForge");
+            settings.RegisterValidation(Geurts.GameForge.Steam.SteamBrick.PackageId, new Geurts.GameForge.Steam.SteamBrick().ValidateSettingsJson);
+            settings.Save(Geurts.GameForge.Steam.SteamBrick.PackageId, new Geurts.GameForge.Steam.SteamConfiguration { windowsBackend = "Mono" });
             AssetDatabase.SaveAssets();
             string evidence = project + "E"; string output = evidence + "/WinMono/CoopProbe.exe"; Directory.CreateDirectory(Path.GetDirectoryName(output));
             var report = BuildPipeline.BuildPlayer(new BuildPlayerOptions { scenes = new[] { boot, content }, locationPathName = output,

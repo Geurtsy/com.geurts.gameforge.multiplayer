@@ -20,7 +20,7 @@ $taskProcesses = [Collections.Generic.List[object]]::new()
 function Start-CoopProbe([string]$Role, [int]$Index, [bool]$Failure, [long]$Capture, [bool]$Reconnect) {
     $taskOutput = Join-Path $taskRoot ($Index.ToString() + '.json')
     $taskLog = Join-Path $taskRoot ($Index.ToString() + '.log')
-    $taskArgs = @('-batchmode','-nographics','-logFile',$taskLog,'--coop-role',$Role,'--coop-out',$taskOutput,'--coop-capture',$Capture.ToString(),'--coop-port',$Port.ToString(),'--coop-expected',$Players.ToString())
+    $taskArgs = @('-batchmode','-nographics','-job-worker-count','2','-logFile',$taskLog,'--coop-role',$Role,'--coop-out',$taskOutput,'--coop-capture',$Capture.ToString(),'--coop-port',$Port.ToString(),'--coop-expected',$Players.ToString())
     if ($Failure) { $taskArgs += @('--coop-failure','1') }
     if ($Reconnect) { $taskArgs += @('--coop-reconnect','1') }
     if ($Scenario -eq 'Adverse') { $taskArgs += @('--coop-latency','50','--coop-jitter','10','--coop-loss','0.02') }
