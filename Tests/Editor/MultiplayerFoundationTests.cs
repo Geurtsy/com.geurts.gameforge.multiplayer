@@ -67,6 +67,16 @@ namespace Geurts.GameForge.MultiplayerPrayers.Tests
             foreach (double value in new[] { double.NaN, double.NegativeInfinity, -1d }) Assert.Throws<ArgumentOutOfRangeException>(() => samples.Record(value));
             Assert.That(samples.Read().Count, Is.EqualTo(1)); Assert.That(samples.Read().AverageMilliseconds, Is.EqualTo(25));
         }
+        /// <summary>Checks the high-frequency record path with the actual runtime allocator counter after construction.</summary>
+        [Test]
+        public void RecordingUsesBoundedStorageWithoutAllocating()
+        {
+            var samples = new LatencyWindow(256); samples.Record(1);
+            long before = GC.GetAllocatedBytesForCurrentThread();
+            for (int i = 0; i < 10000; i++) samples.Record(i % 250);
+            long allocated = GC.GetAllocatedBytesForCurrentThread() - before;
+            Assert.That(allocated, Is.Zero); Assert.That(samples.Read().Count, Is.EqualTo(256));
+        }
         /// <summary>Freezes defaults and invalidates stale caller references when the owner stops.</summary>
         [Test]
         public void ServiceCopiesConfigurationAndStopsIdempotently()
@@ -86,7 +96,12 @@ namespace Geurts.GameForge.MultiplayerPrayers.Tests
                 var store = new BrickSettingsStore(root); store.RegisterValidation(MultiplayerPrayersBrick.PackageId, new MultiplayerPrayersBrick().ValidateSettingsJson);
                 string path = Path.Combine(root, MultiplayerPrayersBrick.PackageId + ".json");
                 foreach (string text in new[] { "{broken", JsonUtility.ToJson(new BrickSettingsRecord { id = MultiplayerPrayersBrick.PackageId, enabled = false, json = "{\"schemaVersion\":2}" }) })
-                { File.WriteAllText(path, text); Assert.Throws<InvalidDataException>(() => store.Load<MultiplayerConfiguration>(MultiplayerPrayersBrick.PackageId)); Assert.That(File.ReadAllText(path), Is.EqualTo(text)); }
+                {
+                    File.WriteAllText(path, text);
+                    Assert.Throws<InvalidDataException>(() => store.Load<MultiplayerConfiguration>(MultiplayerPrayersBrick.PackageId));
+                    Assert.Throws<InvalidDataException>(() => store.Save(MultiplayerPrayersBrick.PackageId, new MultiplayerConfiguration()));
+                    Assert.That(File.ReadAllText(path), Is.EqualTo(text));
+                }
             }
             finally { if (File.Exists(Path.Combine(root, MultiplayerPrayersBrick.PackageId + ".json"))) File.Delete(Path.Combine(root, MultiplayerPrayersBrick.PackageId + ".json")); Directory.Delete(root); }
         }
@@ -99,6 +114,7 @@ namespace Geurts.GameForge.MultiplayerPrayers.Tests
             {
                 registry.Register(new Foundation()); registry.Register(new MultiplayerPrayersBrick());
                 Assert.That(registry.TryGet<MultiplayerPreparationService>(out var first), Is.True);
+                Assert.That(Directory.Exists(root), Is.False, "Startup must not create settings or session storage.");
                 registry.SetEnabled(MultiplayerPrayersBrick.PackageId, false);
                 Assert.That(registry.TryGet<MultiplayerPreparationService>(out _), Is.False); Assert.Throws<ObjectDisposedException>(() => first.Review(1));
                 registry.SetEnabled(MultiplayerPrayersBrick.PackageId, true);

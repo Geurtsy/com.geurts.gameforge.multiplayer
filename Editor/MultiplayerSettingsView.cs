@@ -17,6 +17,7 @@ namespace Geurts.GameForge.MultiplayerPrayers.Editor
     [CustomEditor(typeof(MultiplayerSettingsView))]
     internal sealed class MultiplayerSettingsEditor : ForgeThemedEditor
     {
+        protected override string Help => "Prepare 2–8 player action co-op defaults here, then use Save preparation defaults in the owning Multiplayer Prayers window. God owns the settings file; invalid values are rejected without repair. Timing, upload and queue values are review budgets only, not applied network limits. For example, 60 Hz simulation and 30 Hz snapshots have separate 16.67 ms and 33.33 ms intervals. The future FishNet adapter must apply and measure actual settings. Resolve MultiplayerPreparationService through God for supported code extensions; do not create another manager.";
         protected override IEnumerable<ForgeAuthoringObjectResult> EvaluateAuthoring()
         {
             foreach (Object item in targets) yield return MultiplayerAuthoring.Evaluate((MultiplayerSettingsView)item);
