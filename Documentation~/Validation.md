@@ -1,6 +1,8 @@
 # Validation and delivery
 
-Package version: 0.1.0. Candidate status: unpublished preparation foundation.
+Package version: 0.1.0. Candidate status: preparation development source; versioned release and consumer adoption remain pending.
+
+Owning repository: [Geurtsy/com.geurts.gameforge.multiplayerprayers](https://github.com/Geurtsy/com.geurts.gameforge.multiplayerprayers). Publication of development source does not pass the native, networking or versioned-release gates below.
 
 ## Repeatable checks
 
@@ -20,7 +22,7 @@ Use Git-resolved candidate packages in an isolated short-root Unity fixture. Rec
 
 ## Release gates still required
 
-- New owning remote repository, source publication and a verified immutable versioned release. No new repository URL is fabricated here.
+- A verified immutable versioned package release after the applicable acceptance gates. Remote development source is not a released catalogue package.
 - Native window/embedded Odin appearance and interaction checks at normal/narrow sizes, light/dark skins and normal/high scaling. Background compilation alone cannot pass those checks. Interactive desktop testing was not authorized by this request.
 - FishNet/FishySteamworks/Steamworks.NET cohort installation, compilation and actual transport integration.
 - Local and multi-device host/client sessions with 2, 4 and 8 total players; late join, disconnect/rejoin, host loss and retained-bootstrap transitions.

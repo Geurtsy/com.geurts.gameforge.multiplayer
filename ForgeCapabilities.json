@@ -2,7 +2,7 @@
   "schemaVersion": "1.0.0",
   "packageId": "com.geurts.gameforge.multiplayerprayers",
   "packageVersion": "0.1.0",
-  "maturity": "unpublished_preparation_candidate",
+  "maturity": "preparation_source_candidate",
   "prerequisites": [
     { "id": "com.geurts.gameforge.god", "kind": "package", "minimumVersion": "0.39.3", "required": true, "detail": "Sole required Forge brick; owns lifecycle, settings and Editor presentation APIs." },
     { "id": "com.unity.modules.jsonserialize", "kind": "package", "minimumVersion": "1.0.0", "required": true, "detail": "Unity JSON configuration serialization." },
@@ -21,6 +21,6 @@
   "validation": {
     "unityVersion": "6000.6.3f1",
     "scope": "16 focused preparation tests passed on each of Unity 6000.6.3f1 and 6000.6.5f1. A 6000.6.3f1 Windows x64 Mono High-stripped player passed six preparation checks. Exact source/evidence is recorded in Documentation~/ValidationResults.json. Empty operations means no ForgeOperations provider is declared.",
-    "unverified": ["network_connections", "native_editor_interaction", "il2cpp_and_other_player_profiles", "native_steam", "multi_device_latency_bandwidth", "remote_publication", "consumer_installation"]
+    "unverified": ["network_connections", "native_editor_interaction", "il2cpp_and_other_player_profiles", "native_steam", "multi_device_latency_bandwidth", "immutable_package_release", "consumer_installation"]
   }
 }

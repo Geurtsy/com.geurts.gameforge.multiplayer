@@ -6,6 +6,12 @@
   "unity": "6000.6",
   "unityRelease": "3f1",
   "author": { "name": "Geurts Game Forge" },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/Geurtsy/com.geurts.gameforge.multiplayerprayers.git"
+  },
+  "documentationUrl": "https://github.com/Geurtsy/com.geurts.gameforge.multiplayerprayers/blob/main/README.md",
+  "changelogUrl": "https://github.com/Geurtsy/com.geurts.gameforge.multiplayerprayers/blob/main/CHANGELOG.md",
   "samples": [
     { "displayName": "Local co-op acceptance recipe", "path": "Samples~/LocalCoop", "description": "Human local-test recipe; no playable network sample is implemented." },
     { "displayName": "Steam co-op acceptance recipe", "path": "Samples~/SteamCoop", "description": "Human Steam test recipe; requires the future adapter and actual separate devices/accounts." }
