@@ -99,7 +99,7 @@ namespace Geurts.GameForge.MultiplayerPrayers
                 root.SetActive(true);
                 if (!_manager.Initialized) { UnityEngine.Object.Destroy(root); _manager = null; throw new InvalidOperationException("FishNet failed to initialize the authored root."); }
                 _manager.TimeManager.SetTickRate((ushort)_configuration.simulationTickRate);
-                _manager.PredictionManager.SetMaximumServerReplicates(3);
+                _manager.GetComponent<FishNet.Managing.Predicting.PredictionManager>().SetMaximumServerReplicates(3);
                 _manager.ServerManager.OnServerConnectionState += ServerState;
                 _manager.ServerManager.OnAuthenticationResult += Authenticated;
                 _manager.ServerManager.OnRemoteConnectionState += RemoteState;
@@ -114,6 +114,7 @@ namespace Geurts.GameForge.MultiplayerPrayers
             }
             _manager.TransportManager.Transport.SetPort(port);
             _manager.TransportManager.Transport.SetMaximumClients(_configuration.maximumPlayers);
+            if (_manager.TransportManager.Transport is FishNet.Transporting.Tugboat.Tugboat local) { local.SetTimeout(8, false); local.SetTimeout(8, true); }
             _hostRequested = false; _clientRequested = false; _admissions.Clear(); _latency.Clear(); _deadline = Time.realtimeSinceStartupAsDouble + 15;
             ServerReceivedBytes = ClientReceivedBytes = ServerReceivedPackets = ClientReceivedPackets = 0; MaximumReceivedPacketBytes = 0;
         }
