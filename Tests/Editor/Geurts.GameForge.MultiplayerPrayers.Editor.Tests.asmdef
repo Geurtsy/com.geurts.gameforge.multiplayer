@@ -1,0 +1,9 @@
+{
+  "name": "Geurts.GameForge.MultiplayerPrayers.Editor.Tests",
+  "references": ["Geurts.GameForge.MultiplayerPrayers", "Geurts.GameForge.MultiplayerPrayers.Editor", "Geurts.GameForge.God", "Geurts.GameForge.God.Editor"],
+  "includePlatforms": ["Editor"],
+  "optionalUnityReferences": ["TestAssemblies"],
+  "autoReferenced": false,
+  "overrideReferences": true,
+  "precompiledReferences": ["nunit.framework.dll", "Sirenix.OdinInspector.Attributes.dll"]
+}

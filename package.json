@@ -1,0 +1,13 @@
+{
+  "name": "com.geurts.gameforge.multiplayerprayers",
+  "version": "0.1.0",
+  "displayName": "Geurts Game Forge Multiplayer Prayers",
+  "description": "Preparation foundation for 2–8 player action co-op: God-owned lifecycle, validated configuration, latency/bandwidth budget review and bounded RTT observations. FishNet hosting, FishySteamworks transport, replication and Steam sessions are not implemented by this initial package.",
+  "unity": "6000.6",
+  "unityRelease": "3f1",
+  "author": { "name": "Geurts Game Forge" },
+  "dependencies": {
+    "com.geurts.gameforge.god": "0.39.3",
+    "com.unity.modules.jsonserialize": "1.0.0"
+  }
+}

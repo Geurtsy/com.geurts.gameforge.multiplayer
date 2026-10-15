@@ -1,0 +1,105 @@
+{
+  "schemaVersion": "1.0.0",
+  "packageVersion": "0.1.0",
+  "recordedDate": "2026-10-15",
+  "commandmentsCommit": "2d7e3ff8038da1398532786f0f53206b1345d5c1",
+  "target": "2–8 player action co-op",
+  "owners": [
+    {
+      "package": "com.geurts.gameforge.bigbang",
+      "version": "0.8.8",
+      "commit": "5bcbdf7bc0e7d110082e3bd7bbeedaa2c3d8e0d9",
+      "source": "https://github.com/Geurtsy/GeurtsGameForgeBigBang.git#5bcbdf7bc0e7d110082e3bd7bbeedaa2c3d8e0d9",
+      "localCheckout": "C:\\Dev\\SRS\\BB",
+      "scope": "Exact pinned package metadata inspected; selected lifecycle/settings/runtime and Editor implementations inspected separately."
+    },
+    {
+      "package": "com.geurts.gameforge.documentation",
+      "version": "0.15.3",
+      "commit": "0b003200424af7498fde5e1e98738d80ab20ebbe",
+      "source": "https://github.com/Geurtsy/com.geurts.gameforge.commandments.git#0b003200424af7498fde5e1e98738d80ab20ebbe",
+      "localCheckout": "C:\\Dev\\SRS\\Compat",
+      "scope": "Exact pinned package metadata inspected; selected lifecycle/settings/runtime and Editor implementations inspected separately."
+    },
+    {
+      "package": "com.geurts.gameforge.god",
+      "version": "0.39.3",
+      "commit": "5e1c38f0be577c68bb4e49b0e872440d5015ac81",
+      "source": "https://github.com/Geurtsy/com.geurts.gameforge.god.git#5e1c38f0be577c68bb4e49b0e872440d5015ac81",
+      "localCheckout": "C:\\Dev\\SRS\\God",
+      "scope": "Exact pinned package metadata inspected; selected lifecycle/settings/runtime and Editor implementations inspected separately."
+    },
+    {
+      "package": "com.geurts.gameforge.steam",
+      "version": "0.3.0",
+      "commit": "1b1536ab96003e1eaab49373a4d9e8626b607f3f",
+      "source": "https://github.com/Geurtsy/com.geurts.gameforge.steam.git#1b1536ab96003e1eaab49373a4d9e8626b607f3f",
+      "localCheckout": "C:\\Dev\\SRS\\Steam",
+      "scope": "Exact pinned package metadata inspected; selected lifecycle/settings/runtime and Editor implementations inspected separately."
+    },
+    {
+      "package": "com.geurts.gameforge.diagnostics",
+      "version": "0.11.2",
+      "commit": "6ea3934c3b95f6c6a5dfe7df721e89292d71bd7f",
+      "source": "https://github.com/Geurtsy/com.geurts.gameforge.diagnostics.git#6ea3934c3b95f6c6a5dfe7df721e89292d71bd7f",
+      "localCheckout": "C:\\Dev\\SRS\\Diagnostics",
+      "scope": "Exact pinned package metadata inspected; selected lifecycle/settings/runtime and Editor implementations inspected separately."
+    },
+    {
+      "package": "com.geurts.gameforge.angels",
+      "version": "0.9.6",
+      "commit": "ae8667cc63aa1aa98eba2fddecb079bcdb2cd77c",
+      "source": "https://github.com/Geurtsy/com.geurts.gameforge.angels.git#ae8667cc63aa1aa98eba2fddecb079bcdb2cd77c",
+      "localCheckout": "C:\\Dev\\SRS\\Angels",
+      "scope": "Exact pinned package metadata inspected; selected lifecycle/settings/runtime and Editor implementations inspected separately."
+    },
+    {
+      "package": "com.geurts.gameforge.settings",
+      "version": "0.7.3",
+      "commit": "243fb080d77761aba93d9b0aeb1f8c7a8c4569b4",
+      "source": "https://github.com/Geurtsy/com.geurts.gameforge.settings.git#243fb080d77761aba93d9b0aeb1f8c7a8c4569b4",
+      "localCheckout": "C:\\Dev\\SRS\\Settings",
+      "scope": "Exact pinned package metadata inspected; selected lifecycle/settings/runtime and Editor implementations inspected separately."
+    },
+    {
+      "package": "com.geurts.gameforge.sceneloading",
+      "version": "0.7.2",
+      "commit": "c53cbe5d69675ed39da027f5364c2c0da460ca7a",
+      "source": "https://github.com/Geurtsy/com.geurts.gameforge.sceneloading.git#c53cbe5d69675ed39da027f5364c2c0da460ca7a",
+      "localCheckout": "C:\\Dev\\SRS\\Scenes",
+      "scope": "Exact pinned package metadata inspected; selected lifecycle/settings/runtime and Editor implementations inspected separately."
+    },
+    {
+      "package": "com.geurts.gameforge.saveload",
+      "version": "0.4.0",
+      "commit": "ad835c23eb5684d83f26ab2c0dcfd3648b762103",
+      "source": "https://github.com/Geurtsy/com.geurts.gameforge.saveload.git#ad835c23eb5684d83f26ab2c0dcfd3648b762103",
+      "localCheckout": "C:\\Dev\\SRS\\Saves",
+      "scope": "Exact pinned package metadata inspected; selected lifecycle/settings/runtime and Editor implementations inspected separately."
+    },
+    {
+      "package": "com.geurts.gameforge.audio",
+      "version": "0.9.4",
+      "commit": "51ff80e7cf2e18b7a49cfafacb2b475f75636cd4",
+      "source": "https://github.com/Geurtsy/com.geurts.gameforge.audio.git#51ff80e7cf2e18b7a49cfafacb2b475f75636cd4",
+      "localCheckout": "C:\\Dev\\SRS\\Audio",
+      "scope": "Exact pinned package metadata inspected; selected lifecycle/settings/runtime and Editor implementations inspected separately."
+    },
+    {
+      "package": "com.geurts.gameforge.userinterface",
+      "version": "0.13.2",
+      "commit": "f05d5bed388e7ca61bd0cadbbfd578aaf09ca09d",
+      "source": "https://github.com/Geurtsy/com.geurts.gameforge.userinterface.git#f05d5bed388e7ca61bd0cadbbfd578aaf09ca09d",
+      "localCheckout": "C:\\Dev\\SRS\\UI",
+      "scope": "Exact pinned package metadata inspected; selected lifecycle/settings/runtime and Editor implementations inspected separately."
+    },
+    {
+      "package": "com.geurts.gameforge.objectpooling",
+      "version": "0.8.2",
+      "commit": "1aba149fc7687d9976c4cfd7d18221e0d888b4b4",
+      "source": "https://github.com/Geurtsy/com.geurts.gameforge.objectpooling.git#1aba149fc7687d9976c4cfd7d18221e0d888b4b4",
+      "localCheckout": "C:\\Dev\\SRS\\Pools",
+      "scope": "Exact pinned package metadata inspected; selected lifecycle/settings/runtime and Editor implementations inspected separately."
+    }
+  ]
+}

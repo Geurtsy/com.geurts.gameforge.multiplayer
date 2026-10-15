@@ -1,0 +1,10 @@
+{
+  "schemaVersion": "1.0.0",
+  "packageId": "com.geurts.gameforge.multiplayerprayers",
+  "packageVersion": "0.1.0",
+  "previousVersion": "0.0.0",
+  "currentDocuments": ["README.md", "Documentation~/GettingStarted.md", "Documentation~/Architecture.md", "Documentation~/Latency.md", "Documentation~/SteamIntegration.md", "Documentation~/Validation.md"],
+  "historicalDocuments": [],
+  "examples": [],
+  "integrationRecipes": []
+}

@@ -1,0 +1,8 @@
+/Library/
+/Temp/
+/Obj/
+/Builds/
+/Evidence/
+*.csproj
+*.sln
+*.user

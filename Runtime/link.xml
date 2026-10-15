@@ -1,0 +1,6 @@
+<linker>
+  <assembly fullname="Geurts.GameForge.MultiplayerPrayers">
+    <type fullname="Geurts.GameForge.MultiplayerPrayers.MultiplayerPrayersBrick" preserve="all" />
+    <type fullname="Geurts.GameForge.MultiplayerPrayers.MultiplayerConfiguration" preserve="all" />
+  </assembly>
+</linker>

@@ -1,0 +1,8 @@
+{
+  "name": "Geurts.GameForge.MultiplayerPrayers",
+  "rootNamespace": "Geurts.GameForge.MultiplayerPrayers",
+  "references": ["Geurts.GameForge.God", "QFSW.QC"],
+  "autoReferenced": true,
+  "overrideReferences": true,
+  "precompiledReferences": ["Sirenix.OdinInspector.Attributes.dll"]
+}

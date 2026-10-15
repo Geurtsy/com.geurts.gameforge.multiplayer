@@ -1,0 +1,37 @@
+param([string]$Root = (Split-Path -Parent $PSScriptRoot))
+$ErrorActionPreference = 'Stop'
+$taskRoot = [IO.Path]::GetFullPath($Root)
+$taskPackage = Get-Content -LiteralPath (Join-Path $taskRoot 'package.json') -Raw | ConvertFrom-Json
+$taskCapabilities = Get-Content -LiteralPath (Join-Path $taskRoot 'ForgeCapabilities.json') -Raw | ConvertFrom-Json
+$taskDocuments = Get-Content -LiteralPath (Join-Path $taskRoot 'ReleaseDocumentation.json') -Raw | ConvertFrom-Json
+if ($taskPackage.name -ne $taskCapabilities.packageId -or $taskPackage.name -ne $taskDocuments.packageId) { throw 'Package identities differ.' }
+if ($taskPackage.version -ne $taskCapabilities.packageVersion -or $taskPackage.version -ne $taskDocuments.packageVersion) { throw 'Package versions differ.' }
+if ($taskPackage.version -ne '0.1.0') { throw 'Update the initial-candidate source gate deliberately for a new release.' }
+$taskBrick = [IO.File]::ReadAllText((Join-Path $taskRoot 'Runtime/MultiplayerPrayersBrick.cs'))
+if (-not $taskBrick.Contains('PackageVersion = "' + $taskPackage.version + '"')) { throw 'Runtime version differs.' }
+foreach ($taskDependency in $taskPackage.dependencies.PSObject.Properties) {
+    if ($taskDependency.Value -match '(git|https?|file):') { throw 'A package dependency contains a non-semantic source.' }
+    $taskMatch = @($taskCapabilities.prerequisites | Where-Object { $_.id -eq $taskDependency.Name -and $_.required -and $_.minimumVersion -eq $taskDependency.Value })
+    if ($taskMatch.Count -ne 1) { throw ('Prerequisite mismatch: ' + $taskDependency.Name) }
+}
+foreach ($taskFeature in $taskCapabilities.features) {
+    if ($taskFeature.id -notmatch '^[a-z0-9]+(?:_[a-z0-9]+)*$') { throw 'Invalid feature ID.' }
+    if (-not $taskFeature.implemented -and @($taskFeature.operations).Count) { throw 'A planned feature declares operations.' }
+}
+if (@($taskCapabilities.operations).Count) { throw 'No ForgeOperations provider is implemented by this preparation candidate.' }
+foreach ($taskDocument in $taskDocuments.currentDocuments) { if (-not (Test-Path -LiteralPath (Join-Path $taskRoot $taskDocument) -PathType Leaf)) { throw ('Missing guide: ' + $taskDocument) } }
+$taskMax = 0; $taskCount = 0
+foreach ($taskFile in Get-ChildItem -LiteralPath $taskRoot -File -Recurse -Force | Where-Object { $_.FullName -notmatch '[\\/]\.git[\\/]' }) {
+    $taskCount++; $taskMax = [Math]::Max($taskMax, $taskFile.FullName.Length)
+    if ($taskFile.FullName.Length -ge 260) { throw ('Path exceeds limit: ' + $taskFile.FullName) }
+    if ($taskFile.Extension -in @('.cs','.md','.json','.asmdef','.xml','.ps1') -or $taskFile.Name -in @('.gitattributes','.gitignore')) {
+        $taskText = [IO.File]::ReadAllText($taskFile.FullName)
+        if ($taskText -match '(?<!\r)\n|\r(?!\n)') { throw ('Authored text is not CRLF: ' + $taskFile.FullName) }
+        if ($taskFile.Extension -in @('.json','.asmdef')) { $null = $taskText | ConvertFrom-Json }
+        if ($taskFile.Extension -eq '.cs' -and -not $taskText.StartsWith('// IMPORTANT: This script must comply with')) { throw ('Missing reusable-source header: ' + $taskFile.FullName) }
+        if ($taskFile.Extension -eq '.cs' -and $taskFile.FullName.StartsWith((Join-Path $taskRoot 'Runtime'))) {
+            if ($taskText -match '\busing UnityEditor|\busing Steamworks|\busing FishNet|\bDontDestroyOnLoad\s*\(') { throw 'Unexpected runtime ownership/dependency boundary.' }
+        }
+    }
+}
+[PSCustomObject]@{ Result='passed'; Package=$taskPackage.name; Version=$taskPackage.version; Files=$taskCount; MaximumSourcePathLength=$taskMax; Scope='Static preparation source checks only; Unity/native/network acceptance is separate.' } | ConvertTo-Json
