@@ -8,6 +8,7 @@ namespace Geurts.GameForge.MultiplayerPrayers.Editor
 {
     internal abstract class MultiplayerInspector : ForgeThemedEditor
     {
+        protected override bool AllowEditing => target is MultiplayerSessionControls || !EditorApplication.isPlayingOrWillChangePlaymode;
         protected override IEnumerable<ForgeAuthoringObjectResult> EvaluateAuthoring()
         {
             foreach (Object item in targets)

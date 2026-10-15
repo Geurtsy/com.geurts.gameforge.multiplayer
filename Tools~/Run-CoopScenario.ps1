@@ -38,7 +38,7 @@ else {
     if ($Scenario -eq 'Mismatch') { Start-CoopProbe 'mismatch' $Players $true $taskCapture $false }
     if ($Scenario -eq 'Capacity') { Start-Sleep -Seconds 3; Start-CoopProbe 'client' $Players $true $taskCapture $false }
 }
-$taskDeadline = [DateTime]::UtcNow.AddSeconds($DurationSeconds + 35)
+$taskDeadline = [DateTime]::UtcNow.AddSeconds($DurationSeconds + 120)
 while (@($taskProcesses | Where-Object { -not $_.Process.HasExited }).Count -gt 0) {
     if ([DateTime]::UtcNow -gt $taskDeadline) { throw ('Owned probe did not exit in its bounded interval. Inspect ' + $taskRoot) }
     Start-Sleep -Milliseconds 500

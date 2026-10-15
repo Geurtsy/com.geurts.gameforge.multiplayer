@@ -1,0 +1,6 @@
+{
+  "name": "Geurts.GameForge.MultiplayerPrayers.Steam",
+  "rootNamespace": "Geurts.GameForge.MultiplayerPrayers.Steam",
+  "references": ["Geurts.GameForge.God", "Geurts.GameForge.MultiplayerPrayers"],
+  "autoReferenced": true
+}

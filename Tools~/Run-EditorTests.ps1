@@ -1,6 +1,7 @@
 param(
     [string]$ProjectRoot = 'C:\Dev\MPT',
-    [string]$UnityPath = 'C:\Program Files\Unity\Hub\Editor\6000.6.3f1\Editor\Unity.exe'
+    [string]$UnityPath = 'C:\Program Files\Unity\Hub\Editor\6000.6.3f1\Editor\Unity.exe',
+    [string]$AssemblyNames = 'Geurts.GameForge.MultiplayerPrayers.Editor.Tests;Geurts.GameForge.MultiplayerPrayers.Steam.Editor.Tests'
 )
 $ErrorActionPreference = 'Stop'
 $taskProject = [IO.Path]::GetFullPath($ProjectRoot)
@@ -10,7 +11,7 @@ if (-not (Test-Path -LiteralPath $taskEvidence)) { New-Item -ItemType Directory 
 $taskId = 'Editor-' + [DateTime]::UtcNow.ToString('yyyyMMdd-HHmmss-fff')
 $taskXml = Join-Path $taskEvidence ($taskId + '.xml')
 $taskLog = Join-Path $taskEvidence ($taskId + '.log')
-$taskArgs = @('-batchmode','-nographics','-projectPath',('"' + $taskProject + '"'),'-runTests','-testPlatform','EditMode','-assemblyNames','Geurts.GameForge.MultiplayerPrayers.Editor.Tests','-testResults',('"' + $taskXml + '"'),'-logFile',('"' + $taskLog + '"'))
+$taskArgs = @('-batchmode','-nographics','-projectPath',('"' + $taskProject + '"'),'-runTests','-testPlatform','EditMode','-assemblyNames',$AssemblyNames,'-testResults',('"' + $taskXml + '"'),'-logFile',('"' + $taskLog + '"'))
 $taskProcess = Start-Process -FilePath $UnityPath -ArgumentList $taskArgs -WindowStyle Hidden -Wait -PassThru
 if (-not (Test-Path -LiteralPath $taskXml)) { throw ('Unity produced no test results. Exit ' + $taskProcess.ExitCode + '; inspect ' + $taskLog) }
 [xml]$taskResult = Get-Content -LiteralPath $taskXml -Raw

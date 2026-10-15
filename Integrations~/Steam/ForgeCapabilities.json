@@ -1,0 +1,16 @@
+{
+  "schemaVersion": "1.0.0",
+  "packageId": "com.geurts.gameforge.multiplayerprayers.steam",
+  "packageVersion": "0.2.0",
+  "maturity": "integration_source_candidate",
+  "prerequisites": [
+    { "id": "com.geurts.gameforge.god", "kind": "package", "minimumVersion": "0.39.3", "required": true },
+    { "id": "com.geurts.gameforge.multiplayerprayers", "kind": "package", "minimumVersion": "0.2.0", "required": true },
+    { "id": "com.geurts.gameforge.steam", "kind": "package", "minimumVersion": "0.3.0", "required": true }
+  ],
+  "features": [
+    { "id": "steam_transport_lifetime", "description": "Dependency-ordered transport closure before native Steam shutdown.", "implemented": true, "maturity": "candidate", "provider": "runtime", "operations": [], "validation": ["registry_order_tests", "real_native_shutdown_pending"] }
+  ],
+  "operations": [],
+  "validation": { "scope": "Core cohort validation record; native Steam acceptance pending." }
+}

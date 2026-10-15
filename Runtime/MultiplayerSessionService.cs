@@ -34,15 +34,20 @@ namespace Geurts.GameForge.MultiplayerPrayers
         private NetworkManager _manager;
         private bool _hostRequested, _clientRequested, _disposed;
         private IDisposable _diagnosticsRegistration;
+        private IDisposable _steamLifetime;
+        private bool _steamTransportClosed;
         private double _deadline;
+        private uint _fingerprint;
         public COOP_SESSION_STATE State { get; private set; }
         public string Result { get; private set; } = "Idle. Choose Host or Join explicitly.";
+        public string CleanupFailure { get; private set; } = "";
         public NetworkManager Manager => _manager;
         public bool IsConnected => State == COOP_SESSION_STATE.HOSTING || State == COOP_SESSION_STATE.CONNECTED;
         public bool HasHostAuthority => _manager && _manager.IsServerStarted;
         public int PingMilliseconds => IsConnected && _latency.Read().HasSamples ? (int)_latency.Read().AverageMilliseconds : -1;
         public int AdmittedPlayers { get { int count = 0; foreach (Admission admission in _admissions.Values) if (admission.Spawned) count++; return count; } }
         public LatencySnapshot Latency => _latency.Read();
+        public bool SteamLifetimeBound => _steamLifetime != null;
         public ulong ServerReceivedBytes { get; private set; }
         public ulong ClientReceivedBytes { get; private set; }
         public ulong ServerReceivedPackets { get; private set; }
@@ -52,6 +57,24 @@ namespace Geurts.GameForge.MultiplayerPrayers
 
         internal MultiplayerSessionService(BrickContext context, MultiplayerConfiguration configuration)
         { _context = context; _configuration = JsonUtility.FromJson<MultiplayerConfiguration>(JsonUtility.ToJson(configuration)); }
+
+        /// <summary>Binds the optional integration owner's dependency-ordered stop before the Steam native owner stops.</summary>
+        /// <param name="owner">God context for the separately installed Steam integration brick.</param>
+        /// <returns>An idempotent lease; its release closes Steam transport callbacks while the native owner is still alive.</returns>
+        public IDisposable BindSteamLifetime(BrickContext owner)
+        {
+            if (_disposed) throw new ObjectDisposedException(nameof(MultiplayerSessionService));
+            if (owner == null || owner.Owner != "com.geurts.gameforge.multiplayerprayers.steam") throw new ArgumentException("Use the optional Multiplayer Prayers Steam integration owner.", nameof(owner));
+            if (_steamLifetime != null) throw new InvalidOperationException("A Steam multiplayer lifetime is already bound.");
+            _steamLifetime = new ForgeRegistration(() =>
+            {
+                _steamLifetime = null;
+                if (_disposed || !_manager || _profile.Transport != COOP_TRANSPORT.STEAM_P2P) return;
+                Fail("Steam integration/native owner stopped. Transport closed before native shutdown. Start a fresh supported Steam session before retrying.");
+                ShutdownTransport(); _steamTransportClosed = true;
+            });
+            return _steamLifetime;
+        }
 
         /// <summary>Starts a server then its local client on the selected profile, including the local player within the 2–8 player cap.</summary>
         /// <param name="profile">Reviewed inactive root and pawn.</param><param name="port">Local UDP port; Steam P2P uses its configured virtual port.</param>
@@ -84,7 +107,8 @@ namespace Geurts.GameForge.MultiplayerPrayers
             if (port == 0) throw new ArgumentOutOfRangeException(nameof(port));
             string issue = profile ? profile.ValidateProfile() : "Assign a multiplayer network profile.";
             if (!string.IsNullOrEmpty(issue)) throw new InvalidOperationException(issue);
-            if (profile.Transport == COOP_TRANSPORT.STEAM_P2P && !SteamReady()) throw new InvalidOperationException("Steam P2P requires the Steam brick's READY native session. Configure and enable it first; local development can use Tugboat.");
+            if (profile.Transport == COOP_TRANSPORT.STEAM_P2P && (!SteamLifetimeBound || !SteamReady())) throw new InvalidOperationException("Steam P2P requires its optional lifecycle integration and the Steam brick's READY native session. Install/enable both first; local development can use Tugboat.");
+            if (profile.Transport == COOP_TRANSPORT.STEAM_P2P && _steamTransportClosed) throw new InvalidOperationException("The previous Steam transport was shut down. Re-enable Multiplayer Prayers in a fresh supported native session before retrying.");
             if (_manager && _profile != profile) throw new InvalidOperationException("A different profile requires stopping/re-enabling this brick to release the existing manager.");
             if (_manager && (_manager.TransportManager.Transport.GetConnectionState(true) != LocalConnectionState.Stopped || _manager.TransportManager.Transport.GetConnectionState(false) != LocalConnectionState.Stopped))
                 throw new InvalidOperationException("The previous transport is still stopping. Wait before retrying.");
@@ -119,6 +143,7 @@ namespace Geurts.GameForge.MultiplayerPrayers
             _manager.TransportManager.Transport.SetMaximumClients(_configuration.maximumPlayers);
             if (_manager.TransportManager.Transport is FishNet.Transporting.Tugboat.Tugboat local) { local.SetTimeout(8, false); local.SetTimeout(8, true); }
             _hostRequested = false; _clientRequested = false; _admissions.Clear(); _latency.Clear(); _deadline = Time.realtimeSinceStartupAsDouble + 15;
+            _fingerprint = profile.Fingerprint(_configuration); CleanupFailure = "";
             ServerReceivedBytes = ClientReceivedBytes = ServerReceivedPackets = ClientReceivedPackets = 0; MaximumReceivedPacketBytes = 0;
         }
         private bool SteamReady() => _context.TryGet<IForgePlatformStatus>(out var status) && status.Snapshot.ProviderId == "steam" &&
@@ -157,10 +182,10 @@ namespace Geurts.GameForge.MultiplayerPrayers
             if (_admissions.Count >= _configuration.maximumPlayers) { connection.Disconnect(true); return; }
             _admissions[connection] = new Admission { Deadline = Time.realtimeSinceStartupAsDouble + 8 };
         }
-        private void SendHello() => _manager.ClientManager.Broadcast(new CoopHello { Protocol = 1, Fingerprint = _profile.Fingerprint(_configuration) }, Channel.Reliable);
+        private void SendHello() => _manager.ClientManager.Broadcast(new CoopHello { Protocol = 1, Fingerprint = _fingerprint }, Channel.Reliable);
         private void ReceiveHello(NetworkConnection connection, CoopHello message, Channel channel)
         {
-            if (!_admissions.TryGetValue(connection, out var admission) || admission.Hello || message.Protocol != 1 || message.Fingerprint != _profile.Fingerprint(_configuration))
+            if (!_admissions.TryGetValue(connection, out var admission) || admission.Hello || message.Protocol != 1 || message.Fingerprint != _fingerprint)
             { connection.Disconnect(true); return; }
             admission.Hello = true; TrySpawn(connection, admission);
         }
@@ -199,19 +224,30 @@ namespace Geurts.GameForge.MultiplayerPrayers
         public void Leave()
         { if (_disposed) return; State = COOP_SESSION_STATE.LEAVING; Result = "Leaving session…"; StopTransport(); if (!_manager) { State = COOP_SESSION_STATE.IDLE; Result = "Idle."; } }
         private void Fail(string reason) { State = COOP_SESSION_STATE.FAILED; Result = reason; StopTransport(); _latency.Clear(); }
-        private void StopTransport() { _hostRequested = false; _clientRequested = false; if (!_manager) return; _manager.ClientManager.StopConnection(); _manager.ServerManager.StopConnection(true); }
+        private void StopTransport()
+        {
+            _hostRequested = false; _clientRequested = false; if (!_manager) return;
+            try { _manager.ClientManager.StopConnection(); } catch (Exception error) { CloseFailure(error); }
+            try { _manager.ServerManager.StopConnection(true); } catch (Exception error) { CloseFailure(error); }
+        }
+        private void ShutdownTransport() { try { _manager.TransportManager.Transport.Shutdown(); } catch (Exception error) { CloseFailure(error); } }
+        private void CloseFailure(Exception error)
+        { CleanupFailure = "Transport cleanup failed: " + error.Message; Result = CleanupFailure + ". Start a fresh supported session."; if (!_disposed) State = COOP_SESSION_STATE.FAILED; }
         /// <summary>Withdraws callbacks and destroys the bootstrap-owned manager on God stop; repeated disposal is safe.</summary>
         public void Dispose()
         {
             if (_disposed) return; _disposed = true; StopTransport();
             if (_manager)
             {
+                // Synchronously close vendor sockets/callbacks before a dependency owner can shut down native Steam.
+                ShutdownTransport();
                 _manager.ServerManager.OnServerConnectionState -= ServerState; _manager.ServerManager.OnAuthenticationResult -= Authenticated; _manager.ServerManager.OnRemoteConnectionState -= RemoteState;
                 _manager.SceneManager.OnClientLoadedStartScenes -= ScenesReady; _manager.ClientManager.OnClientConnectionState -= ClientState; _manager.ClientManager.OnAuthenticated -= SendHello;
                 _manager.ServerManager.UnregisterBroadcast<CoopHello>(ReceiveHello); _manager.ClientManager.UnregisterBroadcast<CoopWelcome>(ReceiveWelcome); _manager.TimeManager.OnRoundTripTimeUpdated -= RecordRtt;
                 _manager.TransportManager.Transport.OnServerReceivedData -= ServerReceived; _manager.TransportManager.Transport.OnClientReceivedData -= ClientReceived;
                 UnityEngine.Object.Destroy(_manager.gameObject); _manager = null;
             }
+            _steamLifetime?.Dispose(); _steamLifetime = null;
             _diagnosticsRegistration?.Dispose(); _diagnosticsRegistration = null;
             _admissions.Clear(); _latency.Clear(); State = COOP_SESSION_STATE.DISPOSED; Result = "Multiplayer brick stopped.";
         }

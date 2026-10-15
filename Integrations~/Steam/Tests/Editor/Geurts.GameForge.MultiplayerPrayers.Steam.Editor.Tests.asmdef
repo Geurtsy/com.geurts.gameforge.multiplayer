@@ -1,0 +1,9 @@
+{
+  "name": "Geurts.GameForge.MultiplayerPrayers.Steam.Editor.Tests",
+  "references": ["Geurts.GameForge.God", "Geurts.GameForge.MultiplayerPrayers", "Geurts.GameForge.MultiplayerPrayers.Steam"],
+  "includePlatforms": ["Editor"],
+  "optionalUnityReferences": ["TestAssemblies"],
+  "autoReferenced": false,
+  "overrideReferences": true,
+  "precompiledReferences": ["nunit.framework.dll"]
+}

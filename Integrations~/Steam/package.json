@@ -1,0 +1,14 @@
+{
+  "name": "com.geurts.gameforge.multiplayerprayers.steam",
+  "version": "0.2.0",
+  "displayName": "Geurts Game Forge Multiplayer Prayers Steam Integration",
+  "description": "Optional dependency-ordered Steam transport lifetime for Multiplayer Prayers. Closes FishySteamworks sockets/callbacks before the existing Steam native owner stops; initializes no native session.",
+  "unity": "6000.6",
+  "unityRelease": "3f1",
+  "author": { "name": "Geurts Game Forge" },
+  "dependencies": {
+    "com.geurts.gameforge.god": "0.39.3",
+    "com.geurts.gameforge.multiplayerprayers": "0.2.0",
+    "com.geurts.gameforge.steam": "0.3.0"
+  }
+}

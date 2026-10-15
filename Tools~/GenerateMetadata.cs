@@ -11,7 +11,11 @@ namespace Geurts.GameForge.MultiplayerPrayers.Validation
         /// <summary>Creates missing source metadata only, preserving all existing GUIDs and deleting only its fixture staging assets.</summary>
         public static void Run()
         {
-            const string source = "C:/Dev/MP";
+            Generate("C:/Dev/MP");
+            Generate("C:/Dev/MP/Integrations~/Steam");
+        }
+        private static void Generate(string source)
+        {
             const string staging = "Assets/_Generated/MultiplayerMetadata";
             if (AssetDatabase.IsValidFolder(staging) || Directory.Exists(staging)) throw new InvalidOperationException("Metadata staging already exists; preserve it and inspect before retrying.");
             if (!AssetDatabase.IsValidFolder("Assets/_Generated")) AssetDatabase.CreateFolder("Assets", "_Generated");

@@ -1,0 +1,10 @@
+{
+  "schemaVersion": "1.0.0",
+  "packageId": "com.geurts.gameforge.multiplayerprayers.steam",
+  "packageVersion": "0.2.0",
+  "previousVersion": "0.0.0",
+  "currentDocuments": ["README.md", "CHANGELOG.md"],
+  "historicalDocuments": [],
+  "examples": [],
+  "integrationRecipes": []
+}
