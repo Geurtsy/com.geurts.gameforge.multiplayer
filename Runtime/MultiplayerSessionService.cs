@@ -33,6 +33,7 @@ namespace Geurts.GameForge.MultiplayerPrayers
         private MultiplayerNetworkProfile _profile;
         private NetworkManager _manager;
         private bool _hostRequested, _clientRequested, _disposed;
+        private IDisposable _diagnosticsRegistration;
         private double _deadline;
         public COOP_SESSION_STATE State { get; private set; }
         public string Result { get; private set; } = "Idle. Choose Host or Join explicitly.";
@@ -91,6 +92,7 @@ namespace Geurts.GameForge.MultiplayerPrayers
             if (!_manager)
             {
                 if (NetworkManager.Instances.Count != 0) throw new InvalidOperationException("Another FishNet manager already exists. Keep one Multiplayer Prayers owner.");
+                if (ForgeDiagnostics.Network != null) throw new InvalidOperationException("Another diagnostics network provider is registered. Release the competing owner first.");
                 _profile = profile;
                 var root = UnityEngine.Object.Instantiate(profile.ManagerPrefab.gameObject); root.name = "CTRL_Multiplayer_NetworkHost";
                 SceneManager.MoveGameObjectToScene(root, scene);
@@ -111,6 +113,7 @@ namespace Geurts.GameForge.MultiplayerPrayers
                 _manager.TimeManager.OnRoundTripTimeUpdated += RecordRtt;
                 _manager.TransportManager.Transport.OnServerReceivedData += ServerReceived;
                 _manager.TransportManager.Transport.OnClientReceivedData += ClientReceived;
+                _diagnosticsRegistration = ForgeDiagnostics.RegisterNetwork(this);
             }
             _manager.TransportManager.Transport.SetPort(port);
             _manager.TransportManager.Transport.SetMaximumClients(_configuration.maximumPlayers);
@@ -150,6 +153,7 @@ namespace Geurts.GameForge.MultiplayerPrayers
         private void Authenticated(NetworkConnection connection, bool authenticated)
         {
             if (!authenticated || !connection.IsActive) return;
+            if (!_hostRequested || (State != COOP_SESSION_STATE.STARTING_HOST && State != COOP_SESSION_STATE.HOSTING)) { connection.Disconnect(true); return; }
             if (_admissions.Count >= _configuration.maximumPlayers) { connection.Disconnect(true); return; }
             _admissions[connection] = new Admission { Deadline = Time.realtimeSinceStartupAsDouble + 8 };
         }
@@ -175,7 +179,7 @@ namespace Geurts.GameForge.MultiplayerPrayers
             _manager.ServerManager.Broadcast(connection, new CoopWelcome { Protocol = 1 }, true, Channel.Reliable);
         }
         private void ReceiveWelcome(CoopWelcome message, Channel channel)
-        { if (message.Protocol != 1) { Fail("Host admission protocol is unsupported."); return; } State = _hostRequested ? COOP_SESSION_STATE.HOSTING : COOP_SESSION_STATE.CONNECTED; Result = _hostRequested ? "Hosting. Local player admitted; remote players may join." : "Connected. Host owns authoritative gameplay."; }
+        { if (State != COOP_SESSION_STATE.STARTING_HOST && State != COOP_SESSION_STATE.JOINING) return; if (message.Protocol != 1) { Fail("Host admission protocol is unsupported."); return; } State = _hostRequested ? COOP_SESSION_STATE.HOSTING : COOP_SESSION_STATE.CONNECTED; Result = _hostRequested ? "Hosting. Local player admitted; remote players may join." : "Connected. Host owns authoritative gameplay."; }
         private void RemoteState(NetworkConnection connection, RemoteConnectionStateArgs args)
         { if (args.ConnectionState == RemoteConnectionState.Stopped) _admissions.Remove(connection); }
         private void RecordRtt(long milliseconds) { if (milliseconds >= 0 && milliseconds <= 600000) _latency.Record(milliseconds); }
@@ -208,6 +212,7 @@ namespace Geurts.GameForge.MultiplayerPrayers
                 _manager.TransportManager.Transport.OnServerReceivedData -= ServerReceived; _manager.TransportManager.Transport.OnClientReceivedData -= ClientReceived;
                 UnityEngine.Object.Destroy(_manager.gameObject); _manager = null;
             }
+            _diagnosticsRegistration?.Dispose(); _diagnosticsRegistration = null;
             _admissions.Clear(); _latency.Clear(); State = COOP_SESSION_STATE.DISPOSED; Result = "Multiplayer brick stopped.";
         }
     }

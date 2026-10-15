@@ -97,7 +97,7 @@ namespace Geurts.GameForge.MultiplayerPrayers.Validation
             }
             if (_phase == 2 && elapsed >= _cleanupAt)
             {
-                BrickHost.Current.SetEnabled(MultiplayerPrayersBrick.PackageId, false); _phase = 3; _cleanupAt = elapsed + .5;
+                BrickHost.Shutdown(); _phase = 3; _cleanupAt = elapsed + .5;
             }
             if (_phase == 3 && elapsed >= _cleanupAt)
             {

@@ -6,7 +6,7 @@ $taskCapabilities = Get-Content -LiteralPath (Join-Path $taskRoot 'ForgeCapabili
 $taskDocuments = Get-Content -LiteralPath (Join-Path $taskRoot 'ReleaseDocumentation.json') -Raw | ConvertFrom-Json
 if ($taskPackage.name -ne $taskCapabilities.packageId -or $taskPackage.name -ne $taskDocuments.packageId) { throw 'Package identities differ.' }
 if ($taskPackage.version -ne $taskCapabilities.packageVersion -or $taskPackage.version -ne $taskDocuments.packageVersion) { throw 'Package versions differ.' }
-if ($taskPackage.version -ne '0.1.0') { throw 'Update the initial-candidate source gate deliberately for a new release.' }
+if ($taskPackage.version -ne '0.2.0') { throw 'Update the networking-candidate source gate deliberately for a new release.' }
 $taskBrick = [IO.File]::ReadAllText((Join-Path $taskRoot 'Runtime/MultiplayerPrayersBrick.cs'))
 if (-not $taskBrick.Contains('PackageVersion = "' + $taskPackage.version + '"')) { throw 'Runtime version differs.' }
 foreach ($taskDependency in $taskPackage.dependencies.PSObject.Properties) {
@@ -18,7 +18,7 @@ foreach ($taskFeature in $taskCapabilities.features) {
     if ($taskFeature.id -notmatch '^[a-z0-9]+(?:_[a-z0-9]+)*$') { throw 'Invalid feature ID.' }
     if (-not $taskFeature.implemented -and @($taskFeature.operations).Count) { throw 'A planned feature declares operations.' }
 }
-if (@($taskCapabilities.operations).Count) { throw 'No ForgeOperations provider is implemented by this preparation candidate.' }
+if (@($taskCapabilities.operations).Count) { throw 'No ForgeOperations provider is implemented by this networking candidate.' }
 foreach ($taskDocument in $taskDocuments.currentDocuments) { if (-not (Test-Path -LiteralPath (Join-Path $taskRoot $taskDocument) -PathType Leaf)) { throw ('Missing guide: ' + $taskDocument) } }
 $taskMax = 0; $taskCount = 0
 foreach ($taskFile in Get-ChildItem -LiteralPath $taskRoot -File -Recurse -Force | Where-Object { $_.FullName -notmatch '[\\/]\.git[\\/]' }) {
@@ -32,8 +32,8 @@ foreach ($taskFile in Get-ChildItem -LiteralPath $taskRoot -File -Recurse -Force
         if ($taskFile.Extension -in @('.json','.asmdef')) { $null = $taskText | ConvertFrom-Json }
         if ($taskFile.Extension -eq '.cs' -and -not $taskText.StartsWith('// IMPORTANT: This script must comply with')) { throw ('Missing reusable-source header: ' + $taskFile.FullName) }
         if ($taskFile.Extension -eq '.cs' -and $taskFile.FullName.StartsWith((Join-Path $taskRoot 'Runtime'))) {
-            if ($taskText -match '\busing UnityEditor|\busing Steamworks|\busing FishNet|\bDontDestroyOnLoad\s*\(') { throw 'Unexpected runtime ownership/dependency boundary.' }
+            if ($taskText -match '\busing UnityEditor|\busing Steamworks|\bDontDestroyOnLoad\s*\(') { throw 'Unexpected runtime ownership/dependency boundary.' }
         }
     }
 }
-[PSCustomObject]@{ Result='passed'; Package=$taskPackage.name; Version=$taskPackage.version; Files=$taskCount; MaximumSourcePathLength=$taskMax; Scope='Static preparation source checks only; Unity/native/network acceptance is separate.' } | ConvertTo-Json
+[PSCustomObject]@{ Result='passed'; Package=$taskPackage.name; Version=$taskPackage.version; Files=$taskCount; MaximumSourcePathLength=$taskMax; Scope='Static networking source checks only; Unity/native/network acceptance is separate.' } | ConvertTo-Json

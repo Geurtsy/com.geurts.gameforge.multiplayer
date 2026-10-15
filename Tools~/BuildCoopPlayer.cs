@@ -33,10 +33,23 @@ namespace Geurts.GameForge.MultiplayerPrayers.Validation
                 scene = EditorSceneManager.NewScene(NewSceneSetup.EmptyScene, NewSceneMode.Single);
                 if (!EditorSceneManager.SaveScene(scene, content)) throw new IOException("Content save failed.");
             }
+            // NewScene(Single) may unload assets which were only retained by an Editor local variable.
+            // Reacquire persistent profile references after opening the actual owned bootstrap.
+            var bootstrap = EditorSceneManager.OpenScene(boot, OpenSceneMode.Single);
+            foreach (var root in bootstrap.GetRootGameObjects())
+            {
+                if (!root.TryGetComponent<PlayerCoopProbe>(out var probe)) continue;
+                var data = new SerializedObject(probe);
+                data.FindProperty("_local").objectReferenceValue = AssetDatabase.LoadAssetAtPath<MultiplayerNetworkProfile>(MultiplayerNetworkSetup.LocalRoot + "/DATA_Multiplayer_NetworkProfile.asset");
+                data.FindProperty("_steam").objectReferenceValue = AssetDatabase.LoadAssetAtPath<MultiplayerNetworkProfile>(MultiplayerNetworkSetup.SteamRoot + "/DATA_Multiplayer_NetworkProfile.asset");
+                if (!data.FindProperty("_local").objectReferenceValue || !data.FindProperty("_steam").objectReferenceValue) throw new InvalidOperationException("Persistent profile reference admission failed.");
+                data.ApplyModifiedPropertiesWithoutUndo(); EditorUtility.SetDirty(probe);
+            }
+            EditorSceneManager.MarkSceneDirty(bootstrap); if (!EditorSceneManager.SaveScene(bootstrap)) throw new IOException("Probe reference save failed.");
             EditorBuildSettings.scenes = new[] { new EditorBuildSettingsScene(boot, true), new EditorBuildSettingsScene(content, true) };
             BuildProfile.SetActiveBuildProfile(null);
             if (!EditorUserBuildSettings.SwitchActiveBuildTarget(BuildTargetGroup.Standalone, BuildTarget.StandaloneWindows64)) throw new InvalidOperationException("Windows target failed.");
-            PlayerSettings.companyName = "GeurtsValidation"; PlayerSettings.productName = "MultiplayerPrayersCoop020";
+            PlayerSettings.companyName = "GeurtsValidation"; PlayerSettings.productName = "MultiplayerPrayersCoop020Network";
             PlayerSettings.SetScriptingBackend(NamedBuildTarget.Standalone, ScriptingImplementation.Mono2x);
             PlayerSettings.SetApiCompatibilityLevel(NamedBuildTarget.Standalone, ApiCompatibilityLevel.NET_Standard);
             PlayerSettings.SetManagedStrippingLevel(NamedBuildTarget.Standalone, ManagedStrippingLevel.High);
@@ -45,7 +58,8 @@ namespace Geurts.GameForge.MultiplayerPrayers.Validation
             var report = BuildPipeline.BuildPlayer(new BuildPlayerOptions { scenes = new[] { boot, content }, locationPathName = output,
                 target = BuildTarget.StandaloneWindows64, options = BuildOptions.None });
             File.WriteAllText(evidence + "/WindowsBuild.json", JsonUtility.ToJson(new BuildReceipt { success = report.summary.result == BuildResult.Succeeded,
-                errors = report.summary.totalErrors, warnings = report.summary.totalWarnings, unityVersion = Application.unityVersion, backend = "Mono", stripping = "High" }, true));
+                errors = report.summary.totalErrors, warnings = report.summary.totalWarnings, unityVersion = Application.unityVersion, backend = "Mono", stripping = "High",
+                candidate = Newtonsoft.Json.Linq.JObject.Parse(File.ReadAllText(project + "/Packages/packages-lock.json"))["dependencies"]["com.geurts.gameforge.multiplayerprayers"]["hash"].ToString() }, true));
             if (report.summary.result != BuildResult.Succeeded) throw new InvalidOperationException("Co-op build failed: " + report.summary.result);
         }
         private static MultiplayerNetworkProfile Profile(bool steam)
@@ -56,6 +70,6 @@ namespace Geurts.GameForge.MultiplayerPrayers.Validation
         }
         private static void Folder(string path)
         { if (AssetDatabase.IsValidFolder(path)) return; string parent = Path.GetDirectoryName(path).Replace('\\', '/'); Folder(parent); AssetDatabase.CreateFolder(parent, Path.GetFileName(path)); }
-        [Serializable] private sealed class BuildReceipt { public bool success; public int errors, warnings; public string unityVersion, backend, stripping; }
+        [Serializable] private sealed class BuildReceipt { public bool success; public int errors, warnings; public string unityVersion, backend, stripping, candidate; }
     }
 }
