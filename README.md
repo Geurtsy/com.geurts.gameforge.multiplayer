@@ -14,6 +14,8 @@ Required for the preparation package: Unity 6000.6.3f1 or newer, God at its decl
 
 The selected implementation direction is **FishNet + client-host**, **Tugboat for local tests**, and **FishySteamworks through Steamworks.NET for Steam**. Follow the [current multiplayer policy](https://github.com/Geurtsy/GeurtsGameForge_Commandments/blob/2d7e3ff8038da1398532786f0f53206b1345d5c1/GeurtsTechniques/GeurtsMultiplayerTechnique.md).
 
+Preparation validation: 16 focused tests passed on each of Unity 6000.6.3f1 and 6000.6.5f1; the minimum Editor's Windows x64 Mono High-stripped player passed six preparation checks. Native Editor acceptance, actual networking/latency and Steam remain unverified. See the scoped [validation record](Documentation~/Validation.md).
+
 - [Getting started and settings](Documentation~/GettingStarted.md)
 - [Package architecture and source review](Documentation~/Architecture.md)
 - [Latency and bandwidth review](Documentation~/Latency.md)

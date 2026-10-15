@@ -25,7 +25,7 @@ foreach ($taskFile in Get-ChildItem -LiteralPath $taskRoot -File -Recurse -Force
     $taskCount++; $taskMax = [Math]::Max($taskMax, $taskFile.FullName.Length)
     if ($taskFile.FullName.Length -ge 260) { throw ('Path exceeds limit: ' + $taskFile.FullName) }
     $taskRelative = $taskFile.FullName.Substring($taskRoot.Length + 1)
-    if ($taskRelative -notmatch '[~]' -and $taskFile.Extension -ne '.meta' -and -not $taskFile.Name.StartsWith('.') -and -not (Test-Path -LiteralPath ($taskFile.FullName + '.meta'))) { throw ('Missing Unity import metadata: ' + $taskRelative) }
+    if ($taskRelative -notmatch '[~]|(^|[\\/])\.' -and $taskFile.Extension -ne '.meta' -and -not (Test-Path -LiteralPath ($taskFile.FullName + '.meta'))) { throw ('Missing Unity import metadata: ' + $taskRelative) }
     if ($taskFile.Extension -in @('.cs','.md','.json','.asmdef','.xml','.ps1') -or $taskFile.Name -in @('.gitattributes','.gitignore')) {
         $taskText = [IO.File]::ReadAllText($taskFile.FullName)
         if ($taskText -match '(?<!\r)\n|\r(?!\n)') { throw ('Authored text is not CRLF: ' + $taskFile.FullName) }

@@ -1,0 +1,180 @@
+{
+  "schemaVersion": "1.0.0",
+  "packageVersion": "0.1.0",
+  "recordedDate": "2026-10-15",
+  "status": "validated_preparation_candidate_unpublished",
+  "testedGitCommit": "67ecfcce0df2138a2f4f6c8fa56395df69162b19",
+  "testedSourceScope": "Runtime, Editor and Tests files including metadata match both Git-resolved fixtures byte-for-byte. Subsequent changes are excluded tooling and package-only documentation/capability/sample declarations.",
+  "minimumEditor": {
+    "result": "Passed",
+    "exitEvidence": "Completed log reports test-run exit code 0",
+    "skipped": 0,
+    "version": "6000.6.3f1",
+    "total": 16,
+    "log": "C:/Dev/MPTE/MinimumFinal.log",
+    "xml": "C:/Dev/MPTE/MinimumFinal.xml",
+    "failed": 0
+  },
+  "newerEditor": {
+    "result": "Passed",
+    "exitCode": 0,
+    "skipped": 0,
+    "version": "6000.6.5f1",
+    "total": 16,
+    "log": "C:/Dev/MPTNE/Newer.log",
+    "xml": "C:/Dev/MPTNE/Newer.xml",
+    "failed": 0
+  },
+  "windowsPlayer": {
+    "result": "C:/Dev/MPTE/Player.json",
+    "buildWarnings": 12,
+    "artifact": "C:/Dev/MPTE/WinMono/PreparationProbe.exe",
+    "buildSucceeded": true,
+    "warningOwner": "Existing Quantum Console source; no vendor files patched",
+    "probe": {
+      "success": true,
+      "checks": 6,
+      "unityVersion": "6000.6.3f1",
+      "scope": "Windows x64 Mono preparation only; no networking or native Steam",
+      "error": ""
+    },
+    "buildErrors": 0,
+    "editor": "6000.6.3f1",
+    "backend": "Mono",
+    "exitCode": 0,
+    "stripping": "High"
+  },
+  "vendor": {
+    "redistributed": false,
+    "odinVersion": "4.0.2.4",
+    "source": "C:/Dev/SRP/Assets/Plugins",
+    "privateCopiedNonMetadataPayloads": 327,
+    "quantumConsoleVersion": "2.6.7",
+    "changedPayloads": []
+  },
+  "supersededAttempt": {
+    "reason": "Zero tests; missing import metadata meant candidate code was ignored. Corrected through Unity-generated metadata before accepted runs.",
+    "accepted": false,
+    "xml": "C:/Dev/MPTE/Minimum.xml",
+    "candidate": "a9b6370a381a554233094bc16e262e61bf1cd6a5"
+  },
+  "unverified": [
+    "Native no-code and appearance acceptance",
+    "Actual network traffic and latency",
+    "FishNet/FishySteamworks cohort",
+    "IL2CPP and other player profiles",
+    "Steam accounts/AppID/session/overlay",
+    "Remote repository/publication",
+    "Catalogue entry and consumer installation"
+  ],
+  "sourceFiles": [
+    {
+      "path": "Editor/Geurts.GameForge.MultiplayerPrayers.Editor.asmdef",
+      "sha256": "fa6be940b181c42274565bf126f390be8ba7e9f34d357c6a040cb3d30f8fc0bf"
+    },
+    {
+      "path": "Editor/Geurts.GameForge.MultiplayerPrayers.Editor.asmdef.meta",
+      "sha256": "17225f4ff693bcd2d2e319d83ef02428c4c39ebd44e1daf2a1737265e380bddf"
+    },
+    {
+      "path": "Editor/MultiplayerPreparation.cs",
+      "sha256": "14acab6dd8c390bcc3441fd49c580821af24ba013397cf568c03a15576eedb20"
+    },
+    {
+      "path": "Editor/MultiplayerPreparation.cs.meta",
+      "sha256": "6370f21d2283ae365642fe72a0df11420c927f2ba224ef2a73e1ee9ee7d99ddf"
+    },
+    {
+      "path": "Editor/MultiplayerSettingsView.cs",
+      "sha256": "1cf0d1989b646a1633eff8e45ace0d8a893ddc0b09736311ecf59e9c194210a2"
+    },
+    {
+      "path": "Editor/MultiplayerSettingsView.cs.meta",
+      "sha256": "aca5280d0fd3fa93c952cefb0471c6b70ca5f31cc4707bd6d85ab94ce18aa23b"
+    },
+    {
+      "path": "Editor/MultiplayerWindow.cs",
+      "sha256": "cdf636764673ff208818aedaf261015d4c40fbe9b591df1cdb94682aae01dfeb"
+    },
+    {
+      "path": "Editor/MultiplayerWindow.cs.meta",
+      "sha256": "035acecbb90ce5f826573699de28e95f2d14cc92951626083868647af1d47f4c"
+    },
+    {
+      "path": "Runtime/Geurts.GameForge.MultiplayerPrayers.asmdef",
+      "sha256": "c6e17f6f9905f11945c5f6a146ff42d093894974c442f4f4bbee204adf6072bc"
+    },
+    {
+      "path": "Runtime/Geurts.GameForge.MultiplayerPrayers.asmdef.meta",
+      "sha256": "966b771fe03ad296aca29b4a267dea6068e7bb852ca24dbf65bed241aa52f12f"
+    },
+    {
+      "path": "Runtime/LatencyWindow.cs",
+      "sha256": "56d972b830a90fbb6c833554b9973fd93719510ec3b5a7c9a595654e79951513"
+    },
+    {
+      "path": "Runtime/LatencyWindow.cs.meta",
+      "sha256": "ff4c34ed8b08318778560aa4c2ccb00070ccc25855a58bb9010a2512906b2d50"
+    },
+    {
+      "path": "Runtime/link.xml",
+      "sha256": "8cafda1f3ccad0b3fc0aaecf1f8a8ead742a8df2aaf389c79a77ffece11061b0"
+    },
+    {
+      "path": "Runtime/link.xml.meta",
+      "sha256": "a2e9f36aa9b40c8e3e43b48a5c502badb8c1eb22661d4e2c904b594268f2e243"
+    },
+    {
+      "path": "Runtime/MultiplayerBudget.cs",
+      "sha256": "bd2a80df220e14597e4c73defffcfa5a598c3f5764c2f0b7bda28c31f8aa64d5"
+    },
+    {
+      "path": "Runtime/MultiplayerBudget.cs.meta",
+      "sha256": "e0638727aa762b754620b9b842ffe46a6b25d2734fe68dcfc11c1c3e6614ac13"
+    },
+    {
+      "path": "Runtime/MultiplayerConfiguration.cs",
+      "sha256": "96c850d527a2a58014c899fa0220349df044e0d85d9713a704cde051c4477ca7"
+    },
+    {
+      "path": "Runtime/MultiplayerConfiguration.cs.meta",
+      "sha256": "4c43fed9d68f4fda6470aa78f3bb460fea43f43990662f177ae69e4fcdf28198"
+    },
+    {
+      "path": "Runtime/MultiplayerPrayersBrick.cs",
+      "sha256": "941c5747979f13656df9b138b692db72577c976cdfbef3166a9f6a301ef45610"
+    },
+    {
+      "path": "Runtime/MultiplayerPrayersBrick.cs.meta",
+      "sha256": "bd49efea188b5dda8c55ac520ff8f22ca960f645b47b31d4a1dc41634b834253"
+    },
+    {
+      "path": "Runtime/MultiplayerPreparationService.cs",
+      "sha256": "f95573b69e06eee21fe714699baad84504a8c4c912eb20bd0541eed11efd9c88"
+    },
+    {
+      "path": "Runtime/MultiplayerPreparationService.cs.meta",
+      "sha256": "4a5004cd46d21b1663803c4bd96fcd54cc066c3c940d869e953736bd92b6e275"
+    },
+    {
+      "path": "Tests/Editor.meta",
+      "sha256": "64faa9e0a61dd5d27fe37ee64813523fc633e90ea683de522fe92ef0c9f44868"
+    },
+    {
+      "path": "Tests/Editor/Geurts.GameForge.MultiplayerPrayers.Editor.Tests.asmdef",
+      "sha256": "e6a2fb85719290fbac8a384b5264e8d5b312e80b5867542735d3df54fabe24dd"
+    },
+    {
+      "path": "Tests/Editor/Geurts.GameForge.MultiplayerPrayers.Editor.Tests.asmdef.meta",
+      "sha256": "53254806eee2d699330158f54f296056f22393e134307445b7fa6fa946508655"
+    },
+    {
+      "path": "Tests/Editor/MultiplayerFoundationTests.cs",
+      "sha256": "e082861ebb678427a321a82b1aab53ef9843c40eccf9739b81baf6ec8be52bbd"
+    },
+    {
+      "path": "Tests/Editor/MultiplayerFoundationTests.cs.meta",
+      "sha256": "d2e3f791014f516c9f41f4e867882e95a34bb7c7f03cc31a799e40a8a24efae8"
+    }
+  ]
+}

@@ -34,7 +34,8 @@ $taskText = ($taskManifest | ConvertTo-Json -Depth 10) -replace "`r?`n", "`r`n"
 [IO.File]::WriteAllText((Join-Path $taskTarget 'Packages\manifest.json'), $taskText + "`r`n", [Text.UTF8Encoding]::new($false))
 $taskEvidenceRoot = $taskTarget + 'E'
 New-Item -ItemType Directory -Path $taskEvidenceRoot | Out-Null
-$taskReceipt = [ordered]@{ candidate=$taskCandidate; packageRoot=$PackageRoot; project=$taskTarget; privateVendorSource=$taskVendorRoot; vendorScope='Existing licensed local fixture payload copied privately without vendor modifications or redistribution.'; editor='6000.6.3f1'; pathReserve=50; cacheEstimate=$taskGeneratedEstimate; cacheEstimateLength=$taskGeneratedEstimate.Length }
+$taskInitialVersion = ((Get-Content -LiteralPath (Join-Path $taskTarget 'ProjectSettings\ProjectVersion.txt') | Select-Object -First 1) -split ':\s*',2)[1]
+$taskReceipt = [ordered]@{ candidate=$taskCandidate; packageRoot=$PackageRoot; project=$taskTarget; privateVendorSource=$taskVendorRoot; vendorScope='Existing licensed local fixture payload copied privately without vendor modifications or redistribution.'; initialProjectEditor=$taskInitialVersion; pathReserve=50; cacheEstimate=$taskGeneratedEstimate; cacheEstimateLength=$taskGeneratedEstimate.Length }
 $taskText = ($taskReceipt | ConvertTo-Json -Depth 4) -replace "`r?`n", "`r`n"
 [IO.File]::WriteAllText((Join-Path $taskEvidenceRoot 'Fixture.json'), $taskText + "`r`n", [Text.UTF8Encoding]::new($false))
 $taskReceipt | ConvertTo-Json

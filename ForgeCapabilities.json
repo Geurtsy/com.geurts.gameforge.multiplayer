@@ -20,7 +20,7 @@
   "operations": [],
   "validation": {
     "unityVersion": "6000.6.3f1",
-    "scope": "Preparation candidate; exact execution results are recorded separately. Empty operations means no ForgeOperations provider is declared.",
-    "unverified": ["network_connections", "native_editor_interaction", "windows_player", "native_steam", "multi_device_latency_bandwidth", "remote_publication", "consumer_installation"]
+    "scope": "16 focused preparation tests passed on each of Unity 6000.6.3f1 and 6000.6.5f1. A 6000.6.3f1 Windows x64 Mono High-stripped player passed six preparation checks. Exact source/evidence is recorded in Documentation~/ValidationResults.json. Empty operations means no ForgeOperations provider is declared.",
+    "unverified": ["network_connections", "native_editor_interaction", "il2cpp_and_other_player_profiles", "native_steam", "multi_device_latency_bandwidth", "remote_publication", "consumer_installation"]
   }
 }
