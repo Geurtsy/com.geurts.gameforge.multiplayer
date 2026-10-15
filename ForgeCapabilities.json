@@ -1,26 +1,144 @@
 {
   "schemaVersion": "1.0.0",
   "packageId": "com.geurts.gameforge.multiplayerprayers",
-  "packageVersion": "0.1.0",
-  "maturity": "preparation_source_candidate",
+  "packageVersion": "0.2.0",
+  "maturity": "network_integration_source_candidate",
   "prerequisites": [
-    { "id": "com.geurts.gameforge.god", "kind": "package", "minimumVersion": "0.39.3", "required": true, "detail": "Sole required Forge brick; owns lifecycle, settings and Editor presentation APIs." },
-    { "id": "com.unity.modules.jsonserialize", "kind": "package", "minimumVersion": "1.0.0", "required": true, "detail": "Unity JSON configuration serialization." },
-    { "id": "odin_inspector", "kind": "licensed_integration", "minimumVersion": "", "required": true, "detail": "Separately licensed supported Odin installation through God prerequisites." },
-    { "id": "quantum_console", "kind": "licensed_integration", "minimumVersion": "", "required": true, "detail": "Separately licensed Quantum Console library through God prerequisites; console installation remains optional." }
+    {
+      "id": "com.geurts.gameforge.god",
+      "kind": "package",
+      "minimumVersion": "0.39.3",
+      "required": true,
+      "detail": "Sole required Forge brick; owns lifecycle, settings and Editor presentation APIs."
+    },
+    {
+      "id": "com.unity.modules.jsonserialize",
+      "kind": "package",
+      "minimumVersion": "1.0.0",
+      "required": true,
+      "detail": "Unity JSON configuration serialization."
+    },
+    {
+      "id": "odin_inspector",
+      "kind": "licensed_integration",
+      "minimumVersion": "",
+      "required": true,
+      "detail": "Separately licensed supported Odin installation through God prerequisites."
+    },
+    {
+      "id": "quantum_console",
+      "kind": "licensed_integration",
+      "minimumVersion": "",
+      "required": true,
+      "detail": "Separately licensed Quantum Console library through God prerequisites; console installation remains optional."
+    },
+    {
+      "id": "com.firstgeargames.fishnet",
+      "kind": "package",
+      "minimumVersion": "4.7.2",
+      "required": true,
+      "detail": "External unmodified FishNet; tag4.7.3 source reports package version4.7.2. Exact pin in implementation guide."
+    },
+    {
+      "id": "com.unity.inputsystem",
+      "kind": "package",
+      "minimumVersion": "1.20.0",
+      "required": true,
+      "detail": "Owned pawn input action."
+    },
+    {
+      "id": "com.unity.modules.uielements",
+      "kind": "package",
+      "minimumVersion": "1.0.0",
+      "required": true,
+      "detail": "Runtime sample controls."
+    }
   ],
   "features": [
-    { "id": "configuration_preparation", "description": "Offline co-op defaults with strict God settings admission and explicit Editor saves; no network configuration is applied.", "implemented": true, "maturity": "candidate", "provider": "editor", "operations": [], "validation": ["focused_editor_tests", "native_editor_acceptance_pending"] },
-    { "id": "timing_upload_estimates", "description": "Read-only timing and equal-recipient host payload estimates, explicitly separate from measurements and transport enforcement.", "implemented": true, "maturity": "candidate", "provider": "runtime", "operations": [], "validation": ["focused_editor_tests", "windows_player_acceptance_pending"] },
-    { "id": "bounded_rtt_window", "description": "Fixed-memory main-thread RTT sample statistics utility; no automatic telemetry source or loss inference.", "implemented": true, "maturity": "candidate", "provider": "runtime", "operations": [], "validation": ["focused_editor_tests", "actual_transport_measurements_pending"] },
-    { "id": "fishnet_client_host", "description": "Planned explicit FishNet host/join/leave, bootstrap ownership and host-server authority.", "implemented": false, "maturity": "planned", "provider": "none", "operations": [], "validation": ["not_implemented"] },
-    { "id": "steam_transport", "description": "Planned FishySteamworks cooperation with one Steamworks.NET native owner.", "implemented": false, "maturity": "planned", "provider": "none", "operations": [], "validation": ["not_implemented", "real_devices_accounts_required"] },
-    { "id": "replication_prediction", "description": "Planned workload-specific compact replication, observers and prediction/reconciliation.", "implemented": false, "maturity": "planned", "provider": "none", "operations": [], "validation": ["not_implemented", "game_design_required"] }
+    {
+      "id": "configuration_preparation",
+      "description": "Offline co-op defaults with strict God settings admission and explicit Editor saves; no network configuration is applied.",
+      "implemented": true,
+      "maturity": "candidate",
+      "provider": "editor",
+      "operations": [],
+      "validation": [
+        "focused_editor_tests",
+        "native_editor_acceptance_pending"
+      ]
+    },
+    {
+      "id": "timing_upload_estimates",
+      "description": "Read-only timing and equal-recipient host payload estimates, explicitly separate from measurements and transport enforcement.",
+      "implemented": true,
+      "maturity": "candidate",
+      "provider": "runtime",
+      "operations": [],
+      "validation": [
+        "focused_editor_tests",
+        "windows_player_acceptance_pending"
+      ]
+    },
+    {
+      "id": "bounded_rtt_window",
+      "description": "Fixed-memory main-thread RTT sample statistics utility; no automatic telemetry source or loss inference.",
+      "implemented": true,
+      "maturity": "candidate",
+      "provider": "runtime",
+      "operations": [],
+      "validation": [
+        "focused_editor_tests",
+        "actual_transport_measurements_pending"
+      ]
+    },
+    {
+      "id": "fishnet_client_host",
+      "description": "Planned explicit FishNet host/join/leave, bootstrap ownership and host-server authority.",
+      "implemented": false,
+      "maturity": "planned",
+      "provider": "none",
+      "operations": [],
+      "validation": [
+        "not_implemented"
+      ]
+    },
+    {
+      "id": "steam_transport",
+      "description": "Planned FishySteamworks cooperation with one Steamworks.NET native owner.",
+      "implemented": false,
+      "maturity": "planned",
+      "provider": "none",
+      "operations": [],
+      "validation": [
+        "not_implemented",
+        "real_devices_accounts_required"
+      ]
+    },
+    {
+      "id": "replication_prediction",
+      "description": "Planned workload-specific compact replication, observers and prediction/reconciliation.",
+      "implemented": false,
+      "maturity": "planned",
+      "provider": "none",
+      "operations": [],
+      "validation": [
+        "not_implemented",
+        "game_design_required"
+      ]
+    }
   ],
   "operations": [],
   "validation": {
     "unityVersion": "6000.6.3f1",
     "scope": "16 focused preparation tests passed on each of Unity 6000.6.3f1 and 6000.6.5f1. A 6000.6.3f1 Windows x64 Mono High-stripped player passed six preparation checks. Exact source/evidence is recorded in Documentation~/ValidationResults.json. Empty operations means no ForgeOperations provider is declared.",
-    "unverified": ["network_connections", "native_editor_interaction", "il2cpp_and_other_player_profiles", "native_steam", "multi_device_latency_bandwidth", "immutable_package_release", "consumer_installation"]
+    "unverified": [
+      "network_connections",
+      "native_editor_interaction",
+      "il2cpp_and_other_player_profiles",
+      "native_steam",
+      "multi_device_latency_bandwidth",
+      "immutable_package_release",
+      "consumer_installation"
+    ]
   }
 }

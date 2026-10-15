@@ -35,10 +35,10 @@ namespace Geurts.GameForge.MultiplayerPrayers.Editor
             DisposeSections(); _validation?.Dispose(); rootVisualElement.Clear();
             ForgeEditorTheme.ApplyToolkit(rootVisualElement);
             rootVisualElement.Add(Text("Geurts Game Forge Multiplayer Prayers · " + MultiplayerPrayersBrick.PackageVersion));
-            _message = Text("Preparation only. Hosting, joining, replication and native Steam are not implemented in 0.1.0."); rootVisualElement.Add(_message);
+            _message = Text("Explicit 2–8 player client-host setup. Local Tugboat and optional FishySteamworks share host-authoritative predicted movement. Native Steam acceptance remains separate."); rootVisualElement.Add(_message);
             _summary = Text(""); rootVisualElement.Add(_summary);
             var tabs = new Toolbar();
-            foreach (string title in new[] { "Configuration", "Budget review", "Help" })
+            foreach (string title in new[] { "Setup", "Configuration", "Budget review", "Help" })
             { string selected = title; tabs.Add(new ToolbarButton(() => Draw(selected)) { text = title }); }
             rootVisualElement.Add(tabs); _body = new ScrollView(); _body.style.flexGrow = 1; rootVisualElement.Add(_body);
             _validation = new ForgeAuthoringValidation(() => new[] { MultiplayerAuthoring.Evaluate(_view) });
@@ -53,7 +53,7 @@ namespace Geurts.GameForge.MultiplayerPrayers.Editor
                 }
             }
             catch (Exception error) { _message.text = "Configuration unavailable; saved bytes and the retained draft are preserved. " + error.Message; }
-            Draw("Configuration");
+            Draw("Setup");
         }
 
         private static void BrickSettingsStoreCheck(string json) => Geurts.GameForge.God.BrickSettingsStore.ValidateJson<MultiplayerConfiguration>(json);
@@ -73,15 +73,24 @@ namespace Geurts.GameForge.MultiplayerPrayers.Editor
         private void Draw(string tab)
         {
             DisposeSections(); _body.Clear(); _save = null; _saveReason = null;
-            if (tab == "Configuration")
+            if (tab == "Setup")
+            {
+                var section = Section("Host / join setup", "Setup");
+                section.Controls.Add(Text("Create assets once, then place the generated Session Controls prefab in retained SCN_BigBang. Enter Play and choose Host or Join. No connection starts during setup. Existing assets and scenes are preserved."));
+                section.Controls.Add(new Button(() => CreateNetworkAssets(false)) { text = "Create local Tugboat assets", name = "multiplayer_create_local" });
+                section.Controls.Add(new Button(() => CreateNetworkAssets(true)) { text = "Create Steam P2P assets", name = "multiplayer_create_steam" });
+                section.Controls.Add(Text("Local: " + MultiplayerNetworkSetup.LocalRoot + "\nSteam: " + MultiplayerNetworkSetup.SteamRoot + "\n\nSteam needs the separately acquired FishySteamworks transport, Steamworks.NET, and the Steam brick owning a READY native session. Join uses the host SteamID64. Local tests cannot establish Steam acceptance."));
+                section.Controls.Add(Text("Latency defaults: 60 Hz simulation, 30 Hz authoritative snapshots, two-byte input axes, millimetre positions, unreliable movement, bounded prediction queues. Budget review targets remain provisional; measure actual transport behavior."));
+            }
+            else if (tab == "Configuration")
             {
                 var section = Section("Co-op configuration", "Configuration");
-                section.Controls.Add(ForgeAuthoringPresentation.Callout("Information", "Defaults target 2–8 player action co-op. Values are provisional review budgets; saving does not apply them to FishNet or open connections.", FORGE_AUTHORING_SEVERITY.INFORMATION));
+                section.Controls.Add(ForgeAuthoringPresentation.Callout("Information", "The next brick start freezes player capacity and simulation/snapshot cadence. Setup bakes visual smoothing on generated pawn assets. Remaining latency/upload/queue values are review targets. Saving opens no connection.", FORGE_AUTHORING_SEVERITY.INFORMATION));
                 section.Controls.Add(new IMGUIContainer(() => {
                     if (!_inspector) return;
                     using (var change = new EditorGUI.ChangeCheckScope()) { _inspector.OnInspectorGUI(); if (change.changed) Changed(); }
                 }));
-                _save = new Button(Save) { text = "Save preparation defaults", name = "multiplayer_save_defaults" }; section.Controls.Add(_save);
+                _save = new Button(Save) { text = "Save multiplayer defaults", name = "multiplayer_save_defaults" }; section.Controls.Add(_save);
                 section.Controls.Add(new Button(Reload) { text = "Reload saved defaults…" });
                 _saveReason = Text(""); section.Controls.Add(_saveReason);
             }
@@ -96,9 +105,14 @@ namespace Geurts.GameForge.MultiplayerPrayers.Editor
             else
             {
                 var section = Section("Help", "Help");
-                section.Controls.Add(Text("1. Use God's installed brick menu or Tools > Geurts Game Forge > Multiplayer Prayers.\n\n2. Edit Configuration and save preparation defaults. God owns the per-brick JSON file. Invalid or newer schemas remain preserved; no reset or conversion is automatic. Reload discards a draft only after confirmation.\n\n3. Review timing and worst-case equal-recipient host upload under Budget review. Estimates and budget targets are not measured latency or enforced network limits.\n\n4. The selected implementation stack is FishNet, Tugboat for local tests, and FishySteamworks through Steamworks.NET for Steam. The Steam brick owns native initialization, callbacks and shutdown. Host/join controls will be added with the tested adapter.\n\n5. Keep the network host in retained SCN_BigBang, disable FishNet's automatic persistence before activation, and retain one God lifecycle owner. Clients submit validated inputs; the host server owns gameplay authority.\n\nPublic extensions: resolve MultiplayerPreparationService through God's existing registry, review a payload estimate, and use LatencyWindow for actual adapter-supplied RTT samples. Do not create another manager. Package Documentation~/Architecture.md, SteamIntegration.md and Validation.md describe integration boundaries and remaining acceptance gates."));
+                section.Controls.Add(Text("1. Install the documented pinned FishNet dependency alongside God and licensed libraries. Use Configuration to save defaults before creating assets.\n\n2. Setup > Create local Tugboat assets creates an inactive network root, predicted pawn, Input System actions, explicit spawnables and Session Controls prefab. Place the controls prefab in retained SCN_BigBang and save that scene. Keep it first in the Windows Build Profile.\n\n3. Enter Play and choose Host. Join another build using localhost or the host LAN address. Use WASD or left stick. Host counts as one player. Leave on the host ends the session; Join is always explicit.\n\n4. Steam setup requires separately imported FishySteamworks and Steamworks.NET. The Steam brick owns initialization/callbacks/shutdown and must report READY before Host/Join. Join uses the host SteamID64. Never add another SteamManager.\n\n5. The example is bounded plane movement without collision/combat. FishNet validates owner prediction; the host clamps input, speed, bounds and authoritative steps. Compatibility and initial scene readiness precede spawn. Reliable traffic carries admission; movement uses unreliable delivery.\n\nExtensions: resolve MultiplayerSessionService through God for Host/Join/Leave, state and measured RTT. MultiplayerPreparationService remains supported for estimates. SubmitInput feeds owner intent through the same prediction path. Change the profile compatibility ID when extending gameplay.\n\nSee package GettingStarted.md, Architecture.md, Latency.md and SteamIntegration.md. Host migration, lobby/invites and game-specific authentication are not implemented. Budget estimates and local loopback results cannot certify Internet or Steam latency."));
             }
             RefreshGate();
+        }
+        private void CreateNetworkAssets(bool steam)
+        {
+            try { var profile = MultiplayerNetworkSetup.Create(steam); _message.text = "Created " + AssetDatabase.GetAssetPath(profile) + ". Place the generated Session Controls prefab in SCN_BigBang, save, and enter Play."; }
+            catch (Exception error) { _message.text = "Setup stopped; existing content preserved. " + error.Message; }
         }
         private void Estimate()
         {

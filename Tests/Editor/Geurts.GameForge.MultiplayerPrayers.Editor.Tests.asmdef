@@ -1,6 +1,6 @@
 {
   "name": "Geurts.GameForge.MultiplayerPrayers.Editor.Tests",
-  "references": ["Geurts.GameForge.MultiplayerPrayers", "Geurts.GameForge.MultiplayerPrayers.Editor", "Geurts.GameForge.God", "Geurts.GameForge.God.Editor"],
+  "references": ["Geurts.GameForge.MultiplayerPrayers", "Geurts.GameForge.MultiplayerPrayers.Editor", "Geurts.GameForge.God", "Geurts.GameForge.God.Editor", "FishNet.Runtime"],
   "includePlatforms": ["Editor"],
   "optionalUnityReferences": ["TestAssemblies"],
   "autoReferenced": false,

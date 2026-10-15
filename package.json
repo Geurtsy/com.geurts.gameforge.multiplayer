@@ -1,8 +1,8 @@
 {
   "name": "com.geurts.gameforge.multiplayerprayers",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "displayName": "Geurts Game Forge Multiplayer Prayers",
-  "description": "Preparation foundation for 2–8 player action co-op: God-owned lifecycle, validated configuration, latency/bandwidth budget review and bounded RTT observations. FishNet hosting, FishySteamworks transport, replication and Steam sessions are not implemented by this initial package.",
+  "description": "God-owned explicit 2–8 player FishNet client-host sessions, bounded admission, predicted co-op plane movement and optional FishySteamworks P2P profiles using the existing Steam native owner. Unreleased integration candidate; real Steam acceptance is separate.",
   "unity": "6000.6",
   "unityRelease": "3f1",
   "author": { "name": "Geurts Game Forge" },
@@ -13,11 +13,14 @@
   "documentationUrl": "https://github.com/Geurtsy/com.geurts.gameforge.multiplayerprayers/blob/main/README.md",
   "changelogUrl": "https://github.com/Geurtsy/com.geurts.gameforge.multiplayerprayers/blob/main/CHANGELOG.md",
   "samples": [
-    { "displayName": "Local co-op acceptance recipe", "path": "Samples~/LocalCoop", "description": "Human local-test recipe; no playable network sample is implemented." },
-    { "displayName": "Steam co-op acceptance recipe", "path": "Samples~/SteamCoop", "description": "Human Steam test recipe; requires the future adapter and actual separate devices/accounts." }
+    { "displayName": "Local co-op setup and acceptance", "path": "Samples~/LocalCoop", "description": "Use the create-only Setup action to generate a playable predicted movement example with Host/Join/Leave controls." },
+    { "displayName": "Steam co-op setup and acceptance", "path": "Samples~/SteamCoop", "description": "Optional FishySteamworks P2P profile recipe; native acceptance requires separate devices/accounts and the ready Steam owner." }
   ],
   "dependencies": {
     "com.geurts.gameforge.god": "0.39.3",
-    "com.unity.modules.jsonserialize": "1.0.0"
+    "com.unity.modules.jsonserialize": "1.0.0",
+    "com.firstgeargames.fishnet": "4.7.2",
+    "com.unity.inputsystem": "1.20.0",
+    "com.unity.modules.uielements": "1.0.0"
   }
 }
