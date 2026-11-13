@@ -72,7 +72,7 @@
     },
     {
       "id": "cooperative_admission_spawning",
-      "description": "Optional 2\u20138 player compatibility admission and server-owned spawning through the shared FishNet runtime and protocol.",
+      "description": "Optional 2–8 player compatibility admission and server-owned spawning through the shared FishNet runtime and protocol.",
       "implemented": true,
       "maturity": "pre_release",
       "provider": "runtime",
@@ -107,7 +107,7 @@
   "operations": [],
   "validation": {
     "unityVersion": "6000.6.3f1",
-    "scope": "Unified source candidate; compilation and focused functional evidence must pass before publication. See owning validation record.",
+    "scope": "37 focused Editor/Play Mode cases, eight real multi-process Windows Mono scenarios, a zero-warning Windows build and complete default-diagnostic compiler qualification. Exact source pins, conditions and limits are in the owning validation record.",
     "unverified": [
       "Real native Steam/FishySteamworks account/AppID/device acceptance, overlay and customer distribution; local/injected tests do not establish them.",
       "Other scripting backends, platforms, editors or rendering features beyond the recorded source/native compilation and focused workflows."

@@ -1,0 +1,116 @@
+<?xml version="1.0" encoding="utf-8"?>
+<test-run id="2" testcasecount="4" result="Passed" total="4" passed="4" failed="0" inconclusive="0" skipped="0" asserts="0" engine-version="3.5.0.0" clr-version="4.0.30319.42000" start-time="2026-11-13 06:13:24Z" end-time="2026-11-13 06:13:27Z" duration="2.548977">
+  <test-suite type="TestSuite" id="1014" name="MultiplayerQualification" fullname="MultiplayerQualification" runstate="Runnable" testcasecount="4" result="Passed" start-time="2026-11-13 06:13:24Z" end-time="2026-11-13 06:13:27Z" duration="2.548977" total="4" passed="4" failed="0" inconclusive="0" skipped="0" asserts="0">
+    <properties>
+      <property name="platform" value="PlayMode" />
+    </properties>
+    <test-suite type="Assembly" id="1006" name="Geurts.GameForge.Multiplayer.PlayMode.Tests.dll" fullname="C:/gf-mput/Library/ScriptAssemblies/Geurts.GameForge.Multiplayer.PlayMode.Tests.dll" runstate="Runnable" testcasecount="4" result="Passed" start-time="2026-11-13 06:13:24Z" end-time="2026-11-13 06:13:27Z" duration="2.534791" total="4" passed="4" failed="0" inconclusive="0" skipped="0" asserts="0">
+      <properties>
+        <property name="_PID" value="48308" />
+        <property name="_APPDOMAIN" value="Unity Child Domain" />
+        <property name="platform" value="PlayMode" />
+        <property name="EditorOnly" value="False" />
+      </properties>
+      <test-suite type="TestSuite" id="1007" name="Geurts" fullname="Geurts" runstate="Runnable" testcasecount="4" result="Passed" start-time="2026-11-13 06:13:24Z" end-time="2026-11-13 06:13:27Z" duration="2.534044" total="4" passed="4" failed="0" inconclusive="0" skipped="0" asserts="0">
+        <properties />
+        <test-suite type="TestSuite" id="1008" name="GameForge" fullname="Geurts.GameForge" runstate="Runnable" testcasecount="4" result="Passed" start-time="2026-11-13 06:13:24Z" end-time="2026-11-13 06:13:27Z" duration="2.533691" total="4" passed="4" failed="0" inconclusive="0" skipped="0" asserts="0">
+          <properties />
+          <test-suite type="TestSuite" id="1009" name="Multiplayer" fullname="Geurts.GameForge.Multiplayer" runstate="Runnable" testcasecount="4" result="Passed" start-time="2026-11-13 06:13:24Z" end-time="2026-11-13 06:13:27Z" duration="2.533303" total="4" passed="4" failed="0" inconclusive="0" skipped="0" asserts="0">
+            <properties />
+            <test-suite type="TestSuite" id="1010" name="Tests" fullname="Geurts.GameForge.Multiplayer.Tests" runstate="Runnable" testcasecount="4" result="Passed" start-time="2026-11-13 06:13:24Z" end-time="2026-11-13 06:13:27Z" duration="2.532856" total="4" passed="4" failed="0" inconclusive="0" skipped="0" asserts="0">
+              <properties />
+              <test-suite type="TestFixture" id="1001" name="MultiplayerSessionControllerTests" fullname="Geurts.GameForge.Multiplayer.Tests.MultiplayerSessionControllerTests" classname="Geurts.GameForge.Multiplayer.Tests.MultiplayerSessionControllerTests" runstate="Runnable" testcasecount="4" result="Passed" start-time="2026-11-13 06:13:24Z" end-time="2026-11-13 06:13:27Z" duration="2.531253" total="4" passed="4" failed="0" inconclusive="0" skipped="0" asserts="0">
+                <properties />
+                <test-case id="1004" name="GenericProtocolPreservesControlDuringLossyBulk" fullname="Geurts.GameForge.Multiplayer.Tests.MultiplayerSessionControllerTests.GenericProtocolPreservesControlDuringLossyBulk" methodname="GenericProtocolPreservesControlDuringLossyBulk" classname="Geurts.GameForge.Multiplayer.Tests.MultiplayerSessionControllerTests" runstate="Runnable" seed="156024656" result="Passed" start-time="2026-11-13 06:13:24Z" end-time="2026-11-13 06:13:26Z" duration="2.123221" asserts="0">
+                  <properties>
+                    <property name="_JOINTYPE" value="UnityCombinatorial" />
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                  <output><![CDATA[Local server is starting for Tugboat. Listening on port 51564.
+Local client is starting for Tugboat. Server IP is localhost, port is 51564.
+Local client is starting for Tugboat. Server IP is 127.0.0.1, port is 51564.
+Local server is started for Tugboat.
+Local client is started for Tugboat.
+Local client is started for Tugboat.
+Remote connection started for Id 0.
+Remote connection started for Id 1.
+REAL_TUGBOAT transferred=60000 protocol_sent=80233 retries=19
+Local client is stopping for Tugboat.
+Local client is stopping for Tugboat.
+]]></output>
+                </test-case>
+                <test-case id="1005" name="InvalidConfigurationNeverClaimsOrStartsNetworking" fullname="Geurts.GameForge.Multiplayer.Tests.MultiplayerSessionControllerTests.InvalidConfigurationNeverClaimsOrStartsNetworking" methodname="InvalidConfigurationNeverClaimsOrStartsNetworking" classname="Geurts.GameForge.Multiplayer.Tests.MultiplayerSessionControllerTests" runstate="Runnable" seed="1424737988" result="Passed" start-time="2026-11-13 06:13:26Z" end-time="2026-11-13 06:13:26Z" duration="0.062459" asserts="0">
+                  <properties>
+                    <property name="_JOINTYPE" value="UnityCombinatorial" />
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1002" name="NoCodeHostJoinsDisablesAndRestartsThroughGod" fullname="Geurts.GameForge.Multiplayer.Tests.MultiplayerSessionControllerTests.NoCodeHostJoinsDisablesAndRestartsThroughGod" methodname="NoCodeHostJoinsDisablesAndRestartsThroughGod" classname="Geurts.GameForge.Multiplayer.Tests.MultiplayerSessionControllerTests" runstate="Runnable" seed="1313550372" result="Passed" start-time="2026-11-13 06:13:26Z" end-time="2026-11-13 06:13:26Z" duration="0.179124" asserts="0">
+                  <properties>
+                    <property name="_JOINTYPE" value="UnityCombinatorial" />
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                  <output><![CDATA[Local server is starting for Tugboat. Listening on port 51568.
+Local client is starting for Tugboat. Server IP is localhost, port is 51568.
+Local server is started for Tugboat.
+Remote connection started for Id 0.
+Local client is started for Tugboat.
+Local client is starting for Tugboat. Server IP is 127.0.0.1, port is 51568.
+Remote connection started for Id 1.
+Local client is started for Tugboat.
+Local client is stopping for Tugboat.
+Local client disconnect reason: RemoteConnectionClose.
+Local client is stopping for Tugboat.
+Local client is stopped for Tugboat.
+Local server is starting for Tugboat. Listening on port 51568.
+Local client is starting for Tugboat. Server IP is localhost, port is 51568.
+Local server is started for Tugboat.
+Remote connection started for Id 0.
+Local client is started for Tugboat.
+Local client is stopping for Tugboat.
+]]></output>
+                </test-case>
+                <test-case id="1003" name="NoCodeJoinReportsHostLossAndReconnects" fullname="Geurts.GameForge.Multiplayer.Tests.MultiplayerSessionControllerTests.NoCodeJoinReportsHostLossAndReconnects" methodname="NoCodeJoinReportsHostLossAndReconnects" classname="Geurts.GameForge.Multiplayer.Tests.MultiplayerSessionControllerTests" runstate="Runnable" seed="523782255" result="Passed" start-time="2026-11-13 06:13:26Z" end-time="2026-11-13 06:13:27Z" duration="0.145909" asserts="0">
+                  <properties>
+                    <property name="_JOINTYPE" value="UnityCombinatorial" />
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                  <output><![CDATA[Local server is starting for Tugboat. Listening on port 56748.
+Local client is starting for Tugboat. Server IP is localhost, port is 56748.
+Local client is starting for Tugboat. Server IP is 127.0.0.1, port is 56748.
+Local server is started for Tugboat.
+Local client is started for Tugboat.
+Local client is started for Tugboat.
+Remote connection started for Id 0.
+Remote connection started for Id 1.
+Local client is stopping for Tugboat.
+Local client disconnect reason: RemoteConnectionClose.
+Local client is stopping for Tugboat.
+Local client is stopped for Tugboat.
+Local server is starting for Tugboat. Listening on port 56748.
+Local client is starting for Tugboat. Server IP is localhost, port is 56748.
+Local client is starting for Tugboat. Server IP is 127.0.0.1, port is 56748.
+Local server is started for Tugboat.
+Local client is started for Tugboat.
+Local client is started for Tugboat.
+Remote connection started for Id 0.
+Remote connection started for Id 1.
+Local client is stopping for Tugboat.
+Local client disconnect reason: RemoteConnectionClose.
+Local client is stopping for Tugboat.
+Local client is stopped for Tugboat.
+Saving results to: C:/Users/david_3oqzree/AppData/LocalLow/GeurtsForgeQualification/MultiplayerQualification\TestResults.xml
+]]></output>
+                </test-case>
+              </test-suite>
+            </test-suite>
+          </test-suite>
+        </test-suite>
+      </test-suite>
+    </test-suite>
+  </test-suite>
+</test-run>

@@ -1,0 +1,649 @@
+{
+  "result": "passed",
+  "scenario": "Baseline",
+  "players": 8,
+  "processes": 8,
+  "candidate": "1f6eae0338d00d0b58fa623ea309ae57a30fb22e",
+  "maximumSettledPositionErrorMetres": 4.76837158203125e-07,
+  "unityVersion": "6000.6.3f1",
+  "transport": "Tugboat",
+  "backend": "Mono",
+  "development": true,
+  "stripping": "High",
+  "inputDesktopPreserved": true,
+  "silentFromStartup": true,
+  "receipts": [
+    {
+      "controlEcho": false,
+      "bulkEcho": false,
+      "realtimeEcho": false,
+      "backendExclusive": true,
+      "godDisable": false,
+      "success": true,
+      "developmentBuild": true,
+      "hostAuthority": true,
+      "bootstrapOwned": true,
+      "bootstrapRetained": true,
+      "cleanup": true,
+      "wasConnected": true,
+      "predictedLocally": true,
+      "captured": true,
+      "role": "host",
+      "state": "HOSTING",
+      "result": "Hosting. Local player admitted; remote players may join.",
+      "error": "",
+      "unityVersion": "6000.6.3f1",
+      "transport": "Tugboat",
+      "maximumPlayers": 8,
+      "maximumObserved": 8,
+      "reconciliations": 0,
+      "rttSamples": 10,
+      "maximumPacketBytes": 1043,
+      "rttP95": 20.0,
+      "rttVariationP95": 3.0,
+      "probeEchoP95": -1.0,
+      "firstLocalResponseMilliseconds": 9.015999999999913,
+      "seconds": 21.558072200000005,
+      "receivedBytes": 785.0,
+      "receivedPackets": 43.0,
+      "rawFrameworkRtt": 20,
+      "probeEchoSamples": 0,
+      "maximumCorrectionMetres": 0.0,
+      "positions": [
+        {
+          "owner": 0,
+          "x": 32.0,
+          "z": 0.0
+        },
+        {
+          "owner": 1,
+          "x": -7.0,
+          "z": 32.0
+        },
+        {
+          "owner": 2,
+          "x": 32.0,
+          "z": 0.0
+        },
+        {
+          "owner": 3,
+          "x": -5.0,
+          "z": 32.0
+        },
+        {
+          "owner": 4,
+          "x": 32.0,
+          "z": 0.0
+        },
+        {
+          "owner": 5,
+          "x": -7.0,
+          "z": 32.0
+        },
+        {
+          "owner": 6,
+          "x": 32.0,
+          "z": 0.0
+        },
+        {
+          "owner": 7,
+          "x": 1.0,
+          "z": 32.0
+        }
+      ]
+    },
+    {
+      "controlEcho": true,
+      "bulkEcho": true,
+      "realtimeEcho": true,
+      "backendExclusive": true,
+      "godDisable": false,
+      "success": true,
+      "developmentBuild": true,
+      "hostAuthority": false,
+      "bootstrapOwned": true,
+      "bootstrapRetained": true,
+      "cleanup": true,
+      "wasConnected": true,
+      "predictedLocally": true,
+      "captured": true,
+      "role": "client",
+      "state": "CONNECTED",
+      "result": "Connected. Host owns authoritative gameplay.",
+      "error": "",
+      "unityVersion": "6000.6.3f1",
+      "transport": "Tugboat",
+      "maximumPlayers": 0,
+      "maximumObserved": 8,
+      "reconciliations": 448,
+      "rttSamples": 10,
+      "maximumPacketBytes": 996,
+      "rttP95": 33.0,
+      "rttVariationP95": 7.0,
+      "probeEchoP95": -1.0,
+      "firstLocalResponseMilliseconds": 24.59160000000038,
+      "seconds": 20.102061199999998,
+      "receivedBytes": 176422.0,
+      "receivedPackets": 925.0,
+      "rawFrameworkRtt": 17,
+      "probeEchoSamples": 0,
+      "maximumCorrectionMetres": 0.8000049591064453,
+      "positions": [
+        {
+          "owner": 0,
+          "x": 32.0,
+          "z": 0.0
+        },
+        {
+          "owner": 1,
+          "x": -7.000000476837158,
+          "z": 32.0
+        },
+        {
+          "owner": 2,
+          "x": 32.0,
+          "z": 0.0
+        },
+        {
+          "owner": 3,
+          "x": -5.0,
+          "z": 32.0
+        },
+        {
+          "owner": 4,
+          "x": 32.0,
+          "z": 0.0
+        },
+        {
+          "owner": 5,
+          "x": -7.000000476837158,
+          "z": 32.0
+        },
+        {
+          "owner": 6,
+          "x": 32.0,
+          "z": 0.0
+        },
+        {
+          "owner": 7,
+          "x": 1.0,
+          "z": 32.0
+        }
+      ]
+    },
+    {
+      "controlEcho": true,
+      "bulkEcho": true,
+      "realtimeEcho": true,
+      "backendExclusive": true,
+      "godDisable": false,
+      "success": true,
+      "developmentBuild": true,
+      "hostAuthority": false,
+      "bootstrapOwned": true,
+      "bootstrapRetained": true,
+      "cleanup": true,
+      "wasConnected": true,
+      "predictedLocally": true,
+      "captured": true,
+      "role": "client",
+      "state": "CONNECTED",
+      "result": "Connected. Host owns authoritative gameplay.",
+      "error": "",
+      "unityVersion": "6000.6.3f1",
+      "transport": "Tugboat",
+      "maximumPlayers": 0,
+      "maximumObserved": 8,
+      "reconciliations": 433,
+      "rttSamples": 9,
+      "maximumPacketBytes": 1234,
+      "rttP95": 25.0,
+      "rttVariationP95": 8.0,
+      "probeEchoP95": -1.0,
+      "firstLocalResponseMilliseconds": 18.423399999999646,
+      "seconds": 20.066027000000002,
+      "receivedBytes": 172729.0,
+      "receivedPackets": 875.0,
+      "rawFrameworkRtt": 13,
+      "probeEchoSamples": 0,
+      "maximumCorrectionMetres": 0.8000049591064453,
+      "positions": [
+        {
+          "owner": 0,
+          "x": 32.0,
+          "z": 0.0
+        },
+        {
+          "owner": 1,
+          "x": -7.000000476837158,
+          "z": 32.0
+        },
+        {
+          "owner": 2,
+          "x": 32.0,
+          "z": 0.0
+        },
+        {
+          "owner": 3,
+          "x": -5.0,
+          "z": 32.0
+        },
+        {
+          "owner": 4,
+          "x": 32.0,
+          "z": 0.0
+        },
+        {
+          "owner": 5,
+          "x": -7.000000476837158,
+          "z": 32.0
+        },
+        {
+          "owner": 6,
+          "x": 32.0,
+          "z": 0.0
+        },
+        {
+          "owner": 7,
+          "x": 1.0,
+          "z": 32.0
+        }
+      ]
+    },
+    {
+      "controlEcho": true,
+      "bulkEcho": true,
+      "realtimeEcho": true,
+      "backendExclusive": true,
+      "godDisable": false,
+      "success": true,
+      "developmentBuild": true,
+      "hostAuthority": false,
+      "bootstrapOwned": true,
+      "bootstrapRetained": true,
+      "cleanup": true,
+      "wasConnected": true,
+      "predictedLocally": true,
+      "captured": true,
+      "role": "client",
+      "state": "CONNECTED",
+      "result": "Connected. Host owns authoritative gameplay.",
+      "error": "",
+      "unityVersion": "6000.6.3f1",
+      "transport": "Tugboat",
+      "maximumPlayers": 0,
+      "maximumObserved": 8,
+      "reconciliations": 445,
+      "rttSamples": 10,
+      "maximumPacketBytes": 996,
+      "rttP95": 23.0,
+      "rttVariationP95": 3.0,
+      "probeEchoP95": -1.0,
+      "firstLocalResponseMilliseconds": 18.088399999999893,
+      "seconds": 19.894862599999996,
+      "receivedBytes": 175911.0,
+      "receivedPackets": 910.0,
+      "rawFrameworkRtt": 20,
+      "probeEchoSamples": 0,
+      "maximumCorrectionMetres": 0.8000040054321289,
+      "positions": [
+        {
+          "owner": 0,
+          "x": 32.0,
+          "z": 0.0
+        },
+        {
+          "owner": 1,
+          "x": -7.000000476837158,
+          "z": 32.0
+        },
+        {
+          "owner": 2,
+          "x": 32.0,
+          "z": 0.0
+        },
+        {
+          "owner": 3,
+          "x": -5.0,
+          "z": 32.0
+        },
+        {
+          "owner": 4,
+          "x": 32.0,
+          "z": 0.0
+        },
+        {
+          "owner": 5,
+          "x": -7.000000476837158,
+          "z": 32.0
+        },
+        {
+          "owner": 6,
+          "x": 32.0,
+          "z": 0.0
+        },
+        {
+          "owner": 7,
+          "x": 1.0,
+          "z": 32.0
+        }
+      ]
+    },
+    {
+      "controlEcho": true,
+      "bulkEcho": true,
+      "realtimeEcho": true,
+      "backendExclusive": true,
+      "godDisable": false,
+      "success": true,
+      "developmentBuild": true,
+      "hostAuthority": false,
+      "bootstrapOwned": true,
+      "bootstrapRetained": true,
+      "cleanup": true,
+      "wasConnected": true,
+      "predictedLocally": true,
+      "captured": true,
+      "role": "client",
+      "state": "CONNECTED",
+      "result": "Connected. Host owns authoritative gameplay.",
+      "error": "",
+      "unityVersion": "6000.6.3f1",
+      "transport": "Tugboat",
+      "maximumPlayers": 0,
+      "maximumObserved": 8,
+      "reconciliations": 446,
+      "rttSamples": 10,
+      "maximumPacketBytes": 996,
+      "rttP95": 17.0,
+      "rttVariationP95": 5.0,
+      "probeEchoP95": -1.0,
+      "firstLocalResponseMilliseconds": 25.100300000000075,
+      "seconds": 19.9350586,
+      "receivedBytes": 175628.0,
+      "receivedPackets": 913.0,
+      "rawFrameworkRtt": 13,
+      "probeEchoSamples": 0,
+      "maximumCorrectionMetres": 0.8000049591064453,
+      "positions": [
+        {
+          "owner": 0,
+          "x": 32.0,
+          "z": 0.0
+        },
+        {
+          "owner": 1,
+          "x": -7.000000476837158,
+          "z": 32.0
+        },
+        {
+          "owner": 2,
+          "x": 32.0,
+          "z": 0.0
+        },
+        {
+          "owner": 3,
+          "x": -5.0,
+          "z": 32.0
+        },
+        {
+          "owner": 4,
+          "x": 32.0,
+          "z": 0.0
+        },
+        {
+          "owner": 5,
+          "x": -7.000000476837158,
+          "z": 32.0
+        },
+        {
+          "owner": 6,
+          "x": 32.0,
+          "z": 0.0
+        },
+        {
+          "owner": 7,
+          "x": 1.0,
+          "z": 32.0
+        }
+      ]
+    },
+    {
+      "controlEcho": true,
+      "bulkEcho": true,
+      "realtimeEcho": true,
+      "backendExclusive": true,
+      "godDisable": false,
+      "success": true,
+      "developmentBuild": true,
+      "hostAuthority": false,
+      "bootstrapOwned": true,
+      "bootstrapRetained": true,
+      "cleanup": true,
+      "wasConnected": true,
+      "predictedLocally": true,
+      "captured": true,
+      "role": "client",
+      "state": "CONNECTED",
+      "result": "Connected. Host owns authoritative gameplay.",
+      "error": "",
+      "unityVersion": "6000.6.3f1",
+      "transport": "Tugboat",
+      "maximumPlayers": 0,
+      "maximumObserved": 8,
+      "reconciliations": 440,
+      "rttSamples": 10,
+      "maximumPacketBytes": 1276,
+      "rttP95": 17.0,
+      "rttVariationP95": 9.0,
+      "probeEchoP95": -1.0,
+      "firstLocalResponseMilliseconds": 20.204800000000134,
+      "seconds": 19.8230019,
+      "receivedBytes": 174839.0,
+      "receivedPackets": 900.0,
+      "rawFrameworkRtt": 17,
+      "probeEchoSamples": 0,
+      "maximumCorrectionMetres": 0.8000040054321289,
+      "positions": [
+        {
+          "owner": 0,
+          "x": 32.0,
+          "z": 0.0
+        },
+        {
+          "owner": 1,
+          "x": -7.000000476837158,
+          "z": 32.0
+        },
+        {
+          "owner": 2,
+          "x": 32.0,
+          "z": 0.0
+        },
+        {
+          "owner": 3,
+          "x": -5.0,
+          "z": 32.0
+        },
+        {
+          "owner": 4,
+          "x": 32.0,
+          "z": 0.0
+        },
+        {
+          "owner": 5,
+          "x": -7.000000476837158,
+          "z": 32.0
+        },
+        {
+          "owner": 6,
+          "x": 32.0,
+          "z": 0.0
+        },
+        {
+          "owner": 7,
+          "x": 1.0,
+          "z": 32.0
+        }
+      ]
+    },
+    {
+      "controlEcho": true,
+      "bulkEcho": true,
+      "realtimeEcho": true,
+      "backendExclusive": true,
+      "godDisable": false,
+      "success": true,
+      "developmentBuild": true,
+      "hostAuthority": false,
+      "bootstrapOwned": true,
+      "bootstrapRetained": true,
+      "cleanup": true,
+      "wasConnected": true,
+      "predictedLocally": true,
+      "captured": true,
+      "role": "client",
+      "state": "CONNECTED",
+      "result": "Connected. Host owns authoritative gameplay.",
+      "error": "",
+      "unityVersion": "6000.6.3f1",
+      "transport": "Tugboat",
+      "maximumPlayers": 0,
+      "maximumObserved": 8,
+      "reconciliations": 439,
+      "rttSamples": 10,
+      "maximumPacketBytes": 1206,
+      "rttP95": 22.0,
+      "rttVariationP95": 5.0,
+      "probeEchoP95": -1.0,
+      "firstLocalResponseMilliseconds": 17.906599999999884,
+      "seconds": 19.775658299999996,
+      "receivedBytes": 174705.0,
+      "receivedPackets": 889.0,
+      "rawFrameworkRtt": 20,
+      "probeEchoSamples": 0,
+      "maximumCorrectionMetres": 0.8000049591064453,
+      "positions": [
+        {
+          "owner": 0,
+          "x": 32.0,
+          "z": 0.0
+        },
+        {
+          "owner": 1,
+          "x": -7.000000476837158,
+          "z": 32.0
+        },
+        {
+          "owner": 2,
+          "x": 32.0,
+          "z": 0.0
+        },
+        {
+          "owner": 3,
+          "x": -5.0,
+          "z": 32.0
+        },
+        {
+          "owner": 4,
+          "x": 32.0,
+          "z": 0.0
+        },
+        {
+          "owner": 5,
+          "x": -7.000000476837158,
+          "z": 32.0
+        },
+        {
+          "owner": 6,
+          "x": 32.0,
+          "z": 0.0
+        },
+        {
+          "owner": 7,
+          "x": 1.0,
+          "z": 32.0
+        }
+      ]
+    },
+    {
+      "controlEcho": true,
+      "bulkEcho": true,
+      "realtimeEcho": true,
+      "backendExclusive": true,
+      "godDisable": false,
+      "success": true,
+      "developmentBuild": true,
+      "hostAuthority": false,
+      "bootstrapOwned": true,
+      "bootstrapRetained": true,
+      "cleanup": true,
+      "wasConnected": true,
+      "predictedLocally": true,
+      "captured": true,
+      "role": "client",
+      "state": "CONNECTED",
+      "result": "Connected. Host owns authoritative gameplay.",
+      "error": "",
+      "unityVersion": "6000.6.3f1",
+      "transport": "Tugboat",
+      "maximumPlayers": 0,
+      "maximumObserved": 8,
+      "reconciliations": 439,
+      "rttSamples": 10,
+      "maximumPacketBytes": 1213,
+      "rttP95": 33.0,
+      "rttVariationP95": 8.0,
+      "probeEchoP95": -1.0,
+      "firstLocalResponseMilliseconds": 17.853400000000352,
+      "seconds": 19.7767856,
+      "receivedBytes": 174773.0,
+      "receivedPackets": 889.0,
+      "rawFrameworkRtt": 23,
+      "probeEchoSamples": 0,
+      "maximumCorrectionMetres": 0.9000043869018555,
+      "positions": [
+        {
+          "owner": 0,
+          "x": 32.0,
+          "z": 0.0
+        },
+        {
+          "owner": 1,
+          "x": -7.000000476837158,
+          "z": 32.0
+        },
+        {
+          "owner": 2,
+          "x": 32.0,
+          "z": 0.0
+        },
+        {
+          "owner": 3,
+          "x": -5.0,
+          "z": 32.0
+        },
+        {
+          "owner": 4,
+          "x": 32.0,
+          "z": 0.0
+        },
+        {
+          "owner": 5,
+          "x": -7.000000476837158,
+          "z": 32.0
+        },
+        {
+          "owner": 6,
+          "x": 32.0,
+          "z": 0.0
+        },
+        {
+          "owner": 7,
+          "x": 1.0,
+          "z": 32.0
+        }
+      ]
+    }
+  ]
+}

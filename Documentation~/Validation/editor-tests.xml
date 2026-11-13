@@ -1,0 +1,261 @@
+<?xml version="1.0" encoding="utf-8"?>
+<test-run id="2" testcasecount="33" result="Passed" total="33" passed="33" failed="0" inconclusive="0" skipped="0" asserts="0" engine-version="3.5.0.0" clr-version="4.0.30319.42000" start-time="2026-11-13 06:11:32Z" end-time="2026-11-13 06:11:33Z" duration="0.5951195">
+  <test-suite type="TestSuite" id="1000" name="MultiplayerQualification" fullname="MultiplayerQualification" runstate="Runnable" testcasecount="34" result="Passed" start-time="2026-11-13 06:11:32Z" end-time="2026-11-13 06:11:33Z" duration="0.595120" total="33" passed="33" failed="0" inconclusive="0" skipped="0" asserts="0">
+    <properties>
+      <property name="platform" value="EditMode" />
+    </properties>
+    <test-suite type="Assembly" id="1050" name="Geurts.GameForge.Multiplayer.Editor.Tests.dll" fullname="C:/gf-mput/Library/ScriptAssemblies/Geurts.GameForge.Multiplayer.Editor.Tests.dll" runstate="Runnable" testcasecount="33" result="Passed" start-time="2026-11-13 06:11:32Z" end-time="2026-11-13 06:11:33Z" duration="0.578876" total="33" passed="33" failed="0" inconclusive="0" skipped="0" asserts="0">
+      <properties>
+        <property name="_PID" value="89424" />
+        <property name="_APPDOMAIN" value="Unity Child Domain" />
+        <property name="platform" value="EditMode" />
+        <property name="EditorOnly" value="True" />
+      </properties>
+      <test-suite type="TestSuite" id="1051" name="Geurts" fullname="Geurts" runstate="Runnable" testcasecount="33" result="Passed" start-time="2026-11-13 06:11:32Z" end-time="2026-11-13 06:11:33Z" duration="0.577877" total="33" passed="33" failed="0" inconclusive="0" skipped="0" asserts="0">
+        <properties />
+        <test-suite type="TestSuite" id="1052" name="GameForge" fullname="Geurts.GameForge" runstate="Runnable" testcasecount="33" result="Passed" start-time="2026-11-13 06:11:32Z" end-time="2026-11-13 06:11:33Z" duration="0.577493" total="33" passed="33" failed="0" inconclusive="0" skipped="0" asserts="0">
+          <properties />
+          <test-suite type="TestSuite" id="1053" name="Multiplayer" fullname="Geurts.GameForge.Multiplayer" runstate="Runnable" testcasecount="33" result="Passed" start-time="2026-11-13 06:11:32Z" end-time="2026-11-13 06:11:33Z" duration="0.577136" total="33" passed="33" failed="0" inconclusive="0" skipped="0" asserts="0">
+            <properties />
+            <test-suite type="TestSuite" id="1055" name="Cooperative" fullname="Geurts.GameForge.Multiplayer.Cooperative" runstate="Runnable" testcasecount="20" result="Passed" start-time="2026-11-13 06:11:32Z" end-time="2026-11-13 06:11:33Z" duration="0.550661" total="20" passed="20" failed="0" inconclusive="0" skipped="0" asserts="0">
+              <properties />
+              <test-suite type="TestSuite" id="1056" name="Tests" fullname="Geurts.GameForge.Multiplayer.Cooperative.Tests" runstate="Runnable" testcasecount="20" result="Passed" start-time="2026-11-13 06:11:32Z" end-time="2026-11-13 06:11:33Z" duration="0.549960" total="20" passed="20" failed="0" inconclusive="0" skipped="0" asserts="0">
+                <properties />
+                <test-suite type="TestFixture" id="1026" name="CoopAdmissionTests" fullname="Geurts.GameForge.Multiplayer.Cooperative.Tests.CoopAdmissionTests" classname="Geurts.GameForge.Multiplayer.Cooperative.Tests.CoopAdmissionTests" runstate="Runnable" testcasecount="4" result="Passed" start-time="2026-11-13 06:11:32Z" end-time="2026-11-13 06:11:32Z" duration="0.462489" total="4" passed="4" failed="0" inconclusive="0" skipped="0" asserts="0">
+                  <properties />
+                  <test-case id="1030" name="CompatibilityIncludesTimingRulesAndDeclaredContent" fullname="Geurts.GameForge.Multiplayer.Cooperative.Tests.CoopAdmissionTests.CompatibilityIncludesTimingRulesAndDeclaredContent" methodname="CompatibilityIncludesTimingRulesAndDeclaredContent" classname="Geurts.GameForge.Multiplayer.Cooperative.Tests.CoopAdmissionTests" runstate="Runnable" seed="1030178801" result="Passed" start-time="2026-11-13 06:11:32Z" end-time="2026-11-13 06:11:32Z" duration="0.041147" asserts="0">
+                    <properties>
+                      <property name="retryIteration" value="0" />
+                      <property name="repeatIteration" value="0" />
+                    </properties>
+                  </test-case>
+                  <test-case id="1028" name="EndpointAdmissionIsBoundedAndSteamIdsStayLossless" fullname="Geurts.GameForge.Multiplayer.Cooperative.Tests.CoopAdmissionTests.EndpointAdmissionIsBoundedAndSteamIdsStayLossless" methodname="EndpointAdmissionIsBoundedAndSteamIdsStayLossless" classname="Geurts.GameForge.Multiplayer.Cooperative.Tests.CoopAdmissionTests" runstate="Runnable" seed="968772115" result="Passed" start-time="2026-11-13 06:11:32Z" end-time="2026-11-13 06:11:32Z" duration="0.003011" asserts="0">
+                    <properties>
+                      <property name="retryIteration" value="0" />
+                      <property name="repeatIteration" value="0" />
+                    </properties>
+                  </test-case>
+                  <test-case id="1027" name="EveryQuantizedInputIsFiniteAndSpeedBounded" fullname="Geurts.GameForge.Multiplayer.Cooperative.Tests.CoopAdmissionTests.EveryQuantizedInputIsFiniteAndSpeedBounded" methodname="EveryQuantizedInputIsFiniteAndSpeedBounded" classname="Geurts.GameForge.Multiplayer.Cooperative.Tests.CoopAdmissionTests" runstate="Runnable" seed="1520196562" result="Passed" start-time="2026-11-13 06:11:32Z" end-time="2026-11-13 06:11:32Z" duration="0.389605" asserts="0">
+                    <properties>
+                      <property name="retryIteration" value="0" />
+                      <property name="repeatIteration" value="0" />
+                    </properties>
+                  </test-case>
+                  <test-case id="1029" name="UnsafeManagerPolicyIsRejectedBeforeAwake" fullname="Geurts.GameForge.Multiplayer.Cooperative.Tests.CoopAdmissionTests.UnsafeManagerPolicyIsRejectedBeforeAwake" methodname="UnsafeManagerPolicyIsRejectedBeforeAwake" classname="Geurts.GameForge.Multiplayer.Cooperative.Tests.CoopAdmissionTests" runstate="Runnable" seed="1554175185" result="Passed" start-time="2026-11-13 06:11:32Z" end-time="2026-11-13 06:11:32Z" duration="0.003365" asserts="0">
+                    <properties>
+                      <property name="retryIteration" value="0" />
+                      <property name="repeatIteration" value="0" />
+                    </properties>
+                  </test-case>
+                </test-suite>
+                <test-suite type="TestFixture" id="1031" name="MultiplayerFoundationTests" fullname="Geurts.GameForge.Multiplayer.Cooperative.Tests.MultiplayerFoundationTests" classname="Geurts.GameForge.Multiplayer.Cooperative.Tests.MultiplayerFoundationTests" runstate="Runnable" testcasecount="16" result="Passed" start-time="2026-11-13 06:11:32Z" end-time="2026-11-13 06:11:33Z" duration="0.084735" total="16" passed="16" failed="0" inconclusive="0" skipped="0" asserts="0">
+                  <properties />
+                  <test-case id="1032" name="CoOpDefaultsAreValidAndReviewOnly" fullname="Geurts.GameForge.Multiplayer.Cooperative.Tests.MultiplayerFoundationTests.CoOpDefaultsAreValidAndReviewOnly" methodname="CoOpDefaultsAreValidAndReviewOnly" classname="Geurts.GameForge.Multiplayer.Cooperative.Tests.MultiplayerFoundationTests" runstate="Runnable" seed="142514676" result="Passed" start-time="2026-11-13 06:11:32Z" end-time="2026-11-13 06:11:32Z" duration="0.001897" asserts="0">
+                    <properties>
+                      <property name="retryIteration" value="0" />
+                      <property name="repeatIteration" value="0" />
+                    </properties>
+                  </test-case>
+                  <test-case id="1049" name="GodOwnsStartDisableRestartAndWithdrawal" fullname="Geurts.GameForge.Multiplayer.Cooperative.Tests.MultiplayerFoundationTests.GodOwnsStartDisableRestartAndWithdrawal" methodname="GodOwnsStartDisableRestartAndWithdrawal" classname="Geurts.GameForge.Multiplayer.Cooperative.Tests.MultiplayerFoundationTests" runstate="Runnable" seed="583218030" result="Passed" start-time="2026-11-13 06:11:32Z" end-time="2026-11-13 06:11:33Z" duration="0.038083" asserts="0">
+                    <properties>
+                      <property name="retryIteration" value="0" />
+                      <property name="repeatIteration" value="0" />
+                    </properties>
+                  </test-case>
+                  <test-case id="1041" name="HostFanOutCanExceedBudget" fullname="Geurts.GameForge.Multiplayer.Cooperative.Tests.MultiplayerFoundationTests.HostFanOutCanExceedBudget" methodname="HostFanOutCanExceedBudget" classname="Geurts.GameForge.Multiplayer.Cooperative.Tests.MultiplayerFoundationTests" runstate="Runnable" seed="2131418010" result="Passed" start-time="2026-11-13 06:11:33Z" end-time="2026-11-13 06:11:33Z" duration="0.000449" asserts="0">
+                    <properties>
+                      <property name="retryIteration" value="0" />
+                      <property name="repeatIteration" value="0" />
+                    </properties>
+                  </test-case>
+                  <test-case id="1045" name="InvalidSamplesDoNotPolluteTheWindow" fullname="Geurts.GameForge.Multiplayer.Cooperative.Tests.MultiplayerFoundationTests.InvalidSamplesDoNotPolluteTheWindow" methodname="InvalidSamplesDoNotPolluteTheWindow" classname="Geurts.GameForge.Multiplayer.Cooperative.Tests.MultiplayerFoundationTests" runstate="Runnable" seed="1070822616" result="Passed" start-time="2026-11-13 06:11:33Z" end-time="2026-11-13 06:11:33Z" duration="0.001803" asserts="0">
+                    <properties>
+                      <property name="retryIteration" value="0" />
+                      <property name="repeatIteration" value="0" />
+                    </properties>
+                  </test-case>
+                  <test-suite type="ParameterizedMethod" id="1036" name="InvalidSnapshotCadenceIsRejected" fullname="Geurts.GameForge.Multiplayer.Cooperative.Tests.MultiplayerFoundationTests.InvalidSnapshotCadenceIsRejected" classname="Geurts.GameForge.Multiplayer.Cooperative.Tests.MultiplayerFoundationTests" runstate="Runnable" testcasecount="3" result="Passed" start-time="2026-11-13 06:11:33Z" end-time="2026-11-13 06:11:33Z" duration="0.002665" total="3" passed="3" failed="0" inconclusive="0" skipped="0" asserts="0">
+                    <properties />
+                    <test-case id="1033" name="InvalidSnapshotCadenceIsRejected(0)" fullname="Geurts.GameForge.Multiplayer.Cooperative.Tests.MultiplayerFoundationTests.InvalidSnapshotCadenceIsRejected(0)" methodname="InvalidSnapshotCadenceIsRejected" classname="Geurts.GameForge.Multiplayer.Cooperative.Tests.MultiplayerFoundationTests" runstate="Runnable" seed="1032433871" result="Passed" start-time="2026-11-13 06:11:33Z" end-time="2026-11-13 06:11:33Z" duration="0.000557" asserts="0">
+                      <properties>
+                        <property name="retryIteration" value="0" />
+                        <property name="repeatIteration" value="0" />
+                      </properties>
+                    </test-case>
+                    <test-case id="1034" name="InvalidSnapshotCadenceIsRejected(61)" fullname="Geurts.GameForge.Multiplayer.Cooperative.Tests.MultiplayerFoundationTests.InvalidSnapshotCadenceIsRejected(61)" methodname="InvalidSnapshotCadenceIsRejected" classname="Geurts.GameForge.Multiplayer.Cooperative.Tests.MultiplayerFoundationTests" runstate="Runnable" seed="43603375" result="Passed" start-time="2026-11-13 06:11:33Z" end-time="2026-11-13 06:11:33Z" duration="0.000301" asserts="0">
+                      <properties>
+                        <property name="retryIteration" value="0" />
+                        <property name="repeatIteration" value="0" />
+                      </properties>
+                    </test-case>
+                    <test-case id="1035" name="InvalidSnapshotCadenceIsRejected(29)" fullname="Geurts.GameForge.Multiplayer.Cooperative.Tests.MultiplayerFoundationTests.InvalidSnapshotCadenceIsRejected(29)" methodname="InvalidSnapshotCadenceIsRejected" classname="Geurts.GameForge.Multiplayer.Cooperative.Tests.MultiplayerFoundationTests" runstate="Runnable" seed="1610802358" result="Passed" start-time="2026-11-13 06:11:33Z" end-time="2026-11-13 06:11:33Z" duration="0.000114" asserts="0">
+                      <properties>
+                        <property name="retryIteration" value="0" />
+                        <property name="repeatIteration" value="0" />
+                      </properties>
+                    </test-case>
+                  </test-suite>
+                  <test-case id="1040" name="NonFiniteLossBudgetIsRejected" fullname="Geurts.GameForge.Multiplayer.Cooperative.Tests.MultiplayerFoundationTests.NonFiniteLossBudgetIsRejected" methodname="NonFiniteLossBudgetIsRejected" classname="Geurts.GameForge.Multiplayer.Cooperative.Tests.MultiplayerFoundationTests" runstate="Runnable" seed="1485380001" result="Passed" start-time="2026-11-13 06:11:33Z" end-time="2026-11-13 06:11:33Z" duration="0.000228" asserts="0">
+                    <properties>
+                      <property name="retryIteration" value="0" />
+                      <property name="repeatIteration" value="0" />
+                    </properties>
+                  </test-case>
+                  <test-case id="1043" name="NoTelemetryIsUnknown" fullname="Geurts.GameForge.Multiplayer.Cooperative.Tests.MultiplayerFoundationTests.NoTelemetryIsUnknown" methodname="NoTelemetryIsUnknown" classname="Geurts.GameForge.Multiplayer.Cooperative.Tests.MultiplayerFoundationTests" runstate="Runnable" seed="1933301050" result="Passed" start-time="2026-11-13 06:11:33Z" end-time="2026-11-13 06:11:33Z" duration="0.000881" asserts="0">
+                    <properties>
+                      <property name="retryIteration" value="0" />
+                      <property name="repeatIteration" value="0" />
+                    </properties>
+                  </test-case>
+                  <test-case id="1042" name="PayloadEstimatesMustBeFiniteAndNonnegative" fullname="Geurts.GameForge.Multiplayer.Cooperative.Tests.MultiplayerFoundationTests.PayloadEstimatesMustBeFiniteAndNonnegative" methodname="PayloadEstimatesMustBeFiniteAndNonnegative" classname="Geurts.GameForge.Multiplayer.Cooperative.Tests.MultiplayerFoundationTests" runstate="Runnable" seed="31132613" result="Passed" start-time="2026-11-13 06:11:33Z" end-time="2026-11-13 06:11:33Z" duration="0.000559" asserts="0">
+                    <properties>
+                      <property name="retryIteration" value="0" />
+                      <property name="repeatIteration" value="0" />
+                    </properties>
+                  </test-case>
+                  <test-case id="1044" name="PercentilesUseOnlyRetainedChronologicalSamples" fullname="Geurts.GameForge.Multiplayer.Cooperative.Tests.MultiplayerFoundationTests.PercentilesUseOnlyRetainedChronologicalSamples" methodname="PercentilesUseOnlyRetainedChronologicalSamples" classname="Geurts.GameForge.Multiplayer.Cooperative.Tests.MultiplayerFoundationTests" runstate="Runnable" seed="763486635" result="Passed" start-time="2026-11-13 06:11:33Z" end-time="2026-11-13 06:11:33Z" duration="0.001656" asserts="0">
+                    <properties>
+                      <property name="retryIteration" value="0" />
+                      <property name="repeatIteration" value="0" />
+                    </properties>
+                  </test-case>
+                  <test-suite type="ParameterizedMethod" id="1039" name="PlayerRangeIsExplicit" fullname="Geurts.GameForge.Multiplayer.Cooperative.Tests.MultiplayerFoundationTests.PlayerRangeIsExplicit" classname="Geurts.GameForge.Multiplayer.Cooperative.Tests.MultiplayerFoundationTests" runstate="Runnable" testcasecount="2" result="Passed" start-time="2026-11-13 06:11:33Z" end-time="2026-11-13 06:11:33Z" duration="0.001295" total="2" passed="2" failed="0" inconclusive="0" skipped="0" asserts="0">
+                    <properties />
+                    <test-case id="1037" name="PlayerRangeIsExplicit(1)" fullname="Geurts.GameForge.Multiplayer.Cooperative.Tests.MultiplayerFoundationTests.PlayerRangeIsExplicit(1)" methodname="PlayerRangeIsExplicit" classname="Geurts.GameForge.Multiplayer.Cooperative.Tests.MultiplayerFoundationTests" runstate="Runnable" seed="2138186379" result="Passed" start-time="2026-11-13 06:11:33Z" end-time="2026-11-13 06:11:33Z" duration="0.000257" asserts="0">
+                      <properties>
+                        <property name="retryIteration" value="0" />
+                        <property name="repeatIteration" value="0" />
+                      </properties>
+                    </test-case>
+                    <test-case id="1038" name="PlayerRangeIsExplicit(9)" fullname="Geurts.GameForge.Multiplayer.Cooperative.Tests.MultiplayerFoundationTests.PlayerRangeIsExplicit(9)" methodname="PlayerRangeIsExplicit" classname="Geurts.GameForge.Multiplayer.Cooperative.Tests.MultiplayerFoundationTests" runstate="Runnable" seed="1306346442" result="Passed" start-time="2026-11-13 06:11:33Z" end-time="2026-11-13 06:11:33Z" duration="0.000118" asserts="0">
+                      <properties>
+                        <property name="retryIteration" value="0" />
+                        <property name="repeatIteration" value="0" />
+                      </properties>
+                    </test-case>
+                  </test-suite>
+                  <test-case id="1046" name="RecordingUsesBoundedStorageWithoutAllocating" fullname="Geurts.GameForge.Multiplayer.Cooperative.Tests.MultiplayerFoundationTests.RecordingUsesBoundedStorageWithoutAllocating" methodname="RecordingUsesBoundedStorageWithoutAllocating" classname="Geurts.GameForge.Multiplayer.Cooperative.Tests.MultiplayerFoundationTests" runstate="Runnable" seed="324485275" result="Passed" start-time="2026-11-13 06:11:33Z" end-time="2026-11-13 06:11:33Z" duration="0.002073" asserts="0">
+                    <properties>
+                      <property name="retryIteration" value="0" />
+                      <property name="repeatIteration" value="0" />
+                    </properties>
+                  </test-case>
+                  <test-case id="1047" name="ServiceCopiesConfigurationAndStopsIdempotently" fullname="Geurts.GameForge.Multiplayer.Cooperative.Tests.MultiplayerFoundationTests.ServiceCopiesConfigurationAndStopsIdempotently" methodname="ServiceCopiesConfigurationAndStopsIdempotently" classname="Geurts.GameForge.Multiplayer.Cooperative.Tests.MultiplayerFoundationTests" runstate="Runnable" seed="888705086" result="Passed" start-time="2026-11-13 06:11:33Z" end-time="2026-11-13 06:11:33Z" duration="0.000640" asserts="0">
+                    <properties>
+                      <property name="retryIteration" value="0" />
+                      <property name="repeatIteration" value="0" />
+                    </properties>
+                  </test-case>
+                  <test-case id="1048" name="UnsupportedSavedDataIsRetained" fullname="Geurts.GameForge.Multiplayer.Cooperative.Tests.MultiplayerFoundationTests.UnsupportedSavedDataIsRetained" methodname="UnsupportedSavedDataIsRetained" classname="Geurts.GameForge.Multiplayer.Cooperative.Tests.MultiplayerFoundationTests" runstate="Runnable" seed="1222021219" result="Passed" start-time="2026-11-13 06:11:33Z" end-time="2026-11-13 06:11:33Z" duration="0.016846" asserts="0">
+                    <properties>
+                      <property name="retryIteration" value="0" />
+                      <property name="repeatIteration" value="0" />
+                    </properties>
+                  </test-case>
+                </test-suite>
+              </test-suite>
+            </test-suite>
+            <test-suite type="TestSuite" id="1054" name="Tests" fullname="Geurts.GameForge.Multiplayer.Tests" runstate="Runnable" testcasecount="13" result="Passed" start-time="2026-11-13 06:11:33Z" end-time="2026-11-13 06:11:33Z" duration="0.025619" total="13" passed="13" failed="0" inconclusive="0" skipped="0" asserts="0">
+              <properties />
+              <test-suite type="TestFixture" id="1008" name="MultiplayerProtocolContractTests" fullname="Geurts.GameForge.Multiplayer.Tests.MultiplayerProtocolContractTests" classname="Geurts.GameForge.Multiplayer.Tests.MultiplayerProtocolContractTests" runstate="Runnable" testcasecount="8" result="Passed" start-time="2026-11-13 06:11:33Z" end-time="2026-11-13 06:11:33Z" duration="0.008135" total="8" passed="8" failed="0" inconclusive="0" skipped="0" asserts="0">
+                <properties />
+                <test-suite type="ParameterizedMethod" id="1016" name="ApplicationContractRejectsInvalidIntent" fullname="Geurts.GameForge.Multiplayer.Tests.MultiplayerProtocolContractTests.ApplicationContractRejectsInvalidIntent" classname="Geurts.GameForge.Multiplayer.Tests.MultiplayerProtocolContractTests" runstate="Runnable" testcasecount="7" result="Passed" start-time="2026-11-13 06:11:33Z" end-time="2026-11-13 06:11:33Z" duration="0.006012" total="7" passed="7" failed="0" inconclusive="0" skipped="0" asserts="0">
+                  <properties />
+                  <test-case id="1009" name="ApplicationContractRejectsInvalidIntent(410,REALTIME,32,False,True)" fullname="Geurts.GameForge.Multiplayer.Tests.MultiplayerProtocolContractTests.ApplicationContractRejectsInvalidIntent(410,REALTIME,32,False,True)" methodname="ApplicationContractRejectsInvalidIntent" classname="Geurts.GameForge.Multiplayer.Tests.MultiplayerProtocolContractTests" runstate="Runnable" seed="1593998022" result="Passed" start-time="2026-11-13 06:11:33Z" end-time="2026-11-13 06:11:33Z" duration="0.002141" asserts="0">
+                    <properties>
+                      <property name="retryIteration" value="0" />
+                      <property name="repeatIteration" value="0" />
+                    </properties>
+                  </test-case>
+                  <test-case id="1010" name="ApplicationContractRejectsInvalidIntent(420,CONTROL,128,True,True)" fullname="Geurts.GameForge.Multiplayer.Tests.MultiplayerProtocolContractTests.ApplicationContractRejectsInvalidIntent(420,CONTROL,128,True,True)" methodname="ApplicationContractRejectsInvalidIntent" classname="Geurts.GameForge.Multiplayer.Tests.MultiplayerProtocolContractTests" runstate="Runnable" seed="629951661" result="Passed" start-time="2026-11-13 06:11:33Z" end-time="2026-11-13 06:11:33Z" duration="0.000140" asserts="0">
+                    <properties>
+                      <property name="retryIteration" value="0" />
+                      <property name="repeatIteration" value="0" />
+                    </properties>
+                  </test-case>
+                  <test-case id="1011" name="ApplicationContractRejectsInvalidIntent(410,REALTIME,32,True,False)" fullname="Geurts.GameForge.Multiplayer.Tests.MultiplayerProtocolContractTests.ApplicationContractRejectsInvalidIntent(410,REALTIME,32,True,False)" methodname="ApplicationContractRejectsInvalidIntent" classname="Geurts.GameForge.Multiplayer.Tests.MultiplayerProtocolContractTests" runstate="Runnable" seed="946857653" result="Passed" start-time="2026-11-13 06:11:33Z" end-time="2026-11-13 06:11:33Z" duration="0.000475" asserts="0">
+                    <properties>
+                      <property name="retryIteration" value="0" />
+                      <property name="repeatIteration" value="0" />
+                    </properties>
+                  </test-case>
+                  <test-case id="1012" name="ApplicationContractRejectsInvalidIntent(420,CONTROL,128,False,False)" fullname="Geurts.GameForge.Multiplayer.Tests.MultiplayerProtocolContractTests.ApplicationContractRejectsInvalidIntent(420,CONTROL,128,False,False)" methodname="ApplicationContractRejectsInvalidIntent" classname="Geurts.GameForge.Multiplayer.Tests.MultiplayerProtocolContractTests" runstate="Runnable" seed="419180526" result="Passed" start-time="2026-11-13 06:11:33Z" end-time="2026-11-13 06:11:33Z" duration="0.000206" asserts="0">
+                    <properties>
+                      <property name="retryIteration" value="0" />
+                      <property name="repeatIteration" value="0" />
+                    </properties>
+                  </test-case>
+                  <test-case id="1013" name="ApplicationContractRejectsInvalidIntent(410,CONTROL,32,False,False)" fullname="Geurts.GameForge.Multiplayer.Tests.MultiplayerProtocolContractTests.ApplicationContractRejectsInvalidIntent(410,CONTROL,32,False,False)" methodname="ApplicationContractRejectsInvalidIntent" classname="Geurts.GameForge.Multiplayer.Tests.MultiplayerProtocolContractTests" runstate="Runnable" seed="987709985" result="Passed" start-time="2026-11-13 06:11:33Z" end-time="2026-11-13 06:11:33Z" duration="0.000368" asserts="0">
+                    <properties>
+                      <property name="retryIteration" value="0" />
+                      <property name="repeatIteration" value="0" />
+                    </properties>
+                  </test-case>
+                  <test-case id="1014" name="ApplicationContractRejectsInvalidIntent(410,REALTIME,33,False,False)" fullname="Geurts.GameForge.Multiplayer.Tests.MultiplayerProtocolContractTests.ApplicationContractRejectsInvalidIntent(410,REALTIME,33,False,False)" methodname="ApplicationContractRejectsInvalidIntent" classname="Geurts.GameForge.Multiplayer.Tests.MultiplayerProtocolContractTests" runstate="Runnable" seed="160621762" result="Passed" start-time="2026-11-13 06:11:33Z" end-time="2026-11-13 06:11:33Z" duration="0.000145" asserts="0">
+                    <properties>
+                      <property name="retryIteration" value="0" />
+                      <property name="repeatIteration" value="0" />
+                    </properties>
+                  </test-case>
+                  <test-case id="1015" name="ApplicationContractRejectsInvalidIntent(430,CONTROL,1,False,False)" fullname="Geurts.GameForge.Multiplayer.Tests.MultiplayerProtocolContractTests.ApplicationContractRejectsInvalidIntent(430,CONTROL,1,False,False)" methodname="ApplicationContractRejectsInvalidIntent" classname="Geurts.GameForge.Multiplayer.Tests.MultiplayerProtocolContractTests" runstate="Runnable" seed="975001758" result="Passed" start-time="2026-11-13 06:11:33Z" end-time="2026-11-13 06:11:33Z" duration="0.000147" asserts="0">
+                    <properties>
+                      <property name="retryIteration" value="0" />
+                      <property name="repeatIteration" value="0" />
+                    </properties>
+                  </test-case>
+                </test-suite>
+                <test-case id="1017" name="ReservedAndDuplicateOperationsCannotEnterAnApplicationContract" fullname="Geurts.GameForge.Multiplayer.Tests.MultiplayerProtocolContractTests.ReservedAndDuplicateOperationsCannotEnterAnApplicationContract" methodname="ReservedAndDuplicateOperationsCannotEnterAnApplicationContract" classname="Geurts.GameForge.Multiplayer.Tests.MultiplayerProtocolContractTests" runstate="Runnable" seed="1762071967" result="Passed" start-time="2026-11-13 06:11:33Z" end-time="2026-11-13 06:11:33Z" duration="0.000904" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+              </test-suite>
+              <test-suite type="TestFixture" id="1018" name="MultiplayerSteamOwnershipTests" fullname="Geurts.GameForge.Multiplayer.Tests.MultiplayerSteamOwnershipTests" classname="Geurts.GameForge.Multiplayer.Tests.MultiplayerSteamOwnershipTests" runstate="Runnable" testcasecount="5" result="Passed" start-time="2026-11-13 06:11:33Z" end-time="2026-11-13 06:11:33Z" duration="0.016647" total="5" passed="5" failed="0" inconclusive="0" skipped="0" asserts="0">
+                <properties />
+                <test-suite type="ParameterizedMethod" id="1025" name="FailedNativeContextsUnwindWithoutCallingSteam" fullname="Geurts.GameForge.Multiplayer.Tests.MultiplayerSteamOwnershipTests.FailedNativeContextsUnwindWithoutCallingSteam" classname="Geurts.GameForge.Multiplayer.Tests.MultiplayerSteamOwnershipTests" runstate="Runnable" testcasecount="3" result="Passed" start-time="2026-11-13 06:11:33Z" end-time="2026-11-13 06:11:33Z" duration="0.008245" total="3" passed="3" failed="0" inconclusive="0" skipped="0" asserts="0">
+                  <properties />
+                  <test-case id="1022" name="FailedNativeContextsUnwindWithoutCallingSteam(False,480,123UL,0)" fullname="Geurts.GameForge.Multiplayer.Tests.MultiplayerSteamOwnershipTests.FailedNativeContextsUnwindWithoutCallingSteam(False,480,123UL,0)" methodname="FailedNativeContextsUnwindWithoutCallingSteam" classname="Geurts.GameForge.Multiplayer.Tests.MultiplayerSteamOwnershipTests" runstate="Runnable" seed="453815776" result="Passed" start-time="2026-11-13 06:11:33Z" end-time="2026-11-13 06:11:33Z" duration="0.005820" asserts="0">
+                    <properties>
+                      <property name="retryIteration" value="0" />
+                      <property name="repeatIteration" value="0" />
+                    </properties>
+                  </test-case>
+                  <test-case id="1023" name="FailedNativeContextsUnwindWithoutCallingSteam(True,481,123UL,1)" fullname="Geurts.GameForge.Multiplayer.Tests.MultiplayerSteamOwnershipTests.FailedNativeContextsUnwindWithoutCallingSteam(True,481,123UL,1)" methodname="FailedNativeContextsUnwindWithoutCallingSteam" classname="Geurts.GameForge.Multiplayer.Tests.MultiplayerSteamOwnershipTests" runstate="Runnable" seed="1670041660" result="Passed" start-time="2026-11-13 06:11:33Z" end-time="2026-11-13 06:11:33Z" duration="0.000840" asserts="0">
+                    <properties>
+                      <property name="retryIteration" value="0" />
+                      <property name="repeatIteration" value="0" />
+                    </properties>
+                  </test-case>
+                  <test-case id="1024" name="FailedNativeContextsUnwindWithoutCallingSteam(True,480,ulong.MinValue,1)" fullname="Geurts.GameForge.Multiplayer.Tests.MultiplayerSteamOwnershipTests.FailedNativeContextsUnwindWithoutCallingSteam(True,480,ulong.MinValue,1)" methodname="FailedNativeContextsUnwindWithoutCallingSteam" classname="Geurts.GameForge.Multiplayer.Tests.MultiplayerSteamOwnershipTests" runstate="Runnable" seed="1706776239" result="Passed" start-time="2026-11-13 06:11:33Z" end-time="2026-11-13 06:11:33Z" duration="0.000172" asserts="0">
+                    <properties>
+                      <property name="retryIteration" value="0" />
+                      <property name="repeatIteration" value="0" />
+                    </properties>
+                  </test-case>
+                </test-suite>
+                <test-suite type="ParameterizedMethod" id="1021" name="SharedOwnerOrdersPumpOnceAndStopDependentsFirst" fullname="Geurts.GameForge.Multiplayer.Tests.MultiplayerSteamOwnershipTests.SharedOwnerOrdersPumpOnceAndStopDependentsFirst" classname="Geurts.GameForge.Multiplayer.Tests.MultiplayerSteamOwnershipTests" runstate="Runnable" testcasecount="2" result="Passed" start-time="2026-11-13 06:11:33Z" end-time="2026-11-13 06:11:33Z" duration="0.007359" total="2" passed="2" failed="0" inconclusive="0" skipped="0" asserts="0">
+                  <properties />
+                  <test-case id="1019" name="SharedOwnerOrdersPumpOnceAndStopDependentsFirst(True)" fullname="Geurts.GameForge.Multiplayer.Tests.MultiplayerSteamOwnershipTests.SharedOwnerOrdersPumpOnceAndStopDependentsFirst(True)" methodname="SharedOwnerOrdersPumpOnceAndStopDependentsFirst" classname="Geurts.GameForge.Multiplayer.Tests.MultiplayerSteamOwnershipTests" runstate="Runnable" seed="96525192" result="Passed" start-time="2026-11-13 06:11:33Z" end-time="2026-11-13 06:11:33Z" duration="0.005098" asserts="0">
+                    <properties>
+                      <property name="retryIteration" value="0" />
+                      <property name="repeatIteration" value="0" />
+                    </properties>
+                  </test-case>
+                  <test-case id="1020" name="SharedOwnerOrdersPumpOnceAndStopDependentsFirst(False)" fullname="Geurts.GameForge.Multiplayer.Tests.MultiplayerSteamOwnershipTests.SharedOwnerOrdersPumpOnceAndStopDependentsFirst(False)" methodname="SharedOwnerOrdersPumpOnceAndStopDependentsFirst" classname="Geurts.GameForge.Multiplayer.Tests.MultiplayerSteamOwnershipTests" runstate="Runnable" seed="1908899621" result="Passed" start-time="2026-11-13 06:11:33Z" end-time="2026-11-13 06:11:33Z" duration="0.001320" asserts="0">
+                    <properties>
+                      <property name="retryIteration" value="0" />
+                      <property name="repeatIteration" value="0" />
+                    </properties>
+                    <output><![CDATA[Saving results to: C:/Users/david_3oqzree/AppData/LocalLow/GeurtsForgeQualification/MultiplayerQualification\TestResults.xml
+]]></output>
+                  </test-case>
+                </test-suite>
+              </test-suite>
+            </test-suite>
+          </test-suite>
+        </test-suite>
+      </test-suite>
+    </test-suite>
+  </test-suite>
+</test-run>
