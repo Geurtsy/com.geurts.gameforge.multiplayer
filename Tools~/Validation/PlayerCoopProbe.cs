@@ -26,7 +26,7 @@ namespace Geurts.GameForge.Multiplayer.Cooperative.Validation
         /// <summary>Retains actual process observations, failures and cleanup evidence.</summary>
         [Serializable] private sealed class Receipt
         {
-            public bool controlEcho, bulkEcho, realtimeEcho, backendExclusive;
+            public bool controlEcho, bulkEcho, realtimeEcho, backendExclusive, godDisable;
             public bool success, developmentBuild, hostAuthority, bootstrapOwned, bootstrapRetained, cleanup, wasConnected, predictedLocally, captured;
             public string role, state, result, error = "", unityVersion, transport = "Tugboat";
             public int maximumPlayers, maximumObserved, reconciliations, rttSamples, maximumPacketBytes;
@@ -79,16 +79,24 @@ namespace Geurts.GameForge.Multiplayer.Cooperative.Validation
                 if (BrickHost.Current == null || !BrickHost.Current.TryGet<IGameForgeMultiplayerService>(out var capability)) { if (elapsed > 10) throw new InvalidOperationException("God did not provide Multiplayer."); return; }
                 var settings = capability.Configuration;
                 settings.cooperative.maximumPlayers = int.Parse(Arg("--coop-capacity", "8"), CultureInfo.InvariantCulture);
-                _session = new MultiplayerSessionService(settings);
+                BrickHost.Current.SetEnabled(MultiplayerBrick.PackageId, false);
+                BrickHost.Current.Settings.Save(MultiplayerBrick.PackageId, settings);
+                BrickHost.Current.SetEnabled(MultiplayerBrick.PackageId, true);
                 if (_role == "steam_gate")
                 {
+                    _session = new MultiplayerSessionService(settings);
                     try { _session.Host(_steam); } catch (InvalidOperationException error) { _receipt.result = error.Message; _receipt.success = error.Message.Contains("matching local/Steam") && _session.Manager == null; }
                     _receipt.captured = true; _receipt.wasConnected = false; _phase = 2; _cleanupAt = elapsed; return;
                 }
                 MultiplayerNetworkProfile profile = _local;
                 if (_role == "mismatch") { profile = Instantiate(_local); JsonUtility.FromJsonOverwrite("{\"_compatibilityId\":\"incompatible_probe\"}", profile); }
                 ushort port = ushort.Parse(Arg("--coop-port", "17770"), CultureInfo.InvariantCulture);
-                if (_role == "host") _session.Host(profile, port); else _session.Join(profile, "127.0.0.1", port);
+                var controlsRoot = new GameObject("UI_Multiplayer_ProbeControls");
+                SceneManager.MoveGameObjectToScene(controlsRoot, ForgeBootstrap.RequireOwnershipScene());
+                var controls = controlsRoot.AddComponent<MultiplayerSessionControls>(); controls.Configure(profile, "127.0.0.1", port);
+                if (_role == "host") controls.Host(); else controls.Join();
+                _session = controls.Session ?? throw new InvalidOperationException(controls.LastAction);
+                if (!_session.Manager) throw new InvalidOperationException(controls.LastAction);
                 _session.Connection.Message += ApplicationMessage;
                 try { new MultiplayerSessionService(settings).Host(profile, port); }
                 catch (InvalidOperationException) { _receipt.backendExclusive = MultiplayerBackendRegistry.Current == _session; }
@@ -113,7 +121,7 @@ namespace Geurts.GameForge.Multiplayer.Cooperative.Validation
                 {
                     if (elapsed < _reconnectAt) return;
                     _session.Join(_local, "127.0.0.1", ushort.Parse(Arg("--coop-port", "17770")));
-                    _session.Connection.Message += ApplicationMessage; _messagesSent = false; _reconnect = false;
+                    _session.Connection.Message += ApplicationMessage; _messagesSent = false; _receipt.controlEcho = _receipt.bulkEcho = _receipt.realtimeEcho = false; _reconnect = false;
                 }
                 if (_session.IsConnected && !_session.HasHostAuthority && !_messagesSent)
                 {
@@ -145,12 +153,21 @@ namespace Geurts.GameForge.Multiplayer.Cooperative.Validation
                     { _receipt.predictedLocally = true; _receipt.firstLocalResponseMilliseconds = (Time.realtimeSinceStartupAsDouble - _inputAt) * 1000; }
                 }
                 if (_reconnect && !_reconnected && elapsed > _reconnectAt && _session.IsConnected) { _session.Leave(); _reconnected = true; _reconnectAt = elapsed + .5; return; }
-                if (now >= _capture && !_receipt.captured) Capture(elapsed);
+                if (now >= _capture && !_receipt.captured)
+                {
+                    Capture(elapsed);
+                    if (Arg("--coop-god-stop", "0") == "1")
+                    {
+                        bool baseline = MeetsExpectedOutcome();
+                        BrickHost.Current.SetEnabled(MultiplayerBrick.PackageId, false);
+                        _receipt.godDisable = _session.State == COOP_SESSION_STATE.DISPOSED && MultiplayerBackendRegistry.Current == null && ForgeDiagnostics.Network == null;
+                        _receipt.success = baseline && _receipt.godDisable; _phase = 2; _cleanupAt = elapsed + .5; return;
+                    }
+                }
                 if (now >= _end)
                 {
                     if (!_receipt.captured) Capture(elapsed);
-                    _receipt.success = _expectFailure ? _session.State == COOP_SESSION_STATE.FAILED : _receipt.wasConnected && _receipt.maximumObserved >= _expected &&
-                        _receipt.predictedLocally && _receipt.bootstrapRetained && _receipt.backendExclusive && (_role == "host" ? _applicationMessages >= 3 * (_expected - 1) : _receipt.controlEcho && _receipt.bulkEcho && (_loss > 0 || _receipt.realtimeEcho)) && (_role == "host" || _receipt.reconciliations > 0) && (_role != "host" || _receipt.maximumPlayers >= _expected);
+                    _receipt.success = MeetsExpectedOutcome();
                     _session.Leave(); _phase = 2; _cleanupAt = elapsed + .5;
                 }
             }
@@ -165,6 +182,11 @@ namespace Geurts.GameForge.Multiplayer.Cooperative.Validation
                 _receipt.success &= _receipt.cleanup; Finish(_receipt.success);
             }
         }
+        /// <summary>Checks observed behavior with unreliable realtime delivery remaining best-effort under injected loss.</summary>
+        private bool MeetsExpectedOutcome() => _expectFailure ? _session.State == COOP_SESSION_STATE.FAILED :
+            _receipt.wasConnected && _receipt.maximumObserved >= _expected && _receipt.predictedLocally && _receipt.bootstrapRetained && _receipt.backendExclusive &&
+            (_role == "host" ? _applicationMessages >= (_loss > 0 ? 2 : 3) * (_expected - 1) : _receipt.controlEcho && _receipt.bulkEcho && (_loss > 0 || _receipt.realtimeEcho)) &&
+            (_role == "host" || _receipt.reconciliations > 0) && (_role != "host" || _receipt.maximumPlayers >= _expected);
         /// <summary>Exercises all general protocol lanes alongside cooperative prediction on real remote peers.</summary>
         private void ApplicationMessage(int peer, ushort operation, byte[] payload)
         {

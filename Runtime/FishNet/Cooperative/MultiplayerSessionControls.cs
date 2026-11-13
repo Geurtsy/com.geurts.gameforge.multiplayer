@@ -23,6 +23,13 @@ namespace Geurts.GameForge.Multiplayer.Cooperative
         private string SessionResult => Session?.Result ?? "Enable the Multiplayer brick in God.";
         private MultiplayerSessionService _session;
         public MultiplayerSessionService Session => _session;
+        /// <summary>Assigns typed profile and endpoint values while stopped; Host/Join retain the same validation as Inspector actions.</summary>
+        public void Configure(MultiplayerNetworkProfile profile, string address = "127.0.0.1", ushort port = 7770)
+        {
+            if (_session != null && _session.State != COOP_SESSION_STATE.IDLE && _session.State != COOP_SESSION_STATE.FAILED && _session.State != COOP_SESSION_STATE.DISPOSED)
+                throw new InvalidOperationException("Leave the current cooperative session before changing controls.");
+            _profile = profile; _address = address; _port = port;
+        }
         /// <summary>Releases this component's session when its bootstrap owner disables or unloads.</summary>
         private void OnDisable() { _session?.Dispose(); _session = null; }
         /// <summary>Explicitly starts the host and its local client through God.</summary>
