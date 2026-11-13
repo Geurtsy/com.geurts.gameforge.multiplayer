@@ -1,0 +1,23 @@
+{
+  "name": "com.geurts.gameforge.multiplayer",
+  "version": "0.6.0",
+  "displayName": "Geurts Game Forge Multiplayer",
+  "description": "FishNet client-host networking, bounded messaging, Steam transport and optional small-party predicted co-op with admission, spawning, controls and network observations.",
+  "unity": "6000.6",
+  "unityRelease": "3f1",
+  "dependencies": {
+    "com.geurts.gameforge.god": "0.47.0",
+    "com.firstgeargames.fishnet": "4.7.2",
+    "com.rlabrecque.steamworks.net": "2025.165.0",
+    "com.unity.inputsystem": "1.20.0"
+  },
+  "author": {
+    "name": "Geurts Game Forge",
+    "url": "https://github.com/Geurtsy"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/Geurtsy/com.geurts.gameforge.multiplayer.git"
+  },
+  "documentationUrl": "https://github.com/Geurtsy/com.geurts.gameforge.multiplayer/blob/main/Documentation~/AIUsability.md"
+}

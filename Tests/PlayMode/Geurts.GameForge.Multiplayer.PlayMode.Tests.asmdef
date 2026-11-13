@@ -1,0 +1,6 @@
+{
+  "name": "Geurts.GameForge.Multiplayer.PlayMode.Tests",
+  "references": ["Geurts.GameForge.Multiplayer", "Geurts.GameForge.Multiplayer.FishNet", "Geurts.GameForge.God", "FishNet.Runtime"],
+  "optionalUnityReferences": ["TestAssemblies"],
+  "autoReferenced": false
+}

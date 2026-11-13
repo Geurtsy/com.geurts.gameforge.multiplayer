@@ -1,0 +1,41 @@
+{
+  "schemaVersion": "1.0.0",
+  "packageId": "com.geurts.gameforge.multiplayer",
+  "packageVersion": "0.6.0",
+  "previousVersion": "0.5.0",
+  "currentDocuments": [
+    "README.md",
+    "Documentation~/AIUsability.md",
+    "Documentation~/Integration.md",
+    "Documentation~/GameIntegration.md",
+    "Documentation~/Cooperative.md",
+    "Documentation~/Consolidation.md",
+    "Documentation~/Validation.md"
+  ],
+  "historicalDocuments": [
+    "Documentation~/AIUsabilityValidation.0.3.0.json",
+    "Documentation~/AIUsabilityValidation.0.3.1.json",
+    "Documentation~/AIUsabilityValidation.0.3.2.json",
+    "Documentation~/AIUsabilityValidation.0.4.0.json",
+    "Documentation~/MergeProvenance.md",
+    "Documentation~/AIUsabilityValidation.0.5.0.json"
+  ],
+  "examples": [
+    {
+      "source": "Tools~/Examples/MultiplayerGameRecipe.cs",
+      "symbol": "GameMultiplayerStatusBinding"
+    }
+  ],
+  "integrationRecipes": [
+    {
+      "source": "Tools~/Examples/MultiplayerGameRecipe.cs",
+      "testSource": "Tests/PlayMode/MultiplayerSessionControllerTests.cs",
+      "tests": [
+        "Geurts.GameForge.Multiplayer.Tests.MultiplayerSessionControllerTests.NoCodeHostJoinsDisablesAndRestartsThroughGod",
+        "Geurts.GameForge.Multiplayer.Tests.MultiplayerSessionControllerTests.GenericProtocolPreservesControlDuringLossyBulk",
+        "Geurts.GameForge.Multiplayer.Tests.MultiplayerSessionControllerTests.InvalidConfigurationNeverClaimsOrStartsNetworking",
+        "Geurts.GameForge.Multiplayer.Tests.MultiplayerSessionControllerTests.NoCodeJoinReportsHostLossAndReconnects"
+      ]
+    }
+  ]
+}

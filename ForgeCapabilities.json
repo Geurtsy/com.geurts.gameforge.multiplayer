@@ -1,0 +1,116 @@
+{
+  "schemaVersion": "1.0.0",
+  "packageId": "com.geurts.gameforge.multiplayer",
+  "packageVersion": "0.6.0",
+  "maturity": "pre_release",
+  "prerequisites": [
+    {
+      "id": "com.geurts.gameforge.god",
+      "kind": "package",
+      "minimumVersion": "0.47.0",
+      "required": true,
+      "detail": "Explicit dependency; verify the recorded source cohort."
+    },
+    {
+      "id": "com.firstgeargames.fishnet",
+      "kind": "package",
+      "minimumVersion": "4.7.2",
+      "required": true,
+      "detail": "Explicit dependency; verify the recorded source cohort."
+    },
+    {
+      "id": "com.rlabrecque.steamworks.net",
+      "kind": "package",
+      "minimumVersion": "2025.165.0",
+      "required": true,
+      "detail": "Explicit dependency; verify the recorded source cohort."
+    },
+    {
+      "id": "odin_inspector",
+      "kind": "licensed_integration",
+      "minimumVersion": "",
+      "required": true,
+      "detail": "Import licensed Odin Inspector through its supported distribution; declaration does not prove vendor readiness."
+    },
+    {
+      "id": "quantum_console",
+      "kind": "licensed_integration",
+      "minimumVersion": "",
+      "required": true,
+      "detail": "Import licensed Quantum Console through its supported distribution; declaration does not prove vendor readiness."
+    },
+    {
+      "id": "com.unity.inputsystem",
+      "kind": "package",
+      "minimumVersion": "1.20.0",
+      "required": true,
+      "detail": "Typed owner input actions for the cooperative movement example."
+    }
+  ],
+  "features": [
+    {
+      "id": "protocol_backbone",
+      "description": "Bounded framing, operation contracts, local/Steam connection runtime and shared native leases. Native acceptance remains unverified.",
+      "implemented": true,
+      "maturity": "pre_release",
+      "provider": "runtime",
+      "operations": [],
+      "validation": [
+        "See current owning validation record for tested source pins, functional scope and compiler qualification."
+      ]
+    },
+    {
+      "id": "no_code_client_host",
+      "description": "Bootstrap-owned Host, Join and Stop with typed protocol/configuration references, God module withdrawal and UnityEvents. Native Steam verification is separate.",
+      "implemented": true,
+      "maturity": "pre_release",
+      "provider": "runtime",
+      "operations": [],
+      "validation": [
+        "See current owning validation record for tested source pins, functional scope and compiler qualification."
+      ]
+    },
+    {
+      "id": "cooperative_admission_spawning",
+      "description": "Optional 2\u20138 player compatibility admission and server-owned spawning through the shared FishNet runtime and protocol.",
+      "implemented": true,
+      "maturity": "pre_release",
+      "provider": "runtime",
+      "operations": [],
+      "validation": [
+        "See Documentation~/AIUsabilityValidation.json for source-matched executed coverage and limits."
+      ]
+    },
+    {
+      "id": "predicted_cooperative_movement",
+      "description": "Bounded two-axis owner intent, FishNet prediction/reconciliation, configurable cadence and prefab smoothing; no collision/combat/inventory.",
+      "implemented": true,
+      "maturity": "pre_release",
+      "provider": "runtime",
+      "operations": [],
+      "validation": [
+        "See Documentation~/AIUsabilityValidation.json for source-matched executed coverage and limits."
+      ]
+    },
+    {
+      "id": "cooperative_controls_observations",
+      "description": "Create-only cooperative assets, runtime Host/Join/Leave controls, RTT and delivered-segment counters, and review-only budgets.",
+      "implemented": true,
+      "maturity": "pre_release",
+      "provider": "runtime",
+      "operations": [],
+      "validation": [
+        "See Documentation~/AIUsabilityValidation.json for source-matched executed coverage and limits."
+      ]
+    }
+  ],
+  "operations": [],
+  "validation": {
+    "unityVersion": "6000.6.3f1",
+    "scope": "Unified source candidate; compilation and focused functional evidence must pass before publication. See owning validation record.",
+    "unverified": [
+      "Real native Steam/FishySteamworks account/AppID/device acceptance, overlay and customer distribution; local/injected tests do not establish them.",
+      "Other scripting backends, platforms, editors or rendering features beyond the recorded source/native compilation and focused workflows."
+    ]
+  }
+}

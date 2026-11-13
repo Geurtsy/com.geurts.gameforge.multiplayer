@@ -1,0 +1,14 @@
+{
+  "packageId": "com.geurts.gameforge.multiplayer",
+  "packageVersion": "0.6.0",
+  "publicationReady": false,
+  "unityVersion": "6000.6.3f1",
+  "passed": 0,
+  "failed": 0,
+  "examplesCompiled": false,
+  "status": "Candidate under source-matched compilation and functional validation; no release acceptance yet.",
+  "unverified": [
+    "Native Steam/account/device/relay/lobby acceptance",
+    "IL2CPP and customer distribution"
+  ]
+}

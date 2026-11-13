@@ -1,0 +1,85 @@
+<?xml version="1.0" encoding="utf-8"?>
+<test-run id="2" testcasecount="8" result="Passed" total="8" passed="8" failed="0" inconclusive="0" skipped="0" asserts="0" engine-version="3.5.0.0" clr-version="4.0.30319.42000" start-time="2026-11-05 15:40:25Z" end-time="2026-11-05 15:40:26Z" duration="0.137078">
+  <test-suite type="TestSuite" id="1000" name="Dreadvault" fullname="Dreadvault" runstate="Runnable" testcasecount="612" result="Passed" start-time="2026-11-05 15:40:25Z" end-time="2026-11-05 15:40:26Z" duration="0.137078" total="8" passed="8" failed="0" inconclusive="0" skipped="0" asserts="0">
+    <properties>
+      <property name="platform" value="EditMode" />
+    </properties>
+    <test-suite type="Assembly" id="1683" name="Geurts.GameForge.Multiplayer.Editor.Tests.dll" fullname="C:/dvwork/ggf-multiplayer-tests-20261103/Library/ScriptAssemblies/Geurts.GameForge.Multiplayer.Editor.Tests.dll" runstate="Runnable" testcasecount="8" result="Passed" start-time="2026-11-05 15:40:25Z" end-time="2026-11-05 15:40:26Z" duration="0.075693" total="8" passed="8" failed="0" inconclusive="0" skipped="0" asserts="0">
+      <properties>
+        <property name="_PID" value="129528" />
+        <property name="_APPDOMAIN" value="Unity Child Domain" />
+        <property name="platform" value="EditMode" />
+        <property name="EditorOnly" value="True" />
+      </properties>
+      <test-suite type="TestSuite" id="1684" name="Geurts" fullname="Geurts" runstate="Runnable" testcasecount="8" result="Passed" start-time="2026-11-05 15:40:25Z" end-time="2026-11-05 15:40:26Z" duration="0.072449" total="8" passed="8" failed="0" inconclusive="0" skipped="0" asserts="0">
+        <properties />
+        <test-suite type="TestSuite" id="1685" name="GameForge" fullname="Geurts.GameForge" runstate="Runnable" testcasecount="8" result="Passed" start-time="2026-11-05 15:40:25Z" end-time="2026-11-05 15:40:26Z" duration="0.069765" total="8" passed="8" failed="0" inconclusive="0" skipped="0" asserts="0">
+          <properties />
+          <test-suite type="TestSuite" id="1686" name="Multiplayer" fullname="Geurts.GameForge.Multiplayer" runstate="Runnable" testcasecount="8" result="Passed" start-time="2026-11-05 15:40:25Z" end-time="2026-11-05 15:40:26Z" duration="0.067435" total="8" passed="8" failed="0" inconclusive="0" skipped="0" asserts="0">
+            <properties />
+            <test-suite type="TestSuite" id="1687" name="Tests" fullname="Geurts.GameForge.Multiplayer.Tests" runstate="Runnable" testcasecount="8" result="Passed" start-time="2026-11-05 15:40:25Z" end-time="2026-11-05 15:40:26Z" duration="0.065156" total="8" passed="8" failed="0" inconclusive="0" skipped="0" asserts="0">
+              <properties />
+              <test-suite type="TestFixture" id="1673" name="MultiplayerProtocolContractTests" fullname="Geurts.GameForge.Multiplayer.Tests.MultiplayerProtocolContractTests" classname="Geurts.GameForge.Multiplayer.Tests.MultiplayerProtocolContractTests" runstate="Runnable" testcasecount="8" result="Passed" start-time="2026-11-05 15:40:25Z" end-time="2026-11-05 15:40:26Z" duration="0.062359" total="8" passed="8" failed="0" inconclusive="0" skipped="0" asserts="0">
+                <properties />
+                <test-suite type="ParameterizedMethod" id="1681" name="ApplicationContractRejectsInvalidIntent" fullname="Geurts.GameForge.Multiplayer.Tests.MultiplayerProtocolContractTests.ApplicationContractRejectsInvalidIntent" classname="Geurts.GameForge.Multiplayer.Tests.MultiplayerProtocolContractTests" runstate="Runnable" testcasecount="7" result="Passed" start-time="2026-11-05 15:40:25Z" end-time="2026-11-05 15:40:26Z" duration="0.045955" total="7" passed="7" failed="0" inconclusive="0" skipped="0" asserts="0">
+                  <properties />
+                  <test-case id="1674" name="ApplicationContractRejectsInvalidIntent(410,REALTIME,32,False,True)" fullname="Geurts.GameForge.Multiplayer.Tests.MultiplayerProtocolContractTests.ApplicationContractRejectsInvalidIntent(410,REALTIME,32,False,True)" methodname="ApplicationContractRejectsInvalidIntent" classname="Geurts.GameForge.Multiplayer.Tests.MultiplayerProtocolContractTests" runstate="Runnable" seed="16596511" result="Passed" start-time="2026-11-05 15:40:25Z" end-time="2026-11-05 15:40:25Z" duration="0.013819" asserts="0">
+                    <properties>
+                      <property name="retryIteration" value="0" />
+                      <property name="repeatIteration" value="0" />
+                    </properties>
+                  </test-case>
+                  <test-case id="1675" name="ApplicationContractRejectsInvalidIntent(420,CONTROL,128,True,True)" fullname="Geurts.GameForge.Multiplayer.Tests.MultiplayerProtocolContractTests.ApplicationContractRejectsInvalidIntent(420,CONTROL,128,True,True)" methodname="ApplicationContractRejectsInvalidIntent" classname="Geurts.GameForge.Multiplayer.Tests.MultiplayerProtocolContractTests" runstate="Runnable" seed="1842775427" result="Passed" start-time="2026-11-05 15:40:26Z" end-time="2026-11-05 15:40:26Z" duration="0.000219" asserts="0">
+                    <properties>
+                      <property name="retryIteration" value="0" />
+                      <property name="repeatIteration" value="0" />
+                    </properties>
+                  </test-case>
+                  <test-case id="1676" name="ApplicationContractRejectsInvalidIntent(410,REALTIME,32,True,False)" fullname="Geurts.GameForge.Multiplayer.Tests.MultiplayerProtocolContractTests.ApplicationContractRejectsInvalidIntent(410,REALTIME,32,True,False)" methodname="ApplicationContractRejectsInvalidIntent" classname="Geurts.GameForge.Multiplayer.Tests.MultiplayerProtocolContractTests" runstate="Runnable" seed="1116467134" result="Passed" start-time="2026-11-05 15:40:26Z" end-time="2026-11-05 15:40:26Z" duration="0.004301" asserts="0">
+                    <properties>
+                      <property name="retryIteration" value="0" />
+                      <property name="repeatIteration" value="0" />
+                    </properties>
+                  </test-case>
+                  <test-case id="1677" name="ApplicationContractRejectsInvalidIntent(420,CONTROL,128,False,False)" fullname="Geurts.GameForge.Multiplayer.Tests.MultiplayerProtocolContractTests.ApplicationContractRejectsInvalidIntent(420,CONTROL,128,False,False)" methodname="ApplicationContractRejectsInvalidIntent" classname="Geurts.GameForge.Multiplayer.Tests.MultiplayerProtocolContractTests" runstate="Runnable" seed="348059624" result="Passed" start-time="2026-11-05 15:40:26Z" end-time="2026-11-05 15:40:26Z" duration="0.000334" asserts="0">
+                    <properties>
+                      <property name="retryIteration" value="0" />
+                      <property name="repeatIteration" value="0" />
+                    </properties>
+                  </test-case>
+                  <test-case id="1678" name="ApplicationContractRejectsInvalidIntent(410,CONTROL,32,False,False)" fullname="Geurts.GameForge.Multiplayer.Tests.MultiplayerProtocolContractTests.ApplicationContractRejectsInvalidIntent(410,CONTROL,32,False,False)" methodname="ApplicationContractRejectsInvalidIntent" classname="Geurts.GameForge.Multiplayer.Tests.MultiplayerProtocolContractTests" runstate="Runnable" seed="205983754" result="Passed" start-time="2026-11-05 15:40:26Z" end-time="2026-11-05 15:40:26Z" duration="0.000180" asserts="0">
+                    <properties>
+                      <property name="retryIteration" value="0" />
+                      <property name="repeatIteration" value="0" />
+                    </properties>
+                  </test-case>
+                  <test-case id="1679" name="ApplicationContractRejectsInvalidIntent(410,REALTIME,33,False,False)" fullname="Geurts.GameForge.Multiplayer.Tests.MultiplayerProtocolContractTests.ApplicationContractRejectsInvalidIntent(410,REALTIME,33,False,False)" methodname="ApplicationContractRejectsInvalidIntent" classname="Geurts.GameForge.Multiplayer.Tests.MultiplayerProtocolContractTests" runstate="Runnable" seed="409944005" result="Passed" start-time="2026-11-05 15:40:26Z" end-time="2026-11-05 15:40:26Z" duration="0.000173" asserts="0">
+                    <properties>
+                      <property name="retryIteration" value="0" />
+                      <property name="repeatIteration" value="0" />
+                    </properties>
+                  </test-case>
+                  <test-case id="1680" name="ApplicationContractRejectsInvalidIntent(430,CONTROL,1,False,False)" fullname="Geurts.GameForge.Multiplayer.Tests.MultiplayerProtocolContractTests.ApplicationContractRejectsInvalidIntent(430,CONTROL,1,False,False)" methodname="ApplicationContractRejectsInvalidIntent" classname="Geurts.GameForge.Multiplayer.Tests.MultiplayerProtocolContractTests" runstate="Runnable" seed="2004911229" result="Passed" start-time="2026-11-05 15:40:26Z" end-time="2026-11-05 15:40:26Z" duration="0.000173" asserts="0">
+                    <properties>
+                      <property name="retryIteration" value="0" />
+                      <property name="repeatIteration" value="0" />
+                    </properties>
+                  </test-case>
+                </test-suite>
+                <test-case id="1682" name="ReservedAndDuplicateOperationsCannotEnterAnApplicationContract" fullname="Geurts.GameForge.Multiplayer.Tests.MultiplayerProtocolContractTests.ReservedAndDuplicateOperationsCannotEnterAnApplicationContract" methodname="ReservedAndDuplicateOperationsCannotEnterAnApplicationContract" classname="Geurts.GameForge.Multiplayer.Tests.MultiplayerProtocolContractTests" runstate="Runnable" seed="2117658688" result="Passed" start-time="2026-11-05 15:40:26Z" end-time="2026-11-05 15:40:26Z" duration="0.001128" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                  <output><![CDATA[Saving results to: C:/Users/david_3oqzree/AppData/LocalLow/HazitusProductions/Dreadvault\TestResults.xml
+Saving results to: C:/Users/david_3oqzree/AppData/LocalLow/HazitusProductions/Dreadvault\TestResults.xml
+]]></output>
+                </test-case>
+              </test-suite>
+            </test-suite>
+          </test-suite>
+        </test-suite>
+      </test-suite>
+    </test-suite>
+  </test-suite>
+</test-run>

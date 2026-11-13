@@ -1,0 +1,16 @@
+{
+  "name": "Geurts.GameForge.Multiplayer.Editor",
+  "references": [
+    "Geurts.GameForge.Multiplayer",
+    "Geurts.GameForge.Multiplayer.FishNet",
+    "Geurts.GameForge.God",
+    "Geurts.GameForge.God.Editor",
+    "FishNet.Runtime",
+    "FishySteamworks",
+    "Unity.InputSystem"
+  ],
+  "includePlatforms": [
+    "Editor"
+  ],
+  "autoReferenced": true
+}

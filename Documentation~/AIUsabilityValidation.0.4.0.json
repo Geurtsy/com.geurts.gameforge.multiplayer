@@ -1,0 +1,114 @@
+{
+  "schemaVersion": "1.0.0",
+  "packageId": "com.geurts.gameforge.multiplayer",
+  "packageVersion": "0.4.0",
+  "publicationReady": true,
+  "recordedUtc": "2026-11-11T04:55:48.055345+00:00",
+  "documentationAuthorityCommit": "5cebb3dbaee26a717e4fe3bae2630cb26f3a5bea",
+  "unityVersion": "6000.6.3f1",
+  "testedSourceCommit": "2bce9aa337a964ba3501853378d86c1eb49e9bc7",
+  "testedPackageSources": {
+    "com.geurts.gameforge.compatibility": "https://github.com/Geurtsy/com.geurts.gameforge.compatibility.git#c5deef57420c70790261ad61fd3638cbbf623f62",
+    "com.geurts.gameforge.god": "https://github.com/Geurtsy/com.geurts.gameforge.god.git#694ed3c68456f3162113cb0d24af0934d84d7733",
+    "com.geurts.gameforge.multiplayer": "https://github.com/Geurtsy/GeurtsGameForge.git?path=Packages/com.geurts.gameforge.multiplayer#2bce9aa337a964ba3501853378d86c1eb49e9bc7",
+    "com.geurts.gameforge.steam": "https://github.com/Geurtsy/com.geurts.gameforge.steam.git#e3ed838c7e2b01c0049d4b03b89f506bfe626c26",
+    "com.geurts.gameforge.bigbang": "https://github.com/Geurtsy/GeurtsGameForgeBigBang.git#04d5d48eddeca865223bc7dc61e94dd9a7b7e248"
+  },
+  "passed": 17,
+  "failed": 0,
+  "skipped": 0,
+  "passedTests": [
+    "Geurts.GameForge.Multiplayer.Tests.MultiplayerProtocolContractTests.ApplicationContractRejectsInvalidIntent(410,REALTIME,32,False,True)",
+    "Geurts.GameForge.Multiplayer.Tests.MultiplayerProtocolContractTests.ApplicationContractRejectsInvalidIntent(420,CONTROL,128,True,True)",
+    "Geurts.GameForge.Multiplayer.Tests.MultiplayerProtocolContractTests.ApplicationContractRejectsInvalidIntent(410,REALTIME,32,True,False)",
+    "Geurts.GameForge.Multiplayer.Tests.MultiplayerProtocolContractTests.ApplicationContractRejectsInvalidIntent(420,CONTROL,128,False,False)",
+    "Geurts.GameForge.Multiplayer.Tests.MultiplayerProtocolContractTests.ApplicationContractRejectsInvalidIntent(410,CONTROL,32,False,False)",
+    "Geurts.GameForge.Multiplayer.Tests.MultiplayerProtocolContractTests.ApplicationContractRejectsInvalidIntent(410,REALTIME,33,False,False)",
+    "Geurts.GameForge.Multiplayer.Tests.MultiplayerProtocolContractTests.ApplicationContractRejectsInvalidIntent(430,CONTROL,1,False,False)",
+    "Geurts.GameForge.Multiplayer.Tests.MultiplayerProtocolContractTests.ReservedAndDuplicateOperationsCannotEnterAnApplicationContract",
+    "Geurts.GameForge.Multiplayer.Tests.MultiplayerSteamOwnershipTests.FailedNativeContextsUnwindWithoutCallingSteam(False,480,123UL,0)",
+    "Geurts.GameForge.Multiplayer.Tests.MultiplayerSteamOwnershipTests.FailedNativeContextsUnwindWithoutCallingSteam(True,481,123UL,1)",
+    "Geurts.GameForge.Multiplayer.Tests.MultiplayerSteamOwnershipTests.FailedNativeContextsUnwindWithoutCallingSteam(True,480,ulong.MinValue,1)",
+    "Geurts.GameForge.Multiplayer.Tests.MultiplayerSteamOwnershipTests.SharedOwnerOrdersPumpOnceAndStopDependentsFirst(True)",
+    "Geurts.GameForge.Multiplayer.Tests.MultiplayerSteamOwnershipTests.SharedOwnerOrdersPumpOnceAndStopDependentsFirst(False)",
+    "Geurts.GameForge.Multiplayer.Tests.MultiplayerSessionControllerTests.GenericProtocolPreservesControlDuringLossyBulk",
+    "Geurts.GameForge.Multiplayer.Tests.MultiplayerSessionControllerTests.InvalidConfigurationNeverClaimsOrStartsNetworking",
+    "Geurts.GameForge.Multiplayer.Tests.MultiplayerSessionControllerTests.NoCodeHostJoinsDisablesAndRestartsThroughGod",
+    "Geurts.GameForge.Multiplayer.Tests.MultiplayerSessionControllerTests.NoCodeJoinReportsHostLossAndReconnects"
+  ],
+  "examplesCompiled": true,
+  "integrationRecipes": [
+    {
+      "source": "Tools~/Examples/MultiplayerGameRecipe.cs",
+      "compiled": true,
+      "failed": 0,
+      "skipped": 0,
+      "passedTests": [
+        "Geurts.GameForge.Multiplayer.Tests.MultiplayerSessionControllerTests.NoCodeHostJoinsDisablesAndRestartsThroughGod",
+        "Geurts.GameForge.Multiplayer.Tests.MultiplayerSessionControllerTests.GenericProtocolPreservesControlDuringLossyBulk",
+        "Geurts.GameForge.Multiplayer.Tests.MultiplayerSessionControllerTests.InvalidConfigurationNeverClaimsOrStartsNetworking",
+        "Geurts.GameForge.Multiplayer.Tests.MultiplayerSessionControllerTests.NoCodeJoinReportsHostLossAndReconnects"
+      ]
+    }
+  ],
+  "compilerQualification": {
+    "diagnosticPolicyVersion": "native-default-diagnostics-v1",
+    "diagnostics": 0,
+    "assemblies": 156,
+    "inputs": 5495,
+    "inputsUnchanged": true,
+    "diagnosticPolicyCopiesUnchanged": true,
+    "inputObservation": "file-size-and-mtime; no content-hash validation",
+    "scope": "Every discovered source-bearing native Csc response, default compiler/analyzer diagnostic severity restored only in private copies; actual native flags/policy inputs remain unchanged",
+    "privateFullReport": "Task evidence strict-current-minimum/qualification.json; private paths and licensed input inventories are not redistributed."
+  },
+  "visualChecks": {
+    "required": false,
+    "performed": false,
+    "policy": "Current Commandments prohibit visual checks; earlier private captures are not current acceptance evidence."
+  },
+  "unverified": [
+    "Real native Steam/FishySteamworks account/AppID/device acceptance, overlay and customer distribution; local/injected tests do not establish them.",
+    "Other scripting backends, platforms, editors or rendering features beyond the recorded source/native compilation and focused workflows."
+  ],
+  "standalone": {
+    "results": [
+      {
+        "role": "host",
+        "detail": "Authenticated client-host request/echo, additive content ownership and Stop cleanup passed.",
+        "backend": "Windows x64 Mono",
+        "transport": "Tugboat",
+        "passed": true,
+        "cleanup": true,
+        "playerCountBeforeStop": 1,
+        "roundTripMilliseconds": 0.0,
+        "elapsedSeconds": 1.0927689000000003
+      },
+      {
+        "role": "client",
+        "detail": "Authenticated client-host request/echo, additive content ownership and Stop cleanup passed.",
+        "backend": "Windows x64 Mono",
+        "transport": "Tugboat",
+        "passed": true,
+        "cleanup": true,
+        "playerCountBeforeStop": 0,
+        "roundTripMilliseconds": 32.98999999999985,
+        "elapsedSeconds": 0.3695801000000003
+      }
+    ],
+    "visualChecksPerformed": false,
+    "nativeSteamStarted": false,
+    "inputDesktopPreserved": true
+  },
+  "build": {
+    "result": "Succeeded",
+    "warnings": 0,
+    "errors": 0,
+    "backend": "Windows x64 Mono",
+    "resolutionRequested": [
+      1920,
+      1080
+    ],
+    "resolutionMeasured": false
+  }
+}

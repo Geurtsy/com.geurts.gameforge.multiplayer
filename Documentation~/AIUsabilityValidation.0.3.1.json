@@ -1,0 +1,76 @@
+{
+  "schemaVersion": "1.0.0",
+  "packageId": "com.geurts.gameforge.multiplayer",
+  "packageVersion": "0.3.1",
+  "sourceFingerprint": "f8be1a95b14fa0f57353f0c7f9f6e70dfee8550fd4af76ba93e629e3d2cc88d2",
+  "sourceFingerprintAlgorithm": "Owning Tools~/Validate-Release.ps1 normalized C# content hashes and sorted relative paths.",
+  "documentationAuthorityCommit": "e715364605a85661f96a492ac9470e6187c60602",
+  "unityVersion": "6000.6.3f1",
+  "testedCandidateCommit": "a29c6ef2191bd820349b0d76827a37d042cc14a6",
+  "sourceKind": "git",
+  "resolvedPackageHash": "a29c6ef2191bd820349b0d76827a37d042cc14a6",
+  "recordedUtc": "2026-11-05T16:03:12.825271+00:00",
+  "publicationReady": true,
+  "acceptanceScope": "Source publication of the retained Editor bootstrap ownership fix only. Package availability remains planned/unreleased; this is not product, Steam or distribution acceptance.",
+  "passed": 8,
+  "failed": 0,
+  "skipped": 0,
+  "examplesCompiled": true,
+  "exampleSources": [],
+  "integrationRecipes": [],
+  "compilers": [
+    {
+      "assembly": "Geurts.GameForge.Multiplayer",
+      "exitCode": 0,
+      "warningsAsErrors": true
+    },
+    {
+      "assembly": "Geurts.GameForge.Multiplayer.FishNet",
+      "exitCode": 0,
+      "warningsAsErrors": true
+    },
+    {
+      "assembly": "Geurts.GameForge.Multiplayer.Editor",
+      "exitCode": 0,
+      "warningsAsErrors": true
+    },
+    {
+      "assembly": "Geurts.GameForge.Multiplayer.Editor.Tests",
+      "exitCode": 0,
+      "warningsAsErrors": true
+    }
+  ],
+  "focusedEditorResults": {
+    "id": "2",
+    "testcasecount": "8",
+    "result": "Passed",
+    "total": "8",
+    "passed": "8",
+    "failed": "0",
+    "inconclusive": "0",
+    "skipped": "0",
+    "asserts": "0",
+    "engine-version": "3.5.0.0",
+    "clr-version": "4.0.30319.42000",
+    "start-time": "2026-11-05 15:40:25Z",
+    "end-time": "2026-11-05 15:40:26Z",
+    "duration": "0.137078"
+  },
+  "nativeOwnership": {
+    "fixture": "Dreadvault, two graphical Unity Editor processes, local Tugboat, native Steam off, AppID zero",
+    "run": "dvr-reliable-transition",
+    "retainedCopiedBootstrapAccepted": true,
+    "arbitraryLoadedSceneRejected": true,
+    "bothPeersConnected": true,
+    "bothWorldReady": true,
+    "mapRevision": 1,
+    "hashFailures": 0,
+    "wholeGameRunPassed": false,
+    "wholeGameRunFailure": "Host input check encountered deferred floor-information confirmation; broader gameplay qualification continues independently."
+  },
+  "limits": [
+    "Native Steam initialization, peer routing, overlay, cross-account and distribution acceptance are unverified.",
+    "Rendered Dreadvault combat and complete return flow were not established by this package record.",
+    "Historical 0.3.0 full-cohort evidence remains separate."
+  ]
+}

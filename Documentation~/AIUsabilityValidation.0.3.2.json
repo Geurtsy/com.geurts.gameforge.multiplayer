@@ -1,0 +1,149 @@
+{
+  "schemaVersion": "1.0.0",
+  "packageId": "com.geurts.gameforge.multiplayer",
+  "packageVersion": "0.3.2",
+  "sourceFingerprint": "1affa7e307cdd1b6efe607aaa0fa3d6c4ccb45dab88005a17c6323064a2e6661",
+  "sourceFingerprintAlgorithm": "Owning Tools~/Validate-Release.ps1 normalized C# content hashes and sorted relative paths.",
+  "documentationAuthorityCommit": "e715364605a85661f96a492ac9470e6187c60602",
+  "unityVersion": "6000.6.3f1",
+  "testedCandidateCommit": "3bf9dc3f6351121e102a9bead511bd296fa5db8d",
+  "sourceKind": "git",
+  "resolvedPackageHash": "3bf9dc3f6351121e102a9bead511bd296fa5db8d",
+  "recordedUtc": "2026-11-05T18:53:04.792970+00:00",
+  "publicationReady": true,
+  "acceptanceScope": "Source-only 0.3.2 LINQ binding correction. Four current Multiplayer assemblies pass unfiltered level-4 warnings-as-errors compilation; eight owning Editor cases pass within the 42-case related game cohort. Catalogue availability remains planned/unreleased. This is not Steam, distribution or complete rendered-game acceptance.",
+  "passed": 8,
+  "failed": 0,
+  "skipped": 0,
+  "examplesCompiled": true,
+  "exampleSources": [],
+  "integrationRecipes": [],
+  "compilers": [
+    {
+      "assembly": "Geurts.GameForge.Multiplayer",
+      "exitCode": 0,
+      "passed": true,
+      "warningsAsErrors": true,
+      "warningLevel": 4,
+      "suppressedWarnings": [],
+      "responseSha256": "d46734a2d971abb8ae70b3edaf95a63dbeaefd2baefae42ecb95a4e23609fe44",
+      "logSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "warningCount": 0,
+      "errorCount": 0,
+      "inputDrift": []
+    },
+    {
+      "assembly": "Geurts.GameForge.Multiplayer.FishNet",
+      "exitCode": 0,
+      "passed": true,
+      "warningsAsErrors": true,
+      "warningLevel": 4,
+      "suppressedWarnings": [],
+      "responseSha256": "90a2dff2c5a1ef4d4aa2710c9b1dd751f09079809bcb8ee636b2405b69449c9b",
+      "logSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "warningCount": 0,
+      "errorCount": 0,
+      "inputDrift": []
+    },
+    {
+      "assembly": "Geurts.GameForge.Multiplayer.Editor",
+      "exitCode": 0,
+      "passed": true,
+      "warningsAsErrors": true,
+      "warningLevel": 4,
+      "suppressedWarnings": [],
+      "responseSha256": "0686970e6c4462b63ae20be45e5ae57f7855476dd74b076825c1d59366d9907b",
+      "logSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "warningCount": 0,
+      "errorCount": 0,
+      "inputDrift": []
+    },
+    {
+      "assembly": "Geurts.GameForge.Multiplayer.Editor.Tests",
+      "exitCode": 0,
+      "passed": true,
+      "warningsAsErrors": true,
+      "warningLevel": 4,
+      "suppressedWarnings": [],
+      "responseSha256": "bec81c54441cd90c7cffde2c57abb68aef8467125d9c9d207129549861b0f056",
+      "logSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "warningCount": 0,
+      "errorCount": 0,
+      "inputDrift": []
+    }
+  ],
+  "requiredCompilationPolicy": {
+    "executed": true,
+    "warningLevel": 4,
+    "warningsAsErrors": true,
+    "suppressedWarnings": [],
+    "referenceExclusions": [],
+    "preserveUnityReferences": true
+  },
+  "historicalEvidence": "Documentation~/AIUsabilityValidation.0.3.1.json",
+  "requiredChecks": [],
+  "limits": [
+    "Multiplayer remains planned/unreleased in the catalogue; source publication is not product or distribution availability.",
+    "Native Steam/account/lobby/P2P, rendered authoring, player/backend and complete rendered Dreadvault flow acceptance are not established by this scoped record.",
+    "No new warning suppressions, reference exclusions, vendor changes or production profile changes were used.",
+    "The prior 0.3.1 validation remains byte-identical and retains its original diagnostic configuration."
+  ],
+  "baseCommit": "9b692842d659447e781847dc9f2e6ab79df223e5",
+  "candidateBranch": "codex/multiplayer-zero-warning",
+  "staticValidation": {
+    "command": "Tools~/Validate-Release.ps1",
+    "passed": true,
+    "unityEvidenceRequired": false,
+    "sourceFingerprint": "1affa7e307cdd1b6efe607aaa0fa3d6c4ccb45dab88005a17c6323064a2e6661"
+  },
+  "examplesStatus": "No examples or recipes are declared by this owner. The owning Editor test assembly compiled; no standalone example execution is claimed.",
+  "compilerProof": {
+    "path": "C:/dvwork/dvr-strict-warning-fix/results.json",
+    "sha256": "4124db982866899bc4e4bd9944bfaa26113702585a4ea8b8c9af8d64fc7a2b87",
+    "scope": "Only the four Multiplayer records qualify this owner. Combined run is 7/8 because the independent Scene Loading runtime still reports CS1701; that failure is retained and not relabeled.",
+    "combinedEightAssemblyPassed": false,
+    "multiplayerFourAssembliesPassed": true
+  },
+  "focusedEditorResults": {
+    "passed": 8,
+    "failed": 0,
+    "skipped": 0,
+    "passedTests": [
+      "Geurts.GameForge.Multiplayer.Tests.MultiplayerProtocolContractTests.ApplicationContractRejectsInvalidIntent(410,REALTIME,32,False,True)",
+      "Geurts.GameForge.Multiplayer.Tests.MultiplayerProtocolContractTests.ApplicationContractRejectsInvalidIntent(420,CONTROL,128,True,True)",
+      "Geurts.GameForge.Multiplayer.Tests.MultiplayerProtocolContractTests.ApplicationContractRejectsInvalidIntent(410,REALTIME,32,True,False)",
+      "Geurts.GameForge.Multiplayer.Tests.MultiplayerProtocolContractTests.ApplicationContractRejectsInvalidIntent(420,CONTROL,128,False,False)",
+      "Geurts.GameForge.Multiplayer.Tests.MultiplayerProtocolContractTests.ApplicationContractRejectsInvalidIntent(410,CONTROL,32,False,False)",
+      "Geurts.GameForge.Multiplayer.Tests.MultiplayerProtocolContractTests.ApplicationContractRejectsInvalidIntent(410,REALTIME,33,False,False)",
+      "Geurts.GameForge.Multiplayer.Tests.MultiplayerProtocolContractTests.ApplicationContractRejectsInvalidIntent(430,CONTROL,1,False,False)",
+      "Geurts.GameForge.Multiplayer.Tests.MultiplayerProtocolContractTests.ReservedAndDuplicateOperationsCannotEnterAnApplicationContract"
+    ],
+    "includedInRelatedGameRun": true
+  },
+  "relatedGameRun": {
+    "path": "C:/dvwork/dvr-warning-fix-game-tests/results.xml",
+    "sha256": "46663a727b71032136b8d28bcdb14e92eb22a8e9788e7bf2048dc2147c31c0d7",
+    "passed": 42,
+    "failed": 0,
+    "skipped": 0,
+    "ownerCasesIncluded": 8,
+    "additionalGameCases": 34,
+    "scope": "One executed Unity Editor cohort; eight owning tests are included, not counted again as separate unique passes."
+  },
+  "testedPackagePins": {
+    "com.geurts.gameforge.multiplayer": "https://github.com/Geurtsy/GeurtsGameForge.git?path=/Packages/com.geurts.gameforge.multiplayer#3bf9dc3f6351121e102a9bead511bd296fa5db8d",
+    "com.geurts.gameforge.sceneloading": "https://github.com/Geurtsy/com.geurts.gameforge.sceneloading.git#ef5dcfc6cdb89f6840c8b23d939741021d9796e8"
+  },
+  "cacheVerification": {
+    "fixture": "C:/dvwork/ggf-multiplayer-tests-20261103",
+    "cache": "C:/dvwork/ggf-multiplayer-tests-20261103/Library/PackageCache/com.geurts.gameforge.multiplayer@2e7ac793d550",
+    "packageId": "com.geurts.gameforge.multiplayer",
+    "packageVersion": "0.3.2",
+    "candidateCommit": "3bf9dc3f6351121e102a9bead511bd296fa5db8d",
+    "cSharpFiles": 22,
+    "committedFingerprint": "1affa7e307cdd1b6efe607aaa0fa3d6c4ccb45dab88005a17c6323064a2e6661",
+    "cacheFingerprint": "1affa7e307cdd1b6efe607aaa0fa3d6c4ccb45dab88005a17c6323064a2e6661",
+    "matched": true,
+    "algorithm": "Ordinal relative C# paths plus SHA256 of UTF8/LF normalized content"
+  }
+}

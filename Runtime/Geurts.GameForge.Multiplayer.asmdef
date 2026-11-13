@@ -1,0 +1,6 @@
+{
+  "name": "Geurts.GameForge.Multiplayer",
+  "rootNamespace": "Geurts.GameForge.Multiplayer",
+  "references": ["Geurts.GameForge.God"],
+  "autoReferenced": true
+}

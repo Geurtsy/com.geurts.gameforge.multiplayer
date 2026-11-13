@@ -1,0 +1,12 @@
+{
+  "name": "Geurts.GameForge.Multiplayer.FishNet",
+  "references": [
+    "Geurts.GameForge.Multiplayer",
+    "Geurts.GameForge.God",
+    "FishNet.Runtime",
+    "FishySteamworks",
+    "com.rlabrecque.steamworks.net",
+    "Unity.InputSystem"
+  ],
+  "autoReferenced": true
+}

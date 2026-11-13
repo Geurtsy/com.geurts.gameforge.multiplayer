@@ -1,0 +1,11 @@
+{
+  "packageVersion": "0.6.0",
+  "fishySteamworksRelease": "4.1.1",
+  "fishySteamworksCommit": "21e858249249e2c322365fe9fefbe865f290b0d9",
+  "minimumFishNetVersion": "4.7.2",
+  "minimumSteamworksNetVersion": "2025.165.0",
+  "fishNetRelease": "4.7.3",
+  "fishNetCommit": "73f30cf2425dc808a4f463f0a233d386010810b3",
+  "steamworksNetRelease": "2025.165.0",
+  "steamworksNetCommit": "ea51b029a5dbcb47a99d3c1fac930b811672ed32"
+}
