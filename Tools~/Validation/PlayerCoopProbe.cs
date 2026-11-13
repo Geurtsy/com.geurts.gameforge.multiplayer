@@ -78,10 +78,7 @@ namespace Geurts.GameForge.Multiplayer.Cooperative.Validation
                 if (elapsed < 1) return;
                 if (BrickHost.Current == null || !BrickHost.Current.TryGet<IGameForgeMultiplayerService>(out var capability)) { if (elapsed > 10) throw new InvalidOperationException("God did not provide Multiplayer."); return; }
                 var settings = capability.Configuration;
-                settings.cooperative.maximumPlayers = int.Parse(Arg("--coop-capacity", "8"), CultureInfo.InvariantCulture);
-                BrickHost.Current.SetEnabled(MultiplayerBrick.PackageId, false);
-                BrickHost.Current.Settings.Save(MultiplayerBrick.PackageId, settings);
-                BrickHost.Current.SetEnabled(MultiplayerBrick.PackageId, true);
+                // Separate local players share Unity's application storage. Read frozen defaults without competing writes.
                 if (_role == "steam_gate")
                 {
                     _session = new MultiplayerSessionService(settings);
@@ -161,6 +158,7 @@ namespace Geurts.GameForge.Multiplayer.Cooperative.Validation
                         bool baseline = MeetsExpectedOutcome();
                         BrickHost.Current.SetEnabled(MultiplayerBrick.PackageId, false);
                         _receipt.godDisable = _session.State == COOP_SESSION_STATE.DISPOSED && MultiplayerBackendRegistry.Current == null && ForgeDiagnostics.Network == null;
+                        BrickHost.Current.SetEnabled(MultiplayerBrick.PackageId, true);
                         _receipt.success = baseline && _receipt.godDisable; _phase = 2; _cleanupAt = elapsed + .5; return;
                     }
                 }

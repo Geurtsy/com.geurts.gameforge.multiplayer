@@ -1,7 +1,10 @@
 // IMPORTANT: This script must comply with GeurtsGameForgeCommandments/GeurtsTechniques/GeurtsTechnicalTechnique.md and folder placement rules in GeurtsGameForgeCommandments/GeurtsTechniques/GeurtsFolderStructureTechnique.md.
 using System;
 using System.IO;
+using System.Linq;
+using Geurts.GameForge.Compatibility.Editor;
 using Geurts.GameForge.God;
+using Geurts.GameForge.God.Editor;
 using Geurts.GameForge.Multiplayer;
 using Geurts.GameForge.Multiplayer.Cooperative;
 using Geurts.GameForge.Multiplayer.Cooperative.Editor;
@@ -76,13 +79,30 @@ public static class UnifiedValidation
         BuildProfile.SetActiveBuildProfile(null);
         if (!EditorUserBuildSettings.SwitchActiveBuildTarget(BuildTargetGroup.Standalone, BuildTarget.StandaloneWindows64)) throw new InvalidOperationException("Windows target unavailable.");
         PlayerSettings.SetScriptingBackend(NamedBuildTarget.Standalone, ScriptingImplementation.Mono2x);
-        PlayerSettings.SetApiCompatibilityLevel(NamedBuildTarget.Standalone, ApiCompatibilityLevel.NET_Standard);
+        PlayerSettings.SetApiCompatibilityLevel(NamedBuildTarget.Standalone, ApiCompatibilityLevel.NET_Unity_4_8);
         PlayerSettings.SetManagedStrippingLevel(NamedBuildTarget.Standalone, ManagedStrippingLevel.High);
         PlayerSettings.companyName = "GeurtsValidation"; PlayerSettings.productName = "UnifiedMultiplayerValidation";
         string output = Path.Combine(root, "Build/UnifiedCoop.exe"); Directory.CreateDirectory(Path.GetDirectoryName(output));
         var report = BuildPipeline.BuildPlayer(new BuildPlayerOptions { scenes = new[] { boot, content }, locationPathName = output, target = BuildTarget.StandaloneWindows64, options = BuildOptions.Development });
         File.WriteAllText(Path.Combine(root, "unified-build.json"), JsonUtility.ToJson(new Receipt { success = report.summary.result == BuildResult.Succeeded, errors = report.summary.totalErrors, warnings = report.summary.totalWarnings, unityVersion = Application.unityVersion }, true));
         if (report.summary.result != BuildResult.Succeeded || report.summary.totalErrors != 0 || report.summary.totalWarnings != 0) throw new InvalidOperationException("Windows build must succeed with zero warnings/errors.");
+    }
+    /// <summary>Uses the owning native Compatibility API and validates the real installed operation declaration in this isolated fixture.</summary>
+    public static void PrepareRendering()
+    {
+        string root = RequireFixture();
+        if (!string.Equals(CompatibilityPreflight.PackageVersion, "0.4.2", StringComparison.Ordinal)) throw new InvalidOperationException("Use the exact Compatibility candidate for the Input System Player repair.");
+        var api = CompatibilityPreflight.InspectStandaloneApiProfile();
+        if (api.RequiresChange) CompatibilityPreflight.ApplyStandaloneApiProfile(true);
+        var package = UnityEditor.PackageManager.PackageInfo.GetAllRegisteredPackages().Single(value => value.name == MultiplayerBrick.PackageId);
+        var declaration = JsonUtility.FromJson<ForgeCapabilityDeclaration>(File.ReadAllText(Path.Combine(package.resolvedPath, "ForgeCapabilities.json")));
+        ForgeProjectReport.ValidateDeclaration(declaration, package.name, package.version);
+        var actual = ForgeOperations.Discover(package.name);
+        ForgeProjectReport.ValidateDeclaredOperations(declaration, actual);
+        if (actual.Count() != declaration.operations.Length) throw new InvalidOperationException("Operation declaration mismatch.");
+        var result = CompatibilityPreflight.Prepare("unity_render_pipelines_core_17_6_0_unity66", "C:/gfmp-sdk/original/core", "C:/gf-mpu-core-native");
+        if (!result.Succeeded) throw new InvalidOperationException("Native rendering preparation failed.");
+        File.WriteAllText(Path.Combine(root, "native-core-preparation.json"), "{\"succeeded\":true,\"compatibilityVersion\":\"0.4.2\",\"actualOperationDeclarationMatched\":true,\"operationCount\":" + actual.Count() + "}");
     }
     /// <summary>Records actual build diagnostics without implying native Steam acceptance.</summary>
     [Serializable] private sealed class Receipt { public bool success; public int errors, warnings; public string unityVersion; }

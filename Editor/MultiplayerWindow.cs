@@ -52,6 +52,9 @@ namespace Geurts.GameForge.Multiplayer.Editor
         private readonly List<Button> _actions = new List<Button>();
         private IVisualElementScheduledItem _availability;
         private string _busyReason;
+        private Label _budgetEstimate;
+        [SerializeField, Tooltip("Review-only payload estimate per remote client; this does not measure or configure transport bandwidth.")]
+        private double _estimatedPayloadBytes = 4000;
 
         /// <summary>Opens this installed module through God's themed owner menu.</summary>
         [MenuItem("Tools/Geurts Game Forge/Multiplayer"), BrickEditorMenu(MultiplayerBrick.PackageId)]
@@ -86,12 +89,20 @@ namespace Geurts.GameForge.Multiplayer.Editor
                 AddAction(templates, "Create protocol definition", CreateProtocol);
                 AddAction(templates, "Add session controller to loaded bootstrap", () => MultiplayerSceneSetup.AddController(_configuration, _protocol));
                 var cooperative = Section(body, "Small-party cooperative example", "Cooperative");
-                cooperative.Add(ForgeAuthoringPresentation.Callout("Information", "Create a 2–8 player example with admission, server spawning, predicted movement and runtime controls. It shares Multiplayer's runtime, message protocol and Steam ownership. Place the generated Session Controls prefab in retained SCN_BigBang. Use one session workflow at a time.", FORGE_AUTHORING_SEVERITY.INFORMATION));
+                cooperative.Add(ForgeAuthoringPresentation.Callout("Information", "Create a 2–8 player example with admission, server spawning, predicted movement and runtime controls. Enable Input System in Unity's Player settings for keyboard/gamepad actions. It shares Multiplayer's runtime, message protocol and Steam ownership. Place the generated Session Controls prefab in retained SCN_BigBang. Use one session workflow at a time.", FORGE_AUTHORING_SEVERITY.INFORMATION));
                 AddAction(cooperative, "Create local cooperative assets", () => Geurts.GameForge.Multiplayer.Cooperative.Editor.MultiplayerNetworkSetup.Create(false));
                 AddAction(cooperative, "Create Steam cooperative assets", () => Geurts.GameForge.Multiplayer.Cooperative.Editor.MultiplayerNetworkSetup.Create(true));
                 var defaults = Section(body, "2. Reviewed launch defaults", "Connection");
                 defaults.Add(new IMGUIContainer(() => { if (_inspector) _inspector.OnInspectorGUI(); }));
                 AddAction(defaults, "Save reviewed defaults", () => { MultiplayerPreparation.Save(_view.settings, _baseline); _baseline = MultiplayerPreparation.ReadJson(); });
+                AddAction(defaults, "Reload saved defaults…", ReloadDefaults);
+                var budget = Section(body, "Cooperative budget review", "Budget", false);
+                var payload = new DoubleField("Payload bytes per remote / second") { value = _estimatedPayloadBytes };
+                payload.RegisterValueChangedCallback(change => { _estimatedPayloadBytes = change.newValue; _validation.Invalidate(); ReviewBudget(); }); budget.Add(payload);
+                budget.Add(new Button(ReviewBudget) { text = "Review current draft" });
+                _budgetEstimate = new Label(); _budgetEstimate.style.whiteSpace = WhiteSpace.Normal; budget.Add(_budgetEstimate);
+                budget.Add(ForgeAuthoringPresentation.Callout("Warning", "Estimates exclude protocol headers, acknowledgements, retransmissions and bursts. They are not measured upload, packet loss or reliable queue age. Runtime observations remain separate.", FORGE_AUTHORING_SEVERITY.WARNING));
+                ReviewBudget();
                 var help = Section(body, "Help", "Help", false);
                 help.Add(ForgeAuthoringPresentation.Callout("Information", "Create and assign a network configuration and protocol. Open SCN_BigBang additively, then add its controller. Review and save transport defaults. Enter Play and choose Host on the controller. Another process uses Join with the same session identity and host address. Stop before changing configuration. Connect authored objects through FishNet; custom serialization and game authorization remain supported code extensions. Ordinary Host/Join needs no game-specific code.", FORGE_AUTHORING_SEVERITY.INFORMATION));
                 help.Add(ForgeAuthoringPresentation.Callout("Native Steam remains unverified", "Steam mode requires an explicitly configured matching AppID and Steam client context, and never silently falls back to Tugboat. Separate accounts/devices are a recommended native test setup, not a publication prerequisite. Use a fresh process after any native Steam attempt. Direct Host/Join does not implement lobby invitations or host migration.", FORGE_AUTHORING_SEVERITY.WARNING));
@@ -141,12 +152,41 @@ namespace Geurts.GameForge.Multiplayer.Editor
             _configuration = MultiplayerTemplateBuilder.CreateCanonicalAt(path); _configurationField.SetValueWithoutNotify(_configuration); Selection.activeObject = _configuration;
         }
 
+        /// <summary>Reviews the current draft's timing and payload-only fan-out without saving, opening sockets or starting Steam.</summary>
+        private void ReviewBudget()
+        {
+            if (_budgetEstimate == null) return;
+            try
+            {
+                var budget = Geurts.GameForge.Multiplayer.Cooperative.MultiplayerBudget.Evaluate(_view?.settings?.cooperative, _estimatedPayloadBytes);
+                _budgetEstimate.text = $"Estimated tick interval: {budget.TickMilliseconds:F2} ms\nEstimated snapshot interval: {budget.SnapshotMilliseconds:F2} ms\nPlanned interpolation: {budget.InterpolationMilliseconds:F2} ms\nEstimated host payload: {budget.HostPayloadKilobitsPerSecond:F2} kbit/s\n" +
+                    (budget.PayloadAloneExceedsUploadBudget ? "Warning: payload alone exceeds the review budget." : "Payload estimate is within the review budget; actual total upload remains unmeasured.");
+            }
+            catch (ArgumentException error) { _budgetEstimate.text = "Estimate unavailable: " + error.Message; }
+        }
+
+        /// <summary>Discards only the transient draft after an explicit choice and reloads one exact saved payload for stale-write protection.</summary>
+        private void ReloadDefaults()
+        {
+            int choice = EditorUtility.DisplayDialogComplex("Reload Multiplayer defaults?", "Discard this window's unsaved draft and read the saved Multiplayer defaults?", "Keep editing", "Cancel", "Discard and reload");
+            if (choice != 2) throw new OperationCanceledException();
+            string payload = MultiplayerPreparation.Store.Read(MultiplayerBrick.PackageId).json;
+            if (!string.IsNullOrEmpty(payload)) BrickSettingsStore.ValidateJson<MultiplayerSettings>(payload);
+            var settings = string.IsNullOrEmpty(payload) ? new MultiplayerSettings() : JsonUtility.FromJson<MultiplayerSettings>(payload);
+            if (settings.Validate().Length != 0) throw new InvalidOperationException(settings.Validate());
+            _view.settings = settings; _baseline = payload;
+            if (_inspector) DestroyImmediate(_inspector); _inspector = UnityEditor.Editor.CreateEditor(_view);
+            ReviewBudget();
+        }
+
         /// <summary>Checks setup independently of drawn controls, retaining warning summaries on collapsed sections.</summary>
         private IEnumerable<ForgeAuthoringObjectResult> EvaluateSetup()
         {
             var findings = new List<ForgeAuthoringFinding>();
             string issue = _view?.settings?.Validate() ?? "Load readable Multiplayer defaults.";
             if (issue.Length > 0) findings.Add(ForgeAuthoringFinding.Detailed("Connection", "Launch defaults", issue));
+            if (double.IsNaN(_estimatedPayloadBytes) || double.IsInfinity(_estimatedPayloadBytes) || _estimatedPayloadBytes < 0 || _estimatedPayloadBytes > 1e12)
+                findings.Add(ForgeAuthoringFinding.Detailed("Budget", "Payload estimate", "Enter a finite payload estimate from zero through 1e12 bytes per remote client per second."));
             if (!_configuration) findings.Add(ForgeAuthoringFinding.Detailed("Templates", "Network configuration", "Create or select inactive manager templates.", FORGE_AUTHORING_SEVERITY.WARNING));
             if (!_protocol) findings.Add(ForgeAuthoringFinding.Detailed("Templates", "Protocol definition", "Create or select a protocol definition.", FORGE_AUTHORING_SEVERITY.WARNING));
             else if (_protocol.Validate().Length > 0) findings.Add(ForgeAuthoringFinding.Detailed("Templates", "Protocol definition", _protocol.Validate()));
