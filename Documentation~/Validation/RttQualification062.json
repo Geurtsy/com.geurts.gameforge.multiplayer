@@ -1,0 +1,85 @@
+{
+  "unityVersion": "6000.6.10f1",
+  "sources": {
+    "0.6.0": "569491e0fd0283f5a20ac97b01b9d06dc7f7378c",
+    "0.6.1": "b18eaefdfb13dd04162df53c39270188450d0982",
+    "0.6.2": "d836abd3137b27984d6e6452aa3b7528e95aa075"
+  },
+  "timingMethod": "Nine alternating warm pairs per capacity, each recording a new sample before reading the snapshot.",
+  "allocationMethod": "Calibrated Unity GC.Alloc marker on the current thread, 128 repeated warmed reads per version at 256 retained samples.",
+  "result": {
+    "frequency": 10000000,
+    "timings": [
+      {
+        "capacity": 256,
+        "iterations": 256,
+        "previous": [
+          203860,
+          222090,
+          187419,
+          192924,
+          231823,
+          221149,
+          165733,
+          167255,
+          190175
+        ],
+        "candidate": [
+          182766,
+          182688,
+          205307,
+          245425,
+          213753,
+          172118,
+          184598,
+          186810,
+          175863
+        ]
+      },
+      {
+        "capacity": 4096,
+        "iterations": 256,
+        "previous": [
+          4495061,
+          4778248,
+          4564157,
+          4504416,
+          4603756,
+          4173725,
+          4508250,
+          4051895,
+          4057231
+        ],
+        "candidate": [
+          4412980,
+          4368363,
+          4769695,
+          4336693,
+          4611612,
+          4419218,
+          4264560,
+          4103471,
+          3942099
+        ]
+      }
+    ],
+    "positiveControlEvents": 1,
+    "allocationReads": 128,
+    "legacyRepeatedEvents": 256,
+    "previousRepeatedEvents": 0,
+    "candidateRepeatedEvents": 0
+  },
+  "medianFreshReadTimings": [
+    {
+      "capacity": 256,
+      "previousMedianNanoseconds": 75360.9,
+      "candidateMedianNanoseconds": 72108.6
+    },
+    {
+      "capacity": 4096,
+      "previousMedianNanoseconds": 1759537.5,
+      "candidateMedianNanoseconds": 1706391.8
+    }
+  ],
+  "priorCounterLimitation": "The managed bytes counter in the 0.6.1 report missed allocations in the 0.6.0 baseline. Use the calibrated event counts for allocation comparisons."
+}

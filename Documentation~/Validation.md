@@ -1,12 +1,12 @@
 # Unified release validation
 
-The current [machine-readable evidence](AIUsabilityValidation.json) records exact candidate revisions, dependency inputs, Editor/backend, executed checks and remaining acceptance. Historical records retain their original scope and do not validate this consolidation.
+The current [machine-readable evidence](AIUsabilityValidation.json) records exact candidate revisions, dependency inputs, Editor/backend, executed checks and remaining acceptance. Historical records retain their recorded sources and coverage.
 
 Release validation runs `Tools~/Validate-Release.ps1 -CommandmentsSource <validated-source> -RequireUnityEvidence`, including the shared committed-tree Unity metadata gate. A clean source check alone does not establish compilation or networking behavior.
 
-Unity 6000.6.10f1 resolves the exact Multiplayer candidate from Git. The focused Editor checks exercise the RTT window, co-op settings and God lifecycle. The Play Mode recipe exercises no-code Host and Join, host loss and restart, invalid configuration and CONTROL delivery during lossy BULK traffic on local Tugboat. The compiler replay restores default diagnostics and treats warnings as errors for the resolved fixture graph.
+Unity 6000.6.10f1 resolves the exact Multiplayer candidate from Git. The focused Editor checks exercise the RTT window, co-op settings, protocol contracts and shared native-owner callbacks with injected SDK calls. The Play Mode recipe exercises no-code Host and Join, host loss and restart, invalid configuration and CONTROL delivery during lossy BULK traffic on local Tugboat. The compiler replay restores default diagnostics and treats warnings as errors for the resolved fixture graph.
 
-The [RTT benchmark](Validation/LatencySnapshots.json) compares warm reads against the previous Git release at 256 and 4096 retained samples. It compares an unchanged window and a new sample before each read. These are local CPU and managed allocation observations in the Windows Editor.
+The [calibrated RTT report](Validation/RttQualification062.json) compares warmed fresh-sample reads in 0.6.1 and 0.6.2 at 256 and 4096 retained samples. For allocation counts it uses Unity's GC.Alloc marker, with a positive control before the measured reads. Across 128 repeated reads, 0.6.0 recorded 256 events and 0.6.1 and 0.6.2 each recorded zero. The managed bytes counter in the [0.6.1 report](AIUsabilityValidation.0.6.1.json) missed the baseline allocations. The calibrated counts describe the recorded Windows Editor workload.
 
 The [0.6.0 evidence](AIUsabilityValidation.0.6.0.json) retains eight separate-process co-op scenarios and its Windows x64 Mono build. Those scenarios retain their original source, Editor and dependency profile.
 
