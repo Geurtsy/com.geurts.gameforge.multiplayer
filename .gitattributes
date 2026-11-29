@@ -1,2 +1,5 @@
-# Auto detect text files and perform LF normalization
-* text=auto
+# Check out first-party text with the shared Windows line-ending policy.
+* text=auto eol=crlf
+
+# Keep the existing checkout behavior for the vendored FishySteamworks tree.
+/Runtime/ThirdParty/** !eol
