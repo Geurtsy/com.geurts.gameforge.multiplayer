@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.6.2
+
+- Traverse the retained RTT ring without per-sample division and preserve chronological variation.
+- Verify allocation results with a calibrated Unity profiler and complete the protocol and native-owner test summaries.
+
 ## 0.6.1
 
 - Reuse computed RTT statistics between samples and refresh them after a new observation or session reset.

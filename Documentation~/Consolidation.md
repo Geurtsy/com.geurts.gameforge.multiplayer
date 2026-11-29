@@ -18,7 +18,7 @@ Existing Prayers profiles require assigning the new general protocol reference a
 ```json
 {
   "packageId": "com.geurts.gameforge.multiplayer",
-  "packageVersion": "0.6.1",
+  "packageVersion": "0.6.2",
   "dependencies": {
     "com.geurts.gameforge.god": "0.47.0",
     "com.firstgeargames.fishnet": "4.7.2",
