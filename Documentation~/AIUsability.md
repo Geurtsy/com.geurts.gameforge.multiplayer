@@ -11,11 +11,13 @@
 
 Start with the selected current Commandments AGENTS.md and its task owners. Do not copy a game-specific rulebook or construct another God registry. The package owns only its module settings and explicit authoring actions. Opening tools never starts networking or updates packages. Native Steam and local transport evidence remain separate. Install/update live consumers only through their separately confirmed Git UPM workflow after publication.
 
+The Multiplayer Editor window updates shared conflict and owner state on its attached refresh schedule. Stable local Commandments readiness is sampled every two seconds and invalidated by Commandments or project changes. Explicit actions recheck current admission before applying. Both template pickers describe their typed configuration and protocol assets.
+
 <!-- GEURTS-RELEASE-CONTEXT:BEGIN -->
 ```json
 {
   "packageId": "com.geurts.gameforge.multiplayer",
-  "packageVersion": "0.6.2",
+  "packageVersion": "0.6.3",
   "dependencies": {
     "com.geurts.gameforge.god": "0.47.0",
     "com.firstgeargames.fishnet": "4.7.2",

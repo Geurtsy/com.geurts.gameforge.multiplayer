@@ -45,7 +45,7 @@ CreateCanonicalAt is the preferred new asset-authoring API; CreateAt retains its
 ```json
 {
   "packageId": "com.geurts.gameforge.multiplayer",
-  "packageVersion": "0.6.2",
+  "packageVersion": "0.6.3",
   "dependencies": {
     "com.geurts.gameforge.god": "0.47.0",
     "com.firstgeargames.fishnet": "4.7.2",

@@ -1,19 +1,19 @@
 {
   "schemaVersion": "1.0.0",
   "packageId": "com.geurts.gameforge.multiplayer",
-  "packageVersion": "0.6.2",
+  "packageVersion": "0.6.3",
   "publicationReady": true,
-  "recordedUtc": "2026-11-29T13:39:09.946711+00:00",
-  "documentationAuthorityCommit": "a8fbf58d8cc3ef612806b6f95363d30e279e3c6d",
+  "recordedUtc": "2026-11-29T17:54:26.831186+00:00",
+  "documentationAuthorityCommit": "3baaff5d78880b5a6de5a9bf003bf52de87c2e86",
   "unityVersion": "6000.6.10f1",
-  "testedSourceCommit": "d836abd3137b27984d6e6452aa3b7528e95aa075",
+  "testedSourceCommit": "44b004344a34243ebdf581e67e4ed5c8dd1bc970",
   "testedPackageSources": [
     {
       "packageId": "com.geurts.gameforge.multiplayer",
-      "version": "0.6.2",
+      "version": "0.6.3",
       "source": "git",
-      "commit": "d836abd3137b27984d6e6452aa3b7528e95aa075",
-      "gitUrl": "https://github.com/Geurtsy/com.geurts.gameforge.multiplayer.git#d836abd3137b27984d6e6452aa3b7528e95aa075"
+      "commit": "44b004344a34243ebdf581e67e4ed5c8dd1bc970",
+      "gitUrl": "https://github.com/Geurtsy/com.geurts.gameforge.multiplayer.git#44b004344a34243ebdf581e67e4ed5c8dd1bc970"
     },
     {
       "packageId": "com.geurts.gameforge.god",
@@ -123,11 +123,11 @@
     "profile": "Windows batch-mode Editor test fixture",
     "scope": "Complete resolved native Unity Roslyn response closure for the isolated fixture. Replaced response outputs and references with replayed assemblies, retained native flags/analyzers, and treated all compiler warnings as errors with default diagnostics.",
     "diagnosticPolicyVersion": "native-default-diagnostics-v1",
-    "testedSourceCommit": "d836abd3137b27984d6e6452aa3b7528e95aa075",
+    "testedSourceCommit": "44b004344a34243ebdf581e67e4ed5c8dd1bc970",
     "diagnostics": 0,
     "inputsUnchanged": true,
-    "verifiedInputCount": 4905,
-    "sourceCount": 4422,
+    "verifiedInputCount": 4902,
+    "sourceCount": 4419,
     "assemblies": [
       {
         "assembly": "UnityEngine.TestRunner",
@@ -199,7 +199,7 @@
         "sourceCount": 1,
         "ownerSources": [],
         "nativeWarningOverridesOmitted": [
-          "-ruleset:\"F:/Projects/GFMPF61/Library/ImmutablePackage.ruleset\""
+          "-ruleset:\"F:/Projects/GFMPF63/Library/ImmutablePackage.ruleset\""
         ],
         "diagnostics": 0
       },
@@ -208,7 +208,7 @@
         "sourceCount": 17,
         "ownerSources": [],
         "nativeWarningOverridesOmitted": [
-          "-ruleset:\"F:/Projects/GFMPF61/Library/ImmutablePackage.ruleset\""
+          "-ruleset:\"F:/Projects/GFMPF63/Library/ImmutablePackage.ruleset\""
         ],
         "diagnostics": 0
       },
@@ -268,7 +268,7 @@
         "sourceCount": 8,
         "ownerSources": [],
         "nativeWarningOverridesOmitted": [
-          "-ruleset:\"F:/Projects/GFMPF61/Library/ImmutablePackage.ruleset\""
+          "-ruleset:\"F:/Projects/GFMPF63/Library/ImmutablePackage.ruleset\""
         ],
         "diagnostics": 0
       },
@@ -328,7 +328,7 @@
         "sourceCount": 70,
         "ownerSources": [],
         "nativeWarningOverridesOmitted": [
-          "-ruleset:\"F:/Projects/GFMPF61/Library/ImmutablePackage.ruleset\""
+          "-ruleset:\"F:/Projects/GFMPF63/Library/ImmutablePackage.ruleset\""
         ],
         "diagnostics": 0
       },
@@ -388,7 +388,7 @@
         "sourceCount": 4,
         "ownerSources": [],
         "nativeWarningOverridesOmitted": [
-          "-ruleset:\"F:/Projects/GFMPF61/Library/ImmutablePackage.ruleset\""
+          "-ruleset:\"F:/Projects/GFMPF63/Library/ImmutablePackage.ruleset\""
         ],
         "diagnostics": 0
       },
@@ -397,7 +397,7 @@
         "sourceCount": 2,
         "ownerSources": [],
         "nativeWarningOverridesOmitted": [
-          "-ruleset:\"F:/Projects/GFMPF61/Library/ImmutablePackage.ruleset\""
+          "-ruleset:\"F:/Projects/GFMPF63/Library/ImmutablePackage.ruleset\""
         ],
         "diagnostics": 0
       },
@@ -406,7 +406,7 @@
         "sourceCount": 1,
         "ownerSources": [],
         "nativeWarningOverridesOmitted": [
-          "-ruleset:\"F:/Projects/GFMPF61/Library/ImmutablePackage.ruleset\""
+          "-ruleset:\"F:/Projects/GFMPF63/Library/ImmutablePackage.ruleset\""
         ],
         "diagnostics": 0
       },
@@ -415,7 +415,7 @@
         "sourceCount": 1,
         "ownerSources": [],
         "nativeWarningOverridesOmitted": [
-          "-ruleset:\"F:/Projects/GFMPF61/Library/ImmutablePackage.ruleset\""
+          "-ruleset:\"F:/Projects/GFMPF63/Library/ImmutablePackage.ruleset\""
         ],
         "diagnostics": 0
       },
@@ -424,7 +424,7 @@
         "sourceCount": 1,
         "ownerSources": [],
         "nativeWarningOverridesOmitted": [
-          "-ruleset:\"F:/Projects/GFMPF61/Library/ImmutablePackage.ruleset\""
+          "-ruleset:\"F:/Projects/GFMPF63/Library/ImmutablePackage.ruleset\""
         ],
         "diagnostics": 0
       },
@@ -433,7 +433,7 @@
         "sourceCount": 1,
         "ownerSources": [],
         "nativeWarningOverridesOmitted": [
-          "-ruleset:\"F:/Projects/GFMPF61/Library/ImmutablePackage.ruleset\""
+          "-ruleset:\"F:/Projects/GFMPF63/Library/ImmutablePackage.ruleset\""
         ],
         "diagnostics": 0
       },
@@ -563,7 +563,7 @@
         "sourceCount": 1,
         "ownerSources": [],
         "nativeWarningOverridesOmitted": [
-          "-ruleset:\"F:/Projects/GFMPF61/Library/ImmutablePackage.ruleset\""
+          "-ruleset:\"F:/Projects/GFMPF63/Library/ImmutablePackage.ruleset\""
         ],
         "diagnostics": 0
       },
@@ -793,7 +793,7 @@
       },
       {
         "assembly": "Assembly-CSharp-Editor",
-        "sourceCount": 5,
+        "sourceCount": 2,
         "ownerSources": [
           "Tools~/Validation/MultiplayerValidation.cs"
         ],
@@ -802,10 +802,39 @@
       }
     ]
   },
-  "rttQualification": "Documentation~/Validation/RttQualification062.json",
+  "editorAdmissionObservation": {
+    "unityVersion": "6000.6.10f1",
+    "testedSourceCommit": "44b004344a34243ebdf581e67e4ed5c8dd1bc970",
+    "comparedReleasedCommit": "4a2f6dea392c2fd297df5d819f7b6a887e0c6f6a",
+    "scope": "Disposable Windows batch-mode Editor with the real Multiplayer window, its UI Toolkit controls and valid local Commandments. No visual inspection.",
+    "checksCovered": [
+      "Typed template fields and their matching control tooltips",
+      "Prompt block when the Multiplayer lifecycle stops",
+      "Blocked state after rebuilding UI",
+      "Prompt re-enable when the owner returns",
+      "Fresh refusal by the actual save callback after the local setup contract disappears",
+      "Unchanged saved settings after refusal",
+      "Invalidation of the displayed state",
+      "Recovery on the next eligible timed check"
+    ],
+    "measurement": "Unity ProfilerRecorder GC.Alloc current-thread events with a positive control. Two alternating samples of eight repeated window refreshes. The released expression repeats the full shared admission and button refresh. Candidate calls occur within one stable interval after a full check.",
+    "limit": "The candidate sample excludes the full check on interval expiry or invalidation. The result measures managed allocations in the window refresh, and does not measure frame rate, runtime networking or native Steam.",
+    "checks": 8,
+    "controls": 7,
+    "passesPerSample": 8,
+    "positiveControlEvents": 1,
+    "releasedAllocationEvents": [
+      318697,
+      318696
+    ],
+    "candidateAllocationEvents": [
+      48,
+      48
+    ]
+  },
+  "previousRttQualification": "Documentation~/AIUsabilityValidation.0.6.2.json",
   "limits": [
-    "The timing and allocation observations measure local CPU and managed allocation events in the Windows Editor.",
-    "The previous wider co-op and Windows player coverage remains linked to its original sources.",
-    "Native Steam sessions, wire latency and player performance were outside this qualification."
+    "Batch-mode local Tugboat and nonvisual Editor admission. Native Steam and interactive Windows authoring remain unverified for this release.",
+    "Earlier RTT and Windows player results retain their original source and fixture identity."
   ]
 }

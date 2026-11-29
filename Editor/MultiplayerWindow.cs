@@ -39,18 +39,23 @@ namespace Geurts.GameForge.Multiplayer.Editor
     public sealed class MultiplayerWindow : EditorWindow
     {
         private const string DraftKey = "Geurts.GameForge.Multiplayer.Draft";
+        private const string ConfigurationTooltip = "The network configuration asset that supplies the inactive FishNet manager templates.";
+        private const string ProtocolTooltip = "The protocol definition asset that supplies this session's registered message contracts.";
+        private const double LocalFoundationRefreshSeconds = 2;
         private MultiplayerSettingsView _view;
         private UnityEditor.Editor _inspector;
         private string _baseline;
         private Label _message;
         private Label _availabilityMessage;
         private ObjectField _configurationField, _protocolField;
-        [SerializeField] private MultiplayerNetworkConfiguration _configuration;
-        [SerializeField] private MultiplayerProtocolDefinition _protocol;
+        [SerializeField, Tooltip(ConfigurationTooltip)] private MultiplayerNetworkConfiguration _configuration;
+        [SerializeField, Tooltip(ProtocolTooltip)] private MultiplayerProtocolDefinition _protocol;
         private ForgeAuthoringValidation _validation;
         private readonly List<ForgeAuthoringSection> _sections = new List<ForgeAuthoringSection>();
         private readonly List<Button> _actions = new List<Button>();
         private IVisualElementScheduledItem _availability;
+        private double _nextAvailabilityCheck;
+        private (BrickRegistry Registry, BRICK_STATUS? God, BRICK_STATUS? Multiplayer) _observedOwners;
         private string _busyReason;
         private Label _budgetEstimate;
         [SerializeField, Tooltip("Review-only payload estimate per remote client; this does not measure or configure transport bandwidth.")]
@@ -79,10 +84,10 @@ namespace Geurts.GameForge.Multiplayer.Editor
                 _inspector = UnityEditor.Editor.CreateEditor(_view);
                 _validation = new ForgeAuthoringValidation(EvaluateSetup);
                 var templates = Section(body, "1. Templates and bootstrap", "Templates");
-                var configuration = _configurationField = new ObjectField("Network configuration") { objectType = typeof(MultiplayerNetworkConfiguration), allowSceneObjects = false, value = _configuration };
+                var configuration = _configurationField = new ObjectField("Network configuration") { objectType = typeof(MultiplayerNetworkConfiguration), allowSceneObjects = false, value = _configuration, tooltip = ConfigurationTooltip };
                 configuration.RegisterValueChangedCallback(change => { _configuration = change.newValue as MultiplayerNetworkConfiguration; _validation.Invalidate(); });
                 templates.Add(configuration);
-                var protocol = _protocolField = new ObjectField("Protocol definition") { objectType = typeof(MultiplayerProtocolDefinition), allowSceneObjects = false, value = _protocol };
+                var protocol = _protocolField = new ObjectField("Protocol definition") { objectType = typeof(MultiplayerProtocolDefinition), allowSceneObjects = false, value = _protocol, tooltip = ProtocolTooltip };
                 protocol.RegisterValueChangedCallback(change => { _protocol = change.newValue as MultiplayerProtocolDefinition; _validation.Invalidate(); });
                 templates.Add(protocol);
                 AddAction(templates, "Create inactive network templates", CreateTemplates);
@@ -106,6 +111,8 @@ namespace Geurts.GameForge.Multiplayer.Editor
                 var help = Section(body, "Help", "Help", false);
                 help.Add(ForgeAuthoringPresentation.Callout("Information", "Create and assign a network configuration and protocol. Open SCN_BigBang additively, then add its controller. Review and save transport defaults. Enter Play and choose Host on the controller. Another process uses Join with the same session identity and host address. Stop before changing configuration. Connect authored objects through FishNet; custom serialization and game authorization remain supported code extensions. Ordinary Host/Join needs no game-specific code.", FORGE_AUTHORING_SEVERITY.INFORMATION));
                 help.Add(ForgeAuthoringPresentation.Callout("Native Steam remains unverified", "Steam mode requires an explicitly configured matching AppID and Steam client context, and never silently falls back to Tugboat. Separate accounts/devices are a recommended native test setup, not a publication prerequisite. Use a fresh process after any native Steam attempt. Direct Host/Join does not implement lobby invitations or host migration.", FORGE_AUTHORING_SEVERITY.WARNING));
+                CommandmentsIntegration.Changed += InvalidateAvailability;
+                EditorApplication.projectChanged += InvalidateAvailability;
                 _availability = rootVisualElement.schedule.Execute(RefreshAvailability).Every(250);
                 RefreshAvailability();
             }
@@ -189,17 +196,48 @@ namespace Geurts.GameForge.Multiplayer.Editor
                 findings.Add(ForgeAuthoringFinding.Detailed("Budget", "Payload estimate", "Enter a finite payload estimate from zero through 1e12 bytes per remote client per second."));
             if (!_configuration) findings.Add(ForgeAuthoringFinding.Detailed("Templates", "Network configuration", "Create or select inactive manager templates.", FORGE_AUTHORING_SEVERITY.WARNING));
             if (!_protocol) findings.Add(ForgeAuthoringFinding.Detailed("Templates", "Protocol definition", "Create or select a protocol definition.", FORGE_AUTHORING_SEVERITY.WARNING));
-            else if (_protocol.Validate().Length > 0) findings.Add(ForgeAuthoringFinding.Detailed("Templates", "Protocol definition", _protocol.Validate()));
+            else
+            {
+                string protocolIssue = _protocol.Validate();
+                if (protocolIssue.Length > 0) findings.Add(ForgeAuthoringFinding.Detailed("Templates", "Protocol definition", protocolIssue));
+            }
             yield return new ForgeAuthoringObjectResult("Multiplayer setup", FORGE_AUTHORING_STATE.CHECKED, findings,
                 "Authoring only; native Steam and runtime readiness remain separate.");
         }
 
-        /// <summary>Shows current disabled reasons without repaint logging or work while the panel is detached.</summary>
+        /// <summary>Refreshes shared conflicts and owner lifecycle promptly while limiting repeated foundation file checks.</summary>
         private void RefreshAvailability()
         {
-            string reason = ForgeEditorOperations.MutationReason(MultiplayerBrick.PackageId);
-            foreach (var button in _actions) button.SetEnabled(reason == null);
+            string conflict = ForgeEditorOperations.UnavailableReason;
+            if (conflict != null)
+            {
+                InvalidateAvailability();
+                ShowAvailability(conflict);
+                return;
+            }
+
+            var registry = BrickHost.Current;
+            var owners = (registry, registry?.Find(BrickHost.GodId)?.Status, registry?.Find(MultiplayerBrick.PackageId)?.Status);
+            double now = EditorApplication.timeSinceStartup;
+            if (now < _nextAvailabilityCheck && owners == _observedOwners) return;
+
+            _observedOwners = owners;
+            _nextAvailabilityCheck = now + LocalFoundationRefreshSeconds;
+            // External edits may raise no Unity event. Recheck periodically while attached.
+            // Explicit action callbacks always run the full current guard independently.
+            ShowAvailability(ForgeEditorOperations.MutationReason(MultiplayerBrick.PackageId));
+        }
+
+        /// <summary>Requests a full readiness check on the next attached panel refresh.</summary>
+        private void InvalidateAvailability() => _nextAvailabilityCheck = 0;
+
+        /// <summary>Updates the disabled explanation and applies enabled state only when it changes.</summary>
+        /// <param name="reason">The current blocking reason, or null when actions are enabled.</param>
+        private void ShowAvailability(string reason)
+        {
             if (reason == _busyReason) return;
+            if ((reason == null) != (_busyReason == null))
+                foreach (var button in _actions) button.SetEnabled(reason == null);
             _busyReason = reason;
             _availabilityMessage.text = reason ?? "";
         }
@@ -208,6 +246,11 @@ namespace Geurts.GameForge.Multiplayer.Editor
         private void ReleaseViews()
         {
             _availability?.Pause(); _availability = null;
+            CommandmentsIntegration.Changed -= InvalidateAvailability;
+            EditorApplication.projectChanged -= InvalidateAvailability;
+            _busyReason = null;
+            _observedOwners = default;
+            InvalidateAvailability();
             foreach (var section in _sections) section.Dispose(); _sections.Clear(); _actions.Clear();
             _validation?.Dispose(); _validation = null;
             if (_view) { SessionState.SetString(DraftKey, JsonUtility.ToJson(_view.settings)); SessionState.SetString(DraftKey + ".Baseline", _baseline ?? ""); }

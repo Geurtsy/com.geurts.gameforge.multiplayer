@@ -1,0 +1,30 @@
+{
+  "unityVersion": "6000.6.10f1",
+  "testedSourceCommit": "44b004344a34243ebdf581e67e4ed5c8dd1bc970",
+  "comparedReleasedCommit": "4a2f6dea392c2fd297df5d819f7b6a887e0c6f6a",
+  "scope": "Disposable Windows batch-mode Editor with the real Multiplayer window, its UI Toolkit controls and valid local Commandments. No visual inspection.",
+  "checksCovered": [
+    "Typed template fields and their matching control tooltips",
+    "Prompt block when the Multiplayer lifecycle stops",
+    "Blocked state after rebuilding UI",
+    "Prompt re-enable when the owner returns",
+    "Fresh refusal by the actual save callback after the local setup contract disappears",
+    "Unchanged saved settings after refusal",
+    "Invalidation of the displayed state",
+    "Recovery on the next eligible timed check"
+  ],
+  "measurement": "Unity ProfilerRecorder GC.Alloc current-thread events with a positive control. Two alternating samples of eight repeated window refreshes. The released expression repeats the full shared admission and button refresh. Candidate calls occur within one stable interval after a full check.",
+  "limit": "The candidate sample excludes the full check on interval expiry or invalidation. The result measures managed allocations in the window refresh, and does not measure frame rate, runtime networking or native Steam.",
+  "checks": 8,
+  "controls": 7,
+  "passesPerSample": 8,
+  "positiveControlEvents": 1,
+  "releasedAllocationEvents": [
+    318697,
+    318696
+  ],
+  "candidateAllocationEvents": [
+    48,
+    48
+  ]
+}

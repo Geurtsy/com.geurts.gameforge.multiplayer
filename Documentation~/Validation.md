@@ -6,7 +6,9 @@ Release validation runs `Tools~/Validate-Release.ps1 -CommandmentsSource <valida
 
 Unity 6000.6.10f1 resolves the exact Multiplayer candidate from Git. The focused Editor checks exercise the RTT window, co-op settings, protocol contracts and shared native-owner callbacks with injected SDK calls. The Play Mode recipe exercises no-code Host and Join, host loss and restart, invalid configuration and CONTROL delivery during lossy BULK traffic on local Tugboat. The compiler replay restores default diagnostics and treats warnings as errors for the resolved fixture graph.
 
-The [calibrated RTT report](Validation/RttQualification062.json) compares warmed fresh-sample reads in 0.6.1 and 0.6.2 at 256 and 4096 retained samples. For allocation counts it uses Unity's GC.Alloc marker, with a positive control before the measured reads. Across 128 repeated reads, 0.6.0 recorded 256 events and 0.6.1 and 0.6.2 each recorded zero. The managed bytes counter in the [0.6.1 report](AIUsabilityValidation.0.6.1.json) missed the baseline allocations. The calibrated counts describe the recorded Windows Editor workload.
+The [Editor admission observation](Validation/EditorAdmission063.json) records the current timed refresh, owner-stop and rebuild checks, fresh save refusal after guidance drift and the warmed allocation comparison.
+
+The historical [calibrated RTT report](Validation/RttQualification062.json) compares warmed fresh-sample reads in 0.6.1 and 0.6.2 at 256 and 4096 retained samples. For allocation counts it uses Unity's GC.Alloc marker, with a positive control before the measured reads. Across 128 repeated reads, 0.6.0 recorded 256 events and 0.6.1 and 0.6.2 each recorded zero. The managed bytes counter in the [0.6.1 report](AIUsabilityValidation.0.6.1.json) missed the baseline allocations. The calibrated counts describe the recorded Windows Editor workload.
 
 The [0.6.0 evidence](AIUsabilityValidation.0.6.0.json) retains eight separate-process co-op scenarios and its Windows x64 Mono build. Those scenarios retain their original source, Editor and dependency profile.
 
@@ -16,7 +18,7 @@ Real Steam on distinct accounts/devices, relay/lobby service behavior, native-pr
 ```json
 {
   "packageId": "com.geurts.gameforge.multiplayer",
-  "packageVersion": "0.6.2",
+  "packageVersion": "0.6.3",
   "dependencies": {
     "com.geurts.gameforge.god": "0.47.0",
     "com.firstgeargames.fishnet": "4.7.2",

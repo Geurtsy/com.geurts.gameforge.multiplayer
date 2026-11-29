@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.6.3
+
+- Add tooltips to both typed template references and their Editor pickers.
+- Declare the CRLF checkout policy for first-party text, preserving the vendored transport tree.
+- Check shared Editor conflicts and owner lifecycle on the existing schedule. Check stable local foundation files less often while keeping every explicit action's fresh guard.
+- Check the protocol draft once per authoring evaluation and refresh disabled controls correctly when rebuilding the window.
+
 ## 0.6.2
 
 - Traverse the retained RTT ring without per-sample division and preserve chronological variation.
