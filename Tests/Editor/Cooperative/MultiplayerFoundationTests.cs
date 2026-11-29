@@ -1,5 +1,6 @@
 // IMPORTANT: This script must comply with GeurtsGameForgeCommandments/GeurtsTechniques/GeurtsTechnicalTechnique.md and folder placement rules in GeurtsGameForgeCommandments/GeurtsTechniques/GeurtsFolderStructureTechnique.md.
 using System;
+using Unity.Profiling;
 using System.IO;
 using Geurts.GameForge.God;
 using NUnit.Framework;
@@ -93,15 +94,24 @@ namespace Geurts.GameForge.Multiplayer.Cooperative.Tests
             foreach (double value in new[] { double.NaN, double.NegativeInfinity, -1d }) Assert.Throws<ArgumentOutOfRangeException>(() => samples.Record(value));
             Assert.That(samples.Read().Count, Is.EqualTo(1)); Assert.That(samples.Read().AverageMilliseconds, Is.EqualTo(25));
         }
-        /// <summary>Checks the high-frequency record path with the actual runtime allocator counter after construction.</summary>
+        /// <summary>Checks the warmed record path with a calibrated Unity allocation marker.</summary>
         [Test]
         public void RecordingUsesBoundedStorageWithoutAllocating()
         {
             var samples = new LatencyWindow(256); samples.Record(1);
-            long before = GC.GetAllocatedBytesForCurrentThread();
+            using var recorder = ProfilerRecorder.StartNew(ProfilerCategory.Internal, "GC.Alloc", 1024,
+                ProfilerRecorderOptions.CollectOnlyOnCurrentThread);
+            GC.KeepAlive(new byte[16384]);
+            recorder.Stop();
+            Assert.That(recorder.Valid && recorder.Count > 0, Is.True, "Allocation marker positive control");
+
+            recorder.Reset();
+            recorder.Start();
             for (int i = 0; i < 10000; i++) samples.Record(i % 250);
-            long allocated = GC.GetAllocatedBytesForCurrentThread() - before;
-            Assert.That(allocated, Is.Zero); Assert.That(samples.Read().Count, Is.EqualTo(256));
+            recorder.Stop();
+
+            Assert.That(recorder.Count, Is.Zero);
+            Assert.That(samples.Read().Count, Is.EqualTo(256));
         }
         /// <summary>Freezes defaults and invalidates stale caller references when the owner stops.</summary>
         [Test]

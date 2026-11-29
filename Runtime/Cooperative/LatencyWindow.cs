@@ -41,15 +41,30 @@ namespace Geurts.GameForge.Multiplayer.Cooperative
             if (_snapshotCurrent) return _snapshot;
 
             // Visit retained observations from oldest to newest and sort their copy for the RTT percentile.
-            int first = (_next - _count + _samples.Length) % _samples.Length;
+            int first = _next - _count;
+            if (first < 0) first += _samples.Length;
+            int position = first;
             double total = 0;
-            for (int i = 0; i < _count; i++) { double value = _samples[(first + i) % _samples.Length]; total += value; _scratch[i] = value; }
+            for (int i = 0; i < _count; i++)
+            {
+                double value = _samples[position];
+                total += value;
+                _scratch[i] = value;
+                if (++position == _samples.Length) position = 0;
+            }
             Array.Sort(_scratch, 0, _count);
             double p95 = _scratch[(int)Math.Ceiling(_count * .95d) - 1];
 
-            // Reuse the scratch array for consecutive RTT differences in the same chronological window.
+            // Compare consecutive values in chronological order, including the pair across the ring wrap.
+            position = first;
+            double previous = _samples[position];
             for (int i = 1; i < _count; i++)
-                _scratch[i - 1] = Math.Abs(_samples[(first + i) % _samples.Length] - _samples[(first + i - 1) % _samples.Length]);
+            {
+                if (++position == _samples.Length) position = 0;
+                double current = _samples[position];
+                _scratch[i - 1] = Math.Abs(current - previous);
+                previous = current;
+            }
             int variations = _count - 1;
             if (variations > 0) Array.Sort(_scratch, 0, variations);
             double variation = variations == 0 ? double.NaN : _scratch[(int)Math.Ceiling(variations * .95d) - 1];

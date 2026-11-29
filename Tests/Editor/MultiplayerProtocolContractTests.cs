@@ -39,20 +39,27 @@ namespace Geurts.GameForge.Multiplayer.Tests
     /// <summary>Qualifies the actual Multiplayer native-owner adapter with injected SDK calls, never initializing Steam.</summary>
     public sealed class MultiplayerSteamOwnershipTests
     {
+        /// <summary>Owns one cleanup callback and runs it at most once.</summary>
         private sealed class Cleanup : IDisposable
         {
             private Action _action;
+            /// <summary>Retains the callback until this test resource is disposed.</summary>
             public Cleanup(Action action) { _action = action; }
+            /// <summary>Releases the fixture resource once and clears its callback.</summary>
             public void Dispose() { var action = _action; _action = null; action?.Invoke(); }
         }
 
+        /// <summary>Models a shared Steam session already owned by another provider.</summary>
         private sealed class ExistingOwner : Geurts.GameForge.God.IForgeNativeSessionSource
         {
             private readonly Action _pump, _stop;
+            /// <summary>Binds the simulated provider's pump and shutdown callbacks.</summary>
             public ExistingOwner(Action pump, Action stop) { _pump = pump; _stop = stop; }
             public Geurts.GameForge.God.ForgeNativeSessionContext Context { get; private set; } =
                 new Geurts.GameForge.God.ForgeNativeSessionContext("steam", "480", "123", true);
+            /// <summary>Records a pump forwarded to this existing provider.</summary>
             public void Pump() { _pump(); }
+            /// <summary>Records shutdown and clears the simulated native context.</summary>
             public void Dispose() { _stop(); Context = null; }
         }
 
