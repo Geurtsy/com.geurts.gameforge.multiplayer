@@ -1,6 +1,6 @@
 {
   "name": "com.geurts.gameforge.multiplayer",
-  "version": "0.6.2",
+  "version": "0.6.3",
   "displayName": "Geurts Game Forge Multiplayer",
   "description": "FishNet client-host networking, bounded messaging, Steam transport and optional small-party predicted co-op with admission, spawning, controls and network observations.",
   "unity": "6000.6",

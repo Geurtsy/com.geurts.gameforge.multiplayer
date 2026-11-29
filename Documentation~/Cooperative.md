@@ -32,7 +32,7 @@ Verify that Host includes its local pawn, Join receives authoritative state, own
 ```json
 {
   "packageId": "com.geurts.gameforge.multiplayer",
-  "packageVersion": "0.6.2",
+  "packageVersion": "0.6.3",
   "dependencies": {
     "com.geurts.gameforge.god": "0.47.0",
     "com.firstgeargames.fishnet": "4.7.2",
