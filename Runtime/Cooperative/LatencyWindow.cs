@@ -11,6 +11,8 @@ namespace Geurts.GameForge.Multiplayer.Cooperative
         private readonly double[] _scratch;
         private int _next;
         private int _count;
+        private LatencySnapshot _snapshot;
+        private bool _snapshotCurrent;
 
         /// <summary>Allocates a bounded window and reusable percentile scratch space.</summary>
         /// <param name="capacity">Number of retained samples, from 2 to 4096.</param>
@@ -28,28 +30,41 @@ namespace Geurts.GameForge.Multiplayer.Cooperative
                 throw new ArgumentOutOfRangeException(nameof(milliseconds));
             _samples[_next] = milliseconds; _next = (_next + 1) % _samples.Length;
             if (_count < _samples.Length) _count++;
+            _snapshotCurrent = false;
         }
 
-        /// <summary>Computes nearest-rank percentiles on demand; an empty window returns explicitly unknown observations.</summary>
+        /// <summary>Returns current nearest-rank percentiles, reusing the last result until the sample window changes.</summary>
         /// <returns>Current retained sample count, average, p95 RTT and p95 consecutive RTT variation.</returns>
         public LatencySnapshot Read()
         {
             if (_count == 0) return default;
+            if (_snapshotCurrent) return _snapshot;
+
+            // Visit retained observations from oldest to newest and sort their copy for the RTT percentile.
             int first = (_next - _count + _samples.Length) % _samples.Length;
             double total = 0;
             for (int i = 0; i < _count; i++) { double value = _samples[(first + i) % _samples.Length]; total += value; _scratch[i] = value; }
             Array.Sort(_scratch, 0, _count);
             double p95 = _scratch[(int)Math.Ceiling(_count * .95d) - 1];
+
+            // Reuse the scratch array for consecutive RTT differences in the same chronological window.
             for (int i = 1; i < _count; i++)
                 _scratch[i - 1] = Math.Abs(_samples[(first + i) % _samples.Length] - _samples[(first + i - 1) % _samples.Length]);
             int variations = _count - 1;
             if (variations > 0) Array.Sort(_scratch, 0, variations);
             double variation = variations == 0 ? double.NaN : _scratch[(int)Math.Ceiling(variations * .95d) - 1];
-            return new LatencySnapshot(_count, total / _count, p95, variation);
+            _snapshot = new LatencySnapshot(_count, total / _count, p95, variation);
+            _snapshotCurrent = true;
+            return _snapshot;
         }
 
         /// <summary>Forgets observations when a connection/session changes without reallocating storage.</summary>
-        public void Clear() { _next = 0; _count = 0; }
+        public void Clear()
+        {
+            _next = 0;
+            _count = 0;
+            _snapshotCurrent = false;
+        }
     }
 
     /// <summary>Observed RTT statistics; no samples means unknown, and one sample cannot establish variation.</summary>
@@ -62,6 +77,11 @@ namespace Geurts.GameForge.Multiplayer.Cooperative
         public double P95Milliseconds => HasSamples ? _p95 : double.NaN;
         public double P95VariationMilliseconds => HasVariation ? _variation : double.NaN;
         private readonly double _average, _p95, _variation;
+        /// <summary>Captures the retained observation count and computed RTT statistics.</summary>
+        /// <param name="count">Number of retained RTT observations.</param>
+        /// <param name="average">Arithmetic mean in milliseconds.</param>
+        /// <param name="p95">Nearest-rank 95th percentile RTT in milliseconds.</param>
+        /// <param name="variation">Nearest-rank 95th percentile of consecutive RTT differences in milliseconds.</param>
         internal LatencySnapshot(int count, double average, double p95, double variation)
         { Count = count; _average = average; _p95 = p95; _variation = variation; }
     }

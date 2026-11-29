@@ -48,7 +48,15 @@ namespace Geurts.GameForge.Multiplayer.Cooperative
         public MultiplayerConnection Connection { get; private set; }
         public bool IsConnected => State == COOP_SESSION_STATE.HOSTING || State == COOP_SESSION_STATE.CONNECTED;
         public bool HasHostAuthority => _manager && _manager.IsServerStarted;
-        public int PingMilliseconds => IsConnected && _latency.Read().HasSamples ? (int)_latency.Read().AverageMilliseconds : -1;
+        public int PingMilliseconds
+        {
+            get
+            {
+                if (!IsConnected) return -1;
+                LatencySnapshot latency = _latency.Read();
+                return latency.HasSamples ? (int)latency.AverageMilliseconds : -1;
+            }
+        }
         public int AdmittedPlayers { get { int count = 0; foreach (Admission value in _admissions.Values) if (value.Spawned) count++; return count; } }
         public LatencySnapshot Latency => _latency.Read();
         public ulong ServerReceivedBytes { get; private set; }
