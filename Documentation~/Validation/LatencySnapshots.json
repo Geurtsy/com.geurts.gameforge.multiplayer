@@ -1,0 +1,231 @@
+{
+  "frequency": 10000000,
+  "scenarios": [
+    {
+      "capacity": 256,
+      "repeatedReads": 1024,
+      "freshReads": 128,
+      "baselineRepeated": [
+        {
+          "ticks": 1050672,
+          "bytes": 0,
+          "total": 195240.0
+        },
+        {
+          "ticks": 1068057,
+          "bytes": 0,
+          "total": 205784.0
+        },
+        {
+          "ticks": 1083615,
+          "bytes": 0,
+          "total": 217700.0
+        },
+        {
+          "ticks": 1051243,
+          "bytes": 0,
+          "total": 215776.0
+        },
+        {
+          "ticks": 1075505,
+          "bytes": 0,
+          "total": 213852.0
+        }
+      ],
+      "candidateRepeated": [
+        {
+          "ticks": 523,
+          "bytes": 0,
+          "total": 195240.0
+        },
+        {
+          "ticks": 471,
+          "bytes": 0,
+          "total": 205784.0
+        },
+        {
+          "ticks": 492,
+          "bytes": 0,
+          "total": 217700.0
+        },
+        {
+          "ticks": 479,
+          "bytes": 0,
+          "total": 215776.0
+        },
+        {
+          "ticks": 480,
+          "bytes": 0,
+          "total": 213852.0
+        }
+      ],
+      "baselineFresh": [
+        {
+          "ticks": 125643,
+          "bytes": 0,
+          "total": 25345.0234375
+        },
+        {
+          "ticks": 129060,
+          "bytes": 0,
+          "total": 26472.30859375
+        },
+        {
+          "ticks": 130725,
+          "bytes": 0,
+          "total": 26904.65625
+        },
+        {
+          "ticks": 152083,
+          "bytes": 0,
+          "total": 26764.47265625
+        },
+        {
+          "ticks": 137711,
+          "bytes": 0,
+          "total": 26923.59375
+        }
+      ],
+      "candidateFresh": [
+        {
+          "ticks": 135583,
+          "bytes": 0,
+          "total": 25345.0234375
+        },
+        {
+          "ticks": 145619,
+          "bytes": 0,
+          "total": 26472.30859375
+        },
+        {
+          "ticks": 120680,
+          "bytes": 0,
+          "total": 26904.65625
+        },
+        {
+          "ticks": 124897,
+          "bytes": 0,
+          "total": 26764.47265625
+        },
+        {
+          "ticks": 132331,
+          "bytes": 0,
+          "total": 26923.59375
+        }
+      ]
+    },
+    {
+      "capacity": 4096,
+      "repeatedReads": 1024,
+      "freshReads": 128,
+      "baselineRepeated": [
+        {
+          "ticks": 23317002,
+          "bytes": 0,
+          "total": 198605.75
+        },
+        {
+          "ticks": 14274809,
+          "bytes": 0,
+          "total": 199264.75
+        },
+        {
+          "ticks": 14558094,
+          "bytes": 0,
+          "total": 199831.0
+        },
+        {
+          "ticks": 14177592,
+          "bytes": 0,
+          "total": 200409.75
+        },
+        {
+          "ticks": 14196738,
+          "bytes": 0,
+          "total": 200801.0
+        }
+      ],
+      "candidateRepeated": [
+        {
+          "ticks": 273,
+          "bytes": 0,
+          "total": 198605.75
+        },
+        {
+          "ticks": 267,
+          "bytes": 0,
+          "total": 199264.75
+        },
+        {
+          "ticks": 285,
+          "bytes": 0,
+          "total": 199831.0
+        },
+        {
+          "ticks": 508,
+          "bytes": 0,
+          "total": 200409.75
+        },
+        {
+          "ticks": 271,
+          "bytes": 0,
+          "total": 200801.0
+        }
+      ],
+      "baselineFresh": [
+        {
+          "ticks": 1740460,
+          "bytes": 0,
+          "total": 24884.47021484375
+        },
+        {
+          "ticks": 1774648,
+          "bytes": 0,
+          "total": 24950.466552734375
+        },
+        {
+          "ticks": 1828736,
+          "bytes": 0,
+          "total": 25013.13330078125
+        },
+        {
+          "ticks": 1823339,
+          "bytes": 0,
+          "total": 25073.425048828125
+        },
+        {
+          "ticks": 1843802,
+          "bytes": 0,
+          "total": 25142.24658203125
+        }
+      ],
+      "candidateFresh": [
+        {
+          "ticks": 1764124,
+          "bytes": 0,
+          "total": 24884.47021484375
+        },
+        {
+          "ticks": 1823065,
+          "bytes": 0,
+          "total": 24950.466552734375
+        },
+        {
+          "ticks": 1722716,
+          "bytes": 0,
+          "total": 25013.13330078125
+        },
+        {
+          "ticks": 1764339,
+          "bytes": 0,
+          "total": 25073.425048828125
+        },
+        {
+          "ticks": 1790455,
+          "bytes": 0,
+          "total": 25142.24658203125
+        }
+      ]
+    }
+  ]
+}

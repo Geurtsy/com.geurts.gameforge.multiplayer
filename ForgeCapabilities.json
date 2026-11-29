@@ -1,7 +1,7 @@
 {
   "schemaVersion": "1.0.0",
   "packageId": "com.geurts.gameforge.multiplayer",
-  "packageVersion": "0.6.0",
+  "packageVersion": "0.6.1",
   "maturity": "pre_release",
   "prerequisites": [
     {
@@ -106,8 +106,8 @@
   ],
   "operations": [],
   "validation": {
-    "unityVersion": "6000.6.3f1",
-    "scope": "37 focused Editor/Play Mode cases, eight real multi-process Windows Mono scenarios, a zero-warning Windows build and complete default-diagnostic compiler qualification. Exact source pins, conditions and limits are in the owning validation record.",
+    "unityVersion": "6000.6.10f1",
+    "scope": "Git-resolved Unity 6000.6.10f1 Editor and local Tugboat integration recipe checks, RTT window measurements and default-diagnostic compiler qualification. Previous Windows player scenarios retain their 0.6.0 evidence.",
     "unverified": [
       "Real native Steam/FishySteamworks account/AppID/device acceptance, overlay and customer distribution; local/injected tests do not establish them.",
       "Other scripting backends, platforms, editors or rendering features beyond the recorded source/native compilation and focused workflows."

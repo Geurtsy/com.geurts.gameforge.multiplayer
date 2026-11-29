@@ -24,7 +24,7 @@ God provides `MultiplayerPreparationService` from assembly `Geurts.GameForge.Mul
 
 ## Measurements and failure checks
 
-`Session.Latency` retains 256 actual FishNet RTT samples and consecutive RTT variation. Received byte/packet counters cover delivered FishNet segments, excluding native headers and retransmissions. They are not wire upload, packet loss or one-way jitter measurements. Provisional budgets are estimates, not guarantees. Host loss ends the session visibly; reconnect is explicit and host migration is unsupported.
+`Session.Latency` retains 256 actual FishNet RTT samples and consecutive RTT variation. Reads reuse the latest statistics until a new sample arrives or the session clears its observations. Received byte/packet counters cover delivered FishNet segments, excluding native headers and retransmissions. They are not wire upload, packet loss or one-way jitter measurements. Provisional budgets are estimates, not guarantees. Host loss ends the session visibly; reconnect is explicit and host migration is unsupported.
 
 Verify that Host includes its local pawn, Join receives authoritative state, owner input predicts locally, invalid profiles are rejected and Leave/God disable release the backend, manager and diagnostics provider. Current executed checks and remaining limits are recorded in [validation](Validation.md). Local results do not establish native Steam routing, account policy, relay or customer distribution acceptance.
 
@@ -32,7 +32,7 @@ Verify that Host includes its local pawn, Join receives authoritative state, own
 ```json
 {
   "packageId": "com.geurts.gameforge.multiplayer",
-  "packageVersion": "0.6.0",
+  "packageVersion": "0.6.1",
   "dependencies": {
     "com.geurts.gameforge.god": "0.47.0",
     "com.firstgeargames.fishnet": "4.7.2",

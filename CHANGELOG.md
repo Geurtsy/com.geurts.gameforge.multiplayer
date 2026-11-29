@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.6.1
+
+- Reuse computed RTT statistics between samples and refresh them after a new observation or session reset.
+- Qualify the exact Git candidate and verify its default compiler diagnostics on Unity 6000.6.10f1.
+
 ## 0.6.0
 
 - Consolidate cooperative admission, server spawning, FishNet prediction, runtime controls and RTT/segment observations into Multiplayer.

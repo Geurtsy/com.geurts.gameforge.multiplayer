@@ -59,6 +59,32 @@ namespace Geurts.GameForge.Multiplayer.Cooperative.Tests
             Assert.That(snapshot.P95Milliseconds, Is.EqualTo(30)); Assert.That(snapshot.P95VariationMilliseconds, Is.EqualTo(10));
             samples.Clear(); Assert.That(samples.Read().HasSamples, Is.False);
         }
+        /// <summary>Refreshes a previously read snapshot on ring overwrite and after clearing the session.</summary>
+        [Test]
+        public void ReadRefreshesAfterOverwriteAndClear()
+        {
+            var samples = new LatencyWindow(2);
+            samples.Record(10d);
+            samples.Record(20d);
+            var original = samples.Read();
+
+            samples.Record(50d);
+            var overwritten = samples.Read();
+            Assert.That(original.AverageMilliseconds, Is.EqualTo(15d));
+            Assert.That(overwritten.Count, Is.EqualTo(2));
+            Assert.That(overwritten.AverageMilliseconds, Is.EqualTo(35d));
+            Assert.That(overwritten.P95Milliseconds, Is.EqualTo(50d));
+            Assert.That(overwritten.P95VariationMilliseconds, Is.EqualTo(30d));
+
+            samples.Clear();
+            Assert.That(samples.Read().HasSamples, Is.False);
+            samples.Record(5d);
+            var restarted = samples.Read();
+            Assert.That(restarted.Count, Is.EqualTo(1));
+            Assert.That(restarted.P95Milliseconds, Is.EqualTo(5d));
+            Assert.That(restarted.HasVariation, Is.False);
+        }
+
         /// <summary>Invalid samples leave valid observations intact.</summary>
         [Test]
         public void InvalidSamplesDoNotPolluteTheWindow()
