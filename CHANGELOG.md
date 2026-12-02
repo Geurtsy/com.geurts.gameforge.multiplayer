@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.6.4
+
+- Retire the legacy Editor image capture tool and report active camera and pipeline configuration without capturing rendered pixels.
+
 ## 0.6.3
 
 - Add tooltips to both typed template references and their Editor pickers.
