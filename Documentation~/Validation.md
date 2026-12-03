@@ -2,11 +2,11 @@
 
 The current [machine-readable evidence](AIUsabilityValidation.json) records exact candidate revisions, dependency inputs, Editor/backend, executed checks and remaining acceptance. Historical records retain their recorded sources and coverage.
 
-Release validation runs `Tools~/Validate-Release.ps1 -CommandmentsSource <validated-source> -RequireUnityEvidence`, including the shared committed-tree Unity metadata gate. A clean source check alone does not establish compilation or networking behavior.
+Release validation runs `Tools~/Validate-Release.ps1 -CommandmentsSource <validated-source> -RequireUnityEvidence`, including the shared committed-tree Unity metadata gate and package-version agreement with the Multiplayer dependency declaration. A clean source check alone does not establish compilation or networking behavior.
 
 Unity 6000.6.10f1 resolves the exact Multiplayer candidate from Git. The focused Editor checks exercise the RTT window, co-op settings, protocol contracts and shared native-owner callbacks with injected SDK calls. The Play Mode recipe exercises no-code Host and Join, host loss and restart, invalid configuration and CONTROL delivery during lossy BULK traffic on local Tugboat. The compiler replay restores default diagnostics and treats warnings as errors for the resolved fixture graph.
 
-The [0.6.5 reassembly measurement](AIUsabilityValidation.json) records matched receive-path timings with zero and eight incomplete messages. Expiry tests preserve the original deadline when a fragment is repeated, and the Tugboat recipe verifies CONTROL delivery during lossy BULK transfer.
+The [0.6.5 reassembly measurement](AIUsabilityValidation.0.6.5.json) records matched receive-path timings with zero and eight incomplete messages. Expiry tests preserve the original deadline when a fragment is repeated, and the Tugboat recipe verifies CONTROL delivery during lossy BULK transfer.
 
 The [Editor admission observation](Validation/EditorAdmission063.json) records the current timed refresh, owner-stop and rebuild checks, fresh save refusal after guidance drift and the warmed allocation comparison.
 
@@ -20,7 +20,7 @@ Real Steam on distinct accounts/devices, relay/lobby service behavior, native-pr
 ```json
 {
   "packageId": "com.geurts.gameforge.multiplayer",
-  "packageVersion": "0.6.5",
+  "packageVersion": "0.6.6",
   "dependencies": {
     "com.geurts.gameforge.god": "0.47.0",
     "com.firstgeargames.fishnet": "4.7.2",

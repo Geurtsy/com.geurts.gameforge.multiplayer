@@ -28,7 +28,7 @@ Use distinct accounts/devices when performing real FishySteamworks validation. T
 
 ## Dependencies and provenance
 
-God minimum 0.47.0 supplies the shared lifecycle, native-session contracts and canonical authoring/theme API. The optional standalone Steam brick is not a package dependency. FishNet and Steamworks.NET are external prerequisites declared semantically; immutable Git sources belong only in a consuming manifest. FishySteamworks 4.1.1 vendor C# source matches upstream commit 21e858249249e2c322365fe9fefbe865f290b0d9 unchanged, with its BSD notice and assembly wrapper. MultiplayerDependencies.json declares this included identity for God to verify against the latest stable release. New upstream releases remain unqualified until a newer Multiplayer release verifies them; the installer reports the difference and retains its newest verified compatible transport without a duplicate external import.
+God minimum 0.47.0 supplies the shared lifecycle, native-session contracts and canonical authoring/theme API. The optional standalone Steam brick is not a package dependency. FishNet and Steamworks.NET are external prerequisites declared semantically; immutable Git sources belong only in a consuming manifest. FishySteamworks 4.1.1 vendor C# source matches upstream commit 21e858249249e2c322365fe9fefbe865f290b0d9 unchanged, with its BSD notice and assembly wrapper. MultiplayerDependencies.json declares this included identity for God to verify against the latest stable release. Its package version must match the selected release before God resolves any dependency jobs. New upstream releases remain unqualified until a newer Multiplayer release verifies them; the installer reports the difference and retains its newest verified compatible transport without a duplicate external import.
 
 Installation resolves the newest verified compatible stable official FishNet/Steamworks.NET releases at the current explicit action; package.json holds semantic minimums. Existing current/newer packages remain installed, and a stale review, failed/offline source or unsupported local replacement blocks dispatch. Manual UPM installation outside God requires preparing those external packages explicitly. Installation does not certify arbitrary new upstream compatibility; actual compiler/runtime qualification is recorded separately below.
 
@@ -45,7 +45,7 @@ CreateCanonicalAt is the preferred new asset-authoring API; CreateAt retains its
 ```json
 {
   "packageId": "com.geurts.gameforge.multiplayer",
-  "packageVersion": "0.6.5",
+  "packageVersion": "0.6.6",
   "dependencies": {
     "com.geurts.gameforge.god": "0.47.0",
     "com.firstgeargames.fishnet": "4.7.2",
