@@ -1,7 +1,7 @@
 {
   "schemaVersion": "1.0.0",
   "packageId": "com.geurts.gameforge.multiplayer",
-  "packageVersion": "0.6.4",
+  "packageVersion": "0.6.5",
   "maturity": "pre_release",
   "prerequisites": [
     {
@@ -107,7 +107,7 @@
   "operations": [],
   "validation": {
     "unityVersion": "6000.6.10f1",
-    "scope": "Git-resolved Editor compilation, a local Tugboat integration recipe and source qualification for the camera and pipeline probe.",
+    "scope": "Git-resolved default-diagnostic Editor compilation, reassembly deadline tests and matching receive-path timings, controlled native-owner tests, and the local Tugboat integration recipe.",
     "unverified": [
       "Real native Steam/FishySteamworks account/AppID/device acceptance, overlay and customer distribution; local/injected tests do not establish them.",
       "Other scripting backends, platforms, editors or rendering features beyond the recorded source/native compilation and focused workflows."

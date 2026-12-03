@@ -1,0 +1,795 @@
+{
+  "schemaVersion": "1.0.0",
+  "packageId": "com.geurts.gameforge.multiplayer",
+  "packageVersion": "0.6.4",
+  "publicationReady": true,
+  "recordedUtc": "2026-12-02T23:23:59.027755+00:00",
+  "documentationAuthorityCommit": "e6b1f52e303ae4f40d9092a2cfc9e14f5a6a27bd",
+  "fixtureCommandmentsVersion": "0.81.46",
+  "unityVersion": "6000.6.10f1",
+  "testedSourceCommit": "f27e7e7827c84064f5957ee707478255c9d7d423",
+  "testedPackageSources": [
+    {
+      "packageId": "com.geurts.gameforge.compatibility",
+      "version": "0.6.3",
+      "source": "git",
+      "commit": "dae019cbc10071ccc4228791b0c1c754a0190eeb",
+      "gitUrl": "https://github.com/Geurtsy/com.geurts.gameforge.compatibility.git#dae019cbc10071ccc4228791b0c1c754a0190eeb"
+    },
+    {
+      "packageId": "com.geurts.gameforge.god",
+      "version": "0.48.2",
+      "source": "git",
+      "commit": "4af362a990f66b431184805f4e3715afa6b32ea6",
+      "gitUrl": "https://github.com/Geurtsy/com.geurts.gameforge.god.git#4af362a990f66b431184805f4e3715afa6b32ea6"
+    },
+    {
+      "packageId": "com.geurts.gameforge.multiplayer",
+      "version": "0.6.4",
+      "source": "git",
+      "commit": "f27e7e7827c84064f5957ee707478255c9d7d423",
+      "gitUrl": "https://github.com/Geurtsy/com.geurts.gameforge.multiplayer.git#f27e7e7827c84064f5957ee707478255c9d7d423"
+    }
+  ],
+  "localDependencyProfile": {
+    "com.firstgeargames.fishnet": {
+      "version": "4.7.3-geurts.1",
+      "source": "local prepared fixture input"
+    },
+    "com.rlabrecque.steamworks.net": {
+      "version": "2025.165.1-geurts.1",
+      "source": "local prepared fixture input"
+    },
+    "com.unity.inputsystem": {
+      "version": "1.20.3-geurts.1",
+      "source": "local prepared fixture input"
+    },
+    "com.unity.render-pipelines.core": {
+      "version": "17.6.3-geurts.1",
+      "source": "local prepared fixture input"
+    },
+    "com.unity.render-pipelines.universal": {
+      "version": "17.6.2-geurts.1",
+      "source": "local prepared fixture input"
+    },
+    "com.unity.shadergraph": {
+      "version": "17.6.1-geurts.1",
+      "source": "local prepared fixture input"
+    },
+    "com.unity.test-framework": {
+      "version": "1.8.1-geurts.1",
+      "source": "local prepared fixture input"
+    },
+    "com.unity.ugui": {
+      "version": "2.6.3-geurts.1",
+      "source": "local prepared fixture input"
+    }
+  },
+  "passed": 4,
+  "failed": 0,
+  "skipped": 0,
+  "passedTests": [
+    "Geurts.GameForge.Multiplayer.Tests.MultiplayerSessionControllerTests.GenericProtocolPreservesControlDuringLossyBulk",
+    "Geurts.GameForge.Multiplayer.Tests.MultiplayerSessionControllerTests.InvalidConfigurationNeverClaimsOrStartsNetworking",
+    "Geurts.GameForge.Multiplayer.Tests.MultiplayerSessionControllerTests.NoCodeHostJoinsDisablesAndRestartsThroughGod",
+    "Geurts.GameForge.Multiplayer.Tests.MultiplayerSessionControllerTests.NoCodeJoinReportsHostLossAndReconnects"
+  ],
+  "examplesCompiled": true,
+  "integrationRecipes": [
+    {
+      "source": "Tools~/Examples/MultiplayerGameRecipe.cs",
+      "compiled": true,
+      "passedTests": [
+        "Geurts.GameForge.Multiplayer.Tests.MultiplayerSessionControllerTests.NoCodeHostJoinsDisablesAndRestartsThroughGod",
+        "Geurts.GameForge.Multiplayer.Tests.MultiplayerSessionControllerTests.GenericProtocolPreservesControlDuringLossyBulk",
+        "Geurts.GameForge.Multiplayer.Tests.MultiplayerSessionControllerTests.InvalidConfigurationNeverClaimsOrStartsNetworking",
+        "Geurts.GameForge.Multiplayer.Tests.MultiplayerSessionControllerTests.NoCodeJoinReportsHostLossAndReconnects"
+      ],
+      "failed": 0,
+      "skipped": 0
+    }
+  ],
+  "compilerQualification": {
+    "unityVersion": "6000.6.10f1",
+    "profile": "Windows batch-mode Editor test fixture",
+    "scope": "Complete resolved native Unity Roslyn response closure for the isolated fixture. Replaced response outputs and references with replayed assemblies, retained native flags/analyzers, and treated all compiler warnings as errors with default diagnostics.",
+    "diagnosticPolicyVersion": "native-default-diagnostics-v1",
+    "testedSourceCommit": "f27e7e7827c84064f5957ee707478255c9d7d423",
+    "diagnostics": 0,
+    "inputsUnchanged": true,
+    "verifiedInputCount": 4905,
+    "sourceCount": 4420,
+    "assemblies": [
+      {
+        "assembly": "UnityEngine.TestRunner",
+        "sourceCount": 148,
+        "ownerSources": [],
+        "nativeWarningOverridesOmitted": [],
+        "diagnostics": 0
+      },
+      {
+        "assembly": "UnityEngine.UI",
+        "sourceCount": 89,
+        "ownerSources": [],
+        "nativeWarningOverridesOmitted": [],
+        "diagnostics": 0
+      },
+      {
+        "assembly": "UnityEditor.TestRunner",
+        "sourceCount": 247,
+        "ownerSources": [],
+        "nativeWarningOverridesOmitted": [],
+        "diagnostics": 0
+      },
+      {
+        "assembly": "UnityEditor.UI",
+        "sourceCount": 42,
+        "ownerSources": [],
+        "nativeWarningOverridesOmitted": [],
+        "diagnostics": 0
+      },
+      {
+        "assembly": "com.rlabrecque.steamworks.net",
+        "sourceCount": 108,
+        "ownerSources": [],
+        "nativeWarningOverridesOmitted": [],
+        "diagnostics": 0
+      },
+      {
+        "assembly": "FishNet.Codegen.Cecil",
+        "sourceCount": 148,
+        "ownerSources": [],
+        "nativeWarningOverridesOmitted": [],
+        "diagnostics": 0
+      },
+      {
+        "assembly": "Geurts.GameForge.Compatibility.Editor",
+        "sourceCount": 7,
+        "ownerSources": [],
+        "nativeWarningOverridesOmitted": [
+          "-warn:0"
+        ],
+        "diagnostics": 0
+      },
+      {
+        "assembly": "QFSW.QC.Editor.Tools",
+        "sourceCount": 1,
+        "ownerSources": [],
+        "nativeWarningOverridesOmitted": [],
+        "diagnostics": 0
+      },
+      {
+        "assembly": "QFSW.QC.QGUI",
+        "sourceCount": 3,
+        "ownerSources": [],
+        "nativeWarningOverridesOmitted": [],
+        "diagnostics": 0
+      },
+      {
+        "assembly": "Unity.Burst",
+        "sourceCount": 1,
+        "ownerSources": [],
+        "nativeWarningOverridesOmitted": [
+          "-ruleset:\"F:/Projects/GFMPF63/Library/ImmutablePackage.ruleset\""
+        ],
+        "diagnostics": 0
+      },
+      {
+        "assembly": "Unity.GraphAuthoring.Editor",
+        "sourceCount": 17,
+        "ownerSources": [],
+        "nativeWarningOverridesOmitted": [
+          "-ruleset:\"F:/Projects/GFMPF63/Library/ImmutablePackage.ruleset\""
+        ],
+        "diagnostics": 0
+      },
+      {
+        "assembly": "Unity.InputSystem",
+        "sourceCount": 428,
+        "ownerSources": [],
+        "nativeWarningOverridesOmitted": [],
+        "diagnostics": 0
+      },
+      {
+        "assembly": "Unity.InternalAPIEditorBridge.ShaderGraph.Editor",
+        "sourceCount": 3,
+        "ownerSources": [],
+        "nativeWarningOverridesOmitted": [],
+        "diagnostics": 0
+      },
+      {
+        "assembly": "Unity.InternalAPIEngineBridge.004",
+        "sourceCount": 3,
+        "ownerSources": [],
+        "nativeWarningOverridesOmitted": [],
+        "diagnostics": 0
+      },
+      {
+        "assembly": "Unity.InternalAPIEngineBridge.ObjectDispatcher.Runtime",
+        "sourceCount": 2,
+        "ownerSources": [],
+        "nativeWarningOverridesOmitted": [],
+        "diagnostics": 0
+      },
+      {
+        "assembly": "Unity.InternalAPIEngineBridge.RenderPipelines.Core.Editor",
+        "sourceCount": 3,
+        "ownerSources": [],
+        "nativeWarningOverridesOmitted": [],
+        "diagnostics": 0
+      },
+      {
+        "assembly": "Unity.InternalAPIEngineBridge.RenderPipelines.Core.Runtime.Shared",
+        "sourceCount": 2,
+        "ownerSources": [],
+        "nativeWarningOverridesOmitted": [],
+        "diagnostics": 0
+      },
+      {
+        "assembly": "Unity.PerformanceTesting",
+        "sourceCount": 38,
+        "ownerSources": [],
+        "nativeWarningOverridesOmitted": [
+          "-warn:0"
+        ],
+        "diagnostics": 0
+      },
+      {
+        "assembly": "Unity.Profiling.Core",
+        "sourceCount": 8,
+        "ownerSources": [],
+        "nativeWarningOverridesOmitted": [
+          "-ruleset:\"F:/Projects/GFMPF63/Library/ImmutablePackage.ruleset\""
+        ],
+        "diagnostics": 0
+      },
+      {
+        "assembly": "Unity.Rendering.LightTransport.Editor",
+        "sourceCount": 2,
+        "ownerSources": [],
+        "nativeWarningOverridesOmitted": [],
+        "diagnostics": 0
+      },
+      {
+        "assembly": "Unity.RenderPipelines.Core.ShaderLibrary",
+        "sourceCount": 1,
+        "ownerSources": [],
+        "nativeWarningOverridesOmitted": [],
+        "diagnostics": 0
+      },
+      {
+        "assembly": "Unity.RenderPipelines.ShaderGraph.ShaderGraphLibrary",
+        "sourceCount": 1,
+        "ownerSources": [],
+        "nativeWarningOverridesOmitted": [],
+        "diagnostics": 0
+      },
+      {
+        "assembly": "Unity.RenderPipelines.Universal.Shaders",
+        "sourceCount": 1,
+        "ownerSources": [],
+        "nativeWarningOverridesOmitted": [],
+        "diagnostics": 0
+      },
+      {
+        "assembly": "Unity.Searcher.Editor",
+        "sourceCount": 10,
+        "ownerSources": [],
+        "nativeWarningOverridesOmitted": [
+          "-warn:0"
+        ],
+        "diagnostics": 0
+      },
+      {
+        "assembly": "Unity.ShaderGraph.Utilities",
+        "sourceCount": 4,
+        "ownerSources": [],
+        "nativeWarningOverridesOmitted": [],
+        "diagnostics": 0
+      },
+      {
+        "assembly": "com.rlabrecque.steamworks.net.editor",
+        "sourceCount": 5,
+        "ownerSources": [],
+        "nativeWarningOverridesOmitted": [],
+        "diagnostics": 0
+      },
+      {
+        "assembly": "Unity.Collections",
+        "sourceCount": 70,
+        "ownerSources": [],
+        "nativeWarningOverridesOmitted": [
+          "-ruleset:\"F:/Projects/GFMPF63/Library/ImmutablePackage.ruleset\""
+        ],
+        "diagnostics": 0
+      },
+      {
+        "assembly": "Unity.InputSystem.DocCodeSamples",
+        "sourceCount": 3,
+        "ownerSources": [],
+        "nativeWarningOverridesOmitted": [],
+        "diagnostics": 0
+      },
+      {
+        "assembly": "Unity.InputSystem.ForUI",
+        "sourceCount": 2,
+        "ownerSources": [],
+        "nativeWarningOverridesOmitted": [],
+        "diagnostics": 0
+      },
+      {
+        "assembly": "Unity.InputSystem.TestFramework",
+        "sourceCount": 7,
+        "ownerSources": [],
+        "nativeWarningOverridesOmitted": [],
+        "diagnostics": 0
+      },
+      {
+        "assembly": "Unity.PerformanceTesting.Editor",
+        "sourceCount": 14,
+        "ownerSources": [],
+        "nativeWarningOverridesOmitted": [
+          "-warn:0"
+        ],
+        "diagnostics": 0
+      },
+      {
+        "assembly": "Unity.TextMeshPro",
+        "sourceCount": 59,
+        "ownerSources": [],
+        "nativeWarningOverridesOmitted": [],
+        "diagnostics": 0
+      },
+      {
+        "assembly": "GameKit.Dependencies",
+        "sourceCount": 67,
+        "ownerSources": [],
+        "nativeWarningOverridesOmitted": [],
+        "diagnostics": 0
+      },
+      {
+        "assembly": "QFSW.QC",
+        "sourceCount": 114,
+        "ownerSources": [],
+        "nativeWarningOverridesOmitted": [],
+        "diagnostics": 0
+      },
+      {
+        "assembly": "Unity.Collections.CodeGen",
+        "sourceCount": 4,
+        "ownerSources": [],
+        "nativeWarningOverridesOmitted": [
+          "-ruleset:\"F:/Projects/GFMPF63/Library/ImmutablePackage.ruleset\""
+        ],
+        "diagnostics": 0
+      },
+      {
+        "assembly": "Unity.Collections.Editor",
+        "sourceCount": 2,
+        "ownerSources": [],
+        "nativeWarningOverridesOmitted": [
+          "-ruleset:\"F:/Projects/GFMPF63/Library/ImmutablePackage.ruleset\""
+        ],
+        "diagnostics": 0
+      },
+      {
+        "assembly": "Unity.Collections.Tests.CoreCLR.InternalJobNestedPrivate",
+        "sourceCount": 1,
+        "ownerSources": [],
+        "nativeWarningOverridesOmitted": [
+          "-ruleset:\"F:/Projects/GFMPF63/Library/ImmutablePackage.ruleset\""
+        ],
+        "diagnostics": 0
+      },
+      {
+        "assembly": "Unity.Collections.Tests.CoreCLR.PrivateJobNested",
+        "sourceCount": 1,
+        "ownerSources": [],
+        "nativeWarningOverridesOmitted": [
+          "-ruleset:\"F:/Projects/GFMPF63/Library/ImmutablePackage.ruleset\""
+        ],
+        "diagnostics": 0
+      },
+      {
+        "assembly": "Unity.Collections.Tests.CoreCLR.ProtectedJobNested",
+        "sourceCount": 1,
+        "ownerSources": [],
+        "nativeWarningOverridesOmitted": [
+          "-ruleset:\"F:/Projects/GFMPF63/Library/ImmutablePackage.ruleset\""
+        ],
+        "diagnostics": 0
+      },
+      {
+        "assembly": "Unity.Collections.Tests.CoreCLR.PublicJobPrivateGeneric",
+        "sourceCount": 1,
+        "ownerSources": [],
+        "nativeWarningOverridesOmitted": [
+          "-ruleset:\"F:/Projects/GFMPF63/Library/ImmutablePackage.ruleset\""
+        ],
+        "diagnostics": 0
+      },
+      {
+        "assembly": "Unity.InputSystem.ForUI.Editor",
+        "sourceCount": 2,
+        "ownerSources": [],
+        "nativeWarningOverridesOmitted": [],
+        "diagnostics": 0
+      },
+      {
+        "assembly": "Unity.RenderPipelines.Core.Runtime",
+        "sourceCount": 252,
+        "ownerSources": [],
+        "nativeWarningOverridesOmitted": [],
+        "diagnostics": 0
+      },
+      {
+        "assembly": "UnityEditor.UI.Analytics",
+        "sourceCount": 3,
+        "ownerSources": [],
+        "nativeWarningOverridesOmitted": [],
+        "diagnostics": 0
+      },
+      {
+        "assembly": "FishNet.Runtime",
+        "sourceCount": 366,
+        "ownerSources": [],
+        "nativeWarningOverridesOmitted": [],
+        "diagnostics": 0
+      },
+      {
+        "assembly": "Geurts.GameForge.God",
+        "sourceCount": 27,
+        "ownerSources": [],
+        "nativeWarningOverridesOmitted": [
+          "-warn:0"
+        ],
+        "diagnostics": 0
+      },
+      {
+        "assembly": "QFSW.QC.Demo",
+        "sourceCount": 4,
+        "ownerSources": [],
+        "nativeWarningOverridesOmitted": [],
+        "diagnostics": 0
+      },
+      {
+        "assembly": "QFSW.QC.Editor",
+        "sourceCount": 8,
+        "ownerSources": [],
+        "nativeWarningOverridesOmitted": [],
+        "diagnostics": 0
+      },
+      {
+        "assembly": "QFSW.QC.Extras",
+        "sourceCount": 19,
+        "ownerSources": [],
+        "nativeWarningOverridesOmitted": [],
+        "diagnostics": 0
+      },
+      {
+        "assembly": "QFSW.QC.Grammar",
+        "sourceCount": 15,
+        "ownerSources": [],
+        "nativeWarningOverridesOmitted": [],
+        "diagnostics": 0
+      },
+      {
+        "assembly": "QFSW.QC.Parsers",
+        "sourceCount": 19,
+        "ownerSources": [],
+        "nativeWarningOverridesOmitted": [],
+        "diagnostics": 0
+      },
+      {
+        "assembly": "QFSW.QC.ScanRules",
+        "sourceCount": 2,
+        "ownerSources": [],
+        "nativeWarningOverridesOmitted": [],
+        "diagnostics": 0
+      },
+      {
+        "assembly": "QFSW.QC.Serializers",
+        "sourceCount": 13,
+        "ownerSources": [],
+        "nativeWarningOverridesOmitted": [],
+        "diagnostics": 0
+      },
+      {
+        "assembly": "QFSW.QC.Suggestors",
+        "sourceCount": 11,
+        "ownerSources": [],
+        "nativeWarningOverridesOmitted": [],
+        "diagnostics": 0
+      },
+      {
+        "assembly": "QFSW.QC.UI",
+        "sourceCount": 5,
+        "ownerSources": [],
+        "nativeWarningOverridesOmitted": [],
+        "diagnostics": 0
+      },
+      {
+        "assembly": "Unity.RenderPipeline.Universal.ShaderLibrary",
+        "sourceCount": 3,
+        "ownerSources": [],
+        "nativeWarningOverridesOmitted": [],
+        "diagnostics": 0
+      },
+      {
+        "assembly": "Unity.RenderPipelines.Core.Runtime.Shared",
+        "sourceCount": 5,
+        "ownerSources": [],
+        "nativeWarningOverridesOmitted": [],
+        "diagnostics": 0
+      },
+      {
+        "assembly": "Unity.RenderPipelines.GPUDriven.Runtime",
+        "sourceCount": 59,
+        "ownerSources": [],
+        "nativeWarningOverridesOmitted": [],
+        "diagnostics": 0
+      },
+      {
+        "assembly": "Unity.RenderPipelines.Universal.Config.Runtime",
+        "sourceCount": 1,
+        "ownerSources": [],
+        "nativeWarningOverridesOmitted": [
+          "-ruleset:\"F:/Projects/GFMPF63/Library/ImmutablePackage.ruleset\""
+        ],
+        "diagnostics": 0
+      },
+      {
+        "assembly": "Unity.TextMeshPro.Editor",
+        "sourceCount": 55,
+        "ownerSources": [],
+        "nativeWarningOverridesOmitted": [],
+        "diagnostics": 0
+      },
+      {
+        "assembly": "Unity.UnifiedRayTracing.Runtime",
+        "sourceCount": 34,
+        "ownerSources": [],
+        "nativeWarningOverridesOmitted": [],
+        "diagnostics": 0
+      },
+      {
+        "assembly": "FishNet.Demos",
+        "sourceCount": 36,
+        "ownerSources": [],
+        "nativeWarningOverridesOmitted": [],
+        "diagnostics": 0
+      },
+      {
+        "assembly": "FishySteamworks",
+        "sourceCount": 7,
+        "ownerSources": [
+          "Runtime/ThirdParty/FishySteamworks/Core/BidirectionalDictionary.cs",
+          "Runtime/ThirdParty/FishySteamworks/Core/ClientHostSocket.cs",
+          "Runtime/ThirdParty/FishySteamworks/Core/ClientSocket.cs",
+          "Runtime/ThirdParty/FishySteamworks/Core/CommonSocket.cs",
+          "Runtime/ThirdParty/FishySteamworks/Core/LocalPacket.cs",
+          "Runtime/ThirdParty/FishySteamworks/Core/ServerSocket.cs",
+          "Runtime/ThirdParty/FishySteamworks/FishySteamworks.cs"
+        ],
+        "nativeWarningOverridesOmitted": [
+          "-warn:0"
+        ],
+        "diagnostics": 0
+      },
+      {
+        "assembly": "Geurts.GameForge.God.Editor",
+        "sourceCount": 76,
+        "ownerSources": [],
+        "nativeWarningOverridesOmitted": [
+          "-warn:0"
+        ],
+        "diagnostics": 0
+      },
+      {
+        "assembly": "Geurts.GameForge.Multiplayer",
+        "sourceCount": 10,
+        "ownerSources": [
+          "Runtime/Cooperative/LatencyWindow.cs",
+          "Runtime/Cooperative/MultiplayerBudget.cs",
+          "Runtime/Cooperative/MultiplayerConfiguration.cs",
+          "Runtime/Cooperative/MultiplayerPreparationService.cs",
+          "Runtime/MultiplayerBrick.cs",
+          "Runtime/MultiplayerContracts.cs",
+          "Runtime/MultiplayerProtocol.cs",
+          "Runtime/MultiplayerProtocolContract.cs",
+          "Runtime/MultiplayerProtocolDefinition.cs",
+          "Runtime/MultiplayerSettings.cs"
+        ],
+        "nativeWarningOverridesOmitted": [
+          "-warn:0"
+        ],
+        "diagnostics": 0
+      },
+      {
+        "assembly": "SynapseSocket",
+        "sourceCount": 101,
+        "ownerSources": [],
+        "nativeWarningOverridesOmitted": [],
+        "diagnostics": 0
+      },
+      {
+        "assembly": "Unity.FishNet.Codegen",
+        "sourceCount": 52,
+        "ownerSources": [],
+        "nativeWarningOverridesOmitted": [],
+        "diagnostics": 0
+      },
+      {
+        "assembly": "Unity.PathTracing.Runtime",
+        "sourceCount": 37,
+        "ownerSources": [],
+        "nativeWarningOverridesOmitted": [],
+        "diagnostics": 0
+      },
+      {
+        "assembly": "Geurts.GameForge.Multiplayer.FishNet",
+        "sourceCount": 12,
+        "ownerSources": [
+          "Runtime/FishNet/Cooperative/CoopPredictedPawn.cs",
+          "Runtime/FishNet/Cooperative/MultiplayerNetworkDriver.cs",
+          "Runtime/FishNet/Cooperative/MultiplayerNetworkProfile.cs",
+          "Runtime/FishNet/Cooperative/MultiplayerSessionControls.cs",
+          "Runtime/FishNet/Cooperative/MultiplayerSessionPanel.cs",
+          "Runtime/FishNet/Cooperative/MultiplayerSessionService.cs",
+          "Runtime/FishNet/MultiplayerConnection.cs",
+          "Runtime/FishNet/MultiplayerNetworkConfiguration.cs",
+          "Runtime/FishNet/MultiplayerSessionController.cs",
+          "Runtime/FishNet/MultiplayerSessionRuntime.cs",
+          "Runtime/FishNet/MultiplayerSteamLobbies.cs",
+          "Runtime/FishNet/MultiplayerSteamSession.cs"
+        ],
+        "nativeWarningOverridesOmitted": [
+          "-warn:0"
+        ],
+        "diagnostics": 0
+      },
+      {
+        "assembly": "Geurts.GameForge.Multiplayer.Recipe",
+        "sourceCount": 1,
+        "ownerSources": [
+          "Tools~/Examples/MultiplayerGameRecipe.cs"
+        ],
+        "nativeWarningOverridesOmitted": [],
+        "diagnostics": 0
+      },
+      {
+        "assembly": "Unity.PathTracing.Editor",
+        "sourceCount": 10,
+        "ownerSources": [],
+        "nativeWarningOverridesOmitted": [],
+        "diagnostics": 0
+      },
+      {
+        "assembly": "Unity.SurfaceCache.Runtime",
+        "sourceCount": 4,
+        "ownerSources": [],
+        "nativeWarningOverridesOmitted": [],
+        "diagnostics": 0
+      },
+      {
+        "assembly": "Geurts.GameForge.Multiplayer.Editor",
+        "sourceCount": 8,
+        "ownerSources": [
+          "Editor/Cooperative/MultiplayerInspectors.cs",
+          "Editor/Cooperative/MultiplayerNetworkSetup.cs",
+          "Editor/MultiplayerAuthoringEditors.cs",
+          "Editor/MultiplayerEditorLifetime.cs",
+          "Editor/MultiplayerPreparation.cs",
+          "Editor/MultiplayerSceneSetup.cs",
+          "Editor/MultiplayerTemplateBuilder.cs",
+          "Editor/MultiplayerWindow.cs"
+        ],
+        "nativeWarningOverridesOmitted": [
+          "-warn:0"
+        ],
+        "diagnostics": 0
+      },
+      {
+        "assembly": "Geurts.GameForge.Multiplayer.Editor.Tests",
+        "sourceCount": 3,
+        "ownerSources": [
+          "Tests/Editor/Cooperative/CoopAdmissionTests.cs",
+          "Tests/Editor/Cooperative/MultiplayerFoundationTests.cs",
+          "Tests/Editor/MultiplayerProtocolContractTests.cs"
+        ],
+        "nativeWarningOverridesOmitted": [
+          "-warn:0"
+        ],
+        "diagnostics": 0
+      },
+      {
+        "assembly": "Geurts.GameForge.Multiplayer.PlayMode.Tests",
+        "sourceCount": 1,
+        "ownerSources": [
+          "Tests/PlayMode/MultiplayerSessionControllerTests.cs"
+        ],
+        "nativeWarningOverridesOmitted": [
+          "-warn:0"
+        ],
+        "diagnostics": 0
+      },
+      {
+        "assembly": "Unity.RenderPipelines.Core.Editor",
+        "sourceCount": 188,
+        "ownerSources": [],
+        "nativeWarningOverridesOmitted": [],
+        "diagnostics": 0
+      },
+      {
+        "assembly": "Unity.RenderPipelines.Universal.Runtime",
+        "sourceCount": 217,
+        "ownerSources": [],
+        "nativeWarningOverridesOmitted": [],
+        "diagnostics": 0
+      },
+      {
+        "assembly": "Unity.RenderPipelines.Core.Editor.Shared",
+        "sourceCount": 21,
+        "ownerSources": [],
+        "nativeWarningOverridesOmitted": [],
+        "diagnostics": 0
+      },
+      {
+        "assembly": "Unity.RenderPipelines.Universal.2D.Runtime",
+        "sourceCount": 73,
+        "ownerSources": [],
+        "nativeWarningOverridesOmitted": [],
+        "diagnostics": 0
+      },
+      {
+        "assembly": "Unity.ShaderGraph.Editor",
+        "sourceCount": 733,
+        "ownerSources": [],
+        "nativeWarningOverridesOmitted": [],
+        "diagnostics": 0
+      },
+      {
+        "assembly": "Unity.RenderPipelines.Universal.2D.Editor.Overrides",
+        "sourceCount": 5,
+        "ownerSources": [],
+        "nativeWarningOverridesOmitted": [],
+        "diagnostics": 0
+      },
+      {
+        "assembly": "Unity.RenderPipelines.Universal.Editor",
+        "sourceCount": 251,
+        "ownerSources": [],
+        "nativeWarningOverridesOmitted": [],
+        "diagnostics": 0
+      },
+      {
+        "assembly": "Assembly-CSharp",
+        "sourceCount": 1,
+        "ownerSources": [
+          "Tools~/Validation/MultiplayerRenderProbe.cs"
+        ],
+        "nativeWarningOverridesOmitted": [],
+        "diagnostics": 0
+      },
+      {
+        "assembly": "Assembly-CSharp-Editor",
+        "sourceCount": 2,
+        "ownerSources": [],
+        "nativeWarningOverridesOmitted": [],
+        "diagnostics": 0
+      }
+    ]
+  },
+  "nonvisualValidation": {
+    "sourceChanges": "The old Editor capture tool is removed. The camera and render-pipeline configuration probe was compiled as a fixture asset.",
+    "compiledTools": [
+      "Tools~/Validation/MultiplayerRenderProbe.cs"
+    ],
+    "captureSourceScanMatches": 0
+  },
+  "limits": [
+    "Validation uses isolated fixtures and locally prepared Unity dependencies.",
+    "Historical performance measurements retain their exact source identities.",
+    "No visual, live consumer, device or production deployment acceptance is claimed."
+  ]
+}

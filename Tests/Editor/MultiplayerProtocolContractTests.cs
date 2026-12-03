@@ -35,6 +35,41 @@ namespace Geurts.GameForge.Multiplayer.Tests
             var message = new MultiplayerMessageContract(410, MULTIPLAYER_LANE.CONTROL, 1);
             Assert.Throws<ArgumentException>(() => new MultiplayerProtocolContract(new[] { message, message }));
         }
+
+        /// <summary>Keeps incomplete messages through their exact deadline and releases the correct lane budget afterward.</summary>
+        [Test]
+        public void IncompleteMessagesRetainTheirOriginalLaneDeadlines()
+        {
+            var reassembler = new MultiplayerReassembler();
+            var payload = new byte[MultiplayerPacketCodec.FragmentBytes + 1];
+            var control = Packet(MULTIPLAYER_LANE.CONTROL, 1, payload, 0);
+            var bulk = Packet(MULTIPLAYER_LANE.BULK, 2, payload, 0);
+            Assert.That(reassembler.Add(control, 20), Is.Null);
+            Assert.That(reassembler.Add(bulk, 20), Is.Null);
+
+            // A repeat of the first fragment at the deadline does not extend it.
+            Assert.That(reassembler.Add(control, 23), Is.Null);
+            Assert.That(reassembler.Add(bulk, 23), Is.Null);
+            Assert.That(reassembler.PendingCount, Is.EqualTo(2));
+            Assert.That(reassembler.PendingBytes, Is.EqualTo(2 * payload.Length));
+            reassembler.Add(Packet(MULTIPLAYER_LANE.CONTROL, 3, new byte[1], 0), 23.125);
+            Assert.That(reassembler.PendingCount, Is.EqualTo(1));
+            Assert.That(reassembler.PendingBytes, Is.EqualTo(payload.Length));
+            reassembler.Add(Packet(MULTIPLAYER_LANE.CONTROL, 4, new byte[1], 0), 32);
+            Assert.That(reassembler.PendingCount, Is.EqualTo(1));
+            reassembler.Add(Packet(MULTIPLAYER_LANE.CONTROL, 5, new byte[1], 0), 32.125);
+            Assert.That(reassembler.PendingCount, Is.Zero);
+            Assert.That(reassembler.PendingBytes, Is.Zero);
+        }
+
+        /// <summary>Constructs a normal decoded fragment with owned fixture storage.</summary>
+        private static MultiplayerPacket Packet(MULTIPLAYER_LANE lane, uint sequence, byte[] payload, int index)
+        {
+            const ulong session = 1;
+            var bytes = new byte[MultiplayerPacketCodec.HeaderBytes + MultiplayerPacketCodec.FragmentBytes];
+            int length = MultiplayerPacketCodec.Write(bytes, lane, 420, session, sequence, payload, index);
+            return MultiplayerPacketCodec.Read(new ArraySegment<byte>(bytes, 0, length), session);
+        }
     }
     /// <summary>Qualifies the actual Multiplayer native-owner adapter with injected SDK calls, never initializing Steam.</summary>
     public sealed class MultiplayerSteamOwnershipTests
