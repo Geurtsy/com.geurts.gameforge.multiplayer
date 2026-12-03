@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.6.6
+
+- Synchronize the Multiplayer dependency declaration with the release so God's install and update review can resolve the qualified transports.
+- Reject a mismatched declaration version during release validation.
+
 ## 0.6.5
 
 - Skip reassembly expiry scans until an incomplete message could expire. Preserve existing age limits, receive ordering, delivery channels and wire format.

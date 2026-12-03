@@ -34,6 +34,9 @@ function Resolve-Owned([string]$Relative) {
 $package = Read-Json 'package.json'
 $capability = Read-Json 'ForgeCapabilities.json'
 $documents = Read-Json 'ReleaseDocumentation.json'
+$transport = Read-Json 'MultiplayerDependencies.json'
+Require ($null -ne $transport -and $null -ne $transport.PSObject.Properties['packageVersion'] -and
+    $transport.packageVersion -ceq $package.version) 'The Multiplayer dependency declaration packageVersion must match package.json.'
 Require ($capability.schemaVersion -eq '1.0.0' -and $documents.schemaVersion -eq '1.0.0') 'Unsupported release metadata schema.'
 Require ($capability.packageId -eq $package.name -and $documents.packageId -eq $package.name) 'Release package identity mismatch.'
 Require ($capability.packageVersion -eq $package.version -and $documents.packageVersion -eq $package.version) 'Stale release capability/documentation version.'
@@ -150,7 +153,7 @@ if ($RequireUnityEvidence) {
         $testedPackage[0].gitUrl -ceq "$($package.repository.url)#$testedCommit") 'Unity did not resolve the exact candidate from the owning Git repository.'
     & git -C $RepositoryRoot merge-base --is-ancestor $testedCommit HEAD
     Require ($LASTEXITCODE -eq 0) 'The tested source must exist in the release Git history.'
-    & git -C $RepositoryRoot diff --quiet $testedCommit -- package.json Runtime Editor Tests Tools~/Examples Tools~/Validation Samples~
+    & git -C $RepositoryRoot diff --quiet $testedCommit -- package.json MultiplayerDependencies.json Runtime Editor Tests Tools~/Examples Tools~/Validation Samples~
     Require ($LASTEXITCODE -eq 0) 'Imported source, executable examples or validation tools differ from the tested Git candidate.'
     $compiler = $evidence.compilerQualification
     Require ($compiler.diagnosticPolicyVersion -ceq 'native-default-diagnostics-v1' -and
