@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.6.5
+
+- Skip reassembly expiry scans until an incomplete message could expire. Preserve existing age limits, receive ordering, delivery channels and wire format.
+
 ## 0.6.4
 
 - Retire the legacy Editor image capture tool and report active camera and pipeline configuration without capturing rendered pixels.

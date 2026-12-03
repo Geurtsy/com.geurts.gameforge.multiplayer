@@ -90,6 +90,8 @@ namespace Geurts.GameForge.Multiplayer
         private readonly Dictionary<uint, Pending> _pending = new Dictionary<uint, Pending>();
         private readonly List<uint> _expired = new List<uint>();
         private int _allocated;
+        private double _oldestBulkStart = double.PositiveInfinity;
+        private double _oldestOtherStart = double.PositiveInfinity;
         private readonly HashSet<uint> _completed = new HashSet<uint>();
         private readonly Queue<uint> _completionOrder = new Queue<uint>();
         private uint _highest;
@@ -107,9 +109,7 @@ namespace Geurts.GameForge.Multiplayer
             if (packet.Lane == MULTIPLAYER_LANE.REALTIME && _latestRealtime.TryGetValue(packet.Operation, out uint latest) && packet.Sequence <= latest) return null;
             if (_completed.Contains(packet.Sequence)) { LastFragmentAccepted = true; return null; }
             if (_hasHighest && packet.Sequence < _highest && _highest - packet.Sequence >= 256 && !_pending.ContainsKey(packet.Sequence)) return null;
-            _expired.Clear();
-            foreach (var pair in _pending) if (now - pair.Value.Started > (pair.Value.First.Lane == MULTIPLAYER_LANE.BULK ? 12 : 3)) _expired.Add(pair.Key);
-            foreach (uint sequence in _expired) Remove(sequence);
+            ExpirePending(now);
             if (packet.Count == 1)
             {
                 if (_pending.ContainsKey(packet.Sequence)) throw new InvalidDataException("Multiplayer fragment shape changed.");
@@ -132,6 +132,7 @@ namespace Geurts.GameForge.Multiplayer
                 }
                 pending = new Pending { First = packet, Bytes = new byte[packet.Length], Parts = new bool[packet.Count], Started = now };
                 _pending.Add(packet.Sequence, pending); _allocated += packet.Length;
+                TrackStart(pending);
             }
             if (pending.First.Session != packet.Session || pending.First.Operation != packet.Operation || pending.First.Lane != packet.Lane ||
                 pending.Bytes.Length != packet.Length || pending.Parts.Length != packet.Count) throw new InvalidDataException("Multiplayer fragment shape changed.");
@@ -150,6 +151,34 @@ namespace Geurts.GameForge.Multiplayer
             Remove(packet.Sequence);
             Complete(packet);
             return pending.Bytes;
+        }
+
+        /// <summary>Scans only when a tracked start time could be past its lane's original age limit.</summary>
+        private void ExpirePending(double now)
+        {
+            // Removed messages can only make these lower bounds older than the remaining messages.
+            if (_pending.Count == 0 || (now - _oldestBulkStart <= 12 && now - _oldestOtherStart <= 3)) return;
+
+            _oldestBulkStart = _oldestOtherStart = double.PositiveInfinity;
+            _expired.Clear();
+            foreach (var pair in _pending)
+            {
+                Pending pending = pair.Value;
+                if (now - pending.Started > (pending.First.Lane == MULTIPLAYER_LANE.BULK ? 12 : 3))
+                    _expired.Add(pair.Key);
+                else
+                    TrackStart(pending);
+            }
+            foreach (uint sequence in _expired) Remove(sequence);
+        }
+
+        /// <summary>Tracks the earliest possible expiry input for each timeout duration.</summary>
+        private void TrackStart(Pending pending)
+        {
+            if (pending.First.Lane == MULTIPLAYER_LANE.BULK)
+                _oldestBulkStart = Math.Min(_oldestBulkStart, pending.Started);
+            else
+                _oldestOtherStart = Math.Min(_oldestOtherStart, pending.Started);
         }
 
         /// <summary>Retains a bounded completion window so duplicate traffic never dispatches twice.</summary>
@@ -175,6 +204,12 @@ namespace Geurts.GameForge.Multiplayer
         { if (_pending.TryGetValue(sequence, out Pending pending)) { _allocated -= pending.Bytes.Length; _pending.Remove(sequence); } }
 
         /// <summary>Discards all pending state at session teardown.</summary>
-        public void Clear() { _pending.Clear(); _allocated = 0; _completed.Clear(); _completionOrder.Clear(); _latestRealtime.Clear(); _hasHighest = false; _highest = 0; LastFragmentAccepted = false; }
+        public void Clear()
+        {
+            _pending.Clear();
+            _oldestBulkStart = _oldestOtherStart = double.PositiveInfinity;
+            _allocated = 0; _completed.Clear(); _completionOrder.Clear(); _latestRealtime.Clear();
+            _hasHighest = false; _highest = 0; LastFragmentAccepted = false;
+        }
     }
 }

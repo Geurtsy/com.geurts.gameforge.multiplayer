@@ -17,7 +17,7 @@ The Multiplayer Editor window updates shared conflict and owner state on its att
 ```json
 {
   "packageId": "com.geurts.gameforge.multiplayer",
-  "packageVersion": "0.6.4",
+  "packageVersion": "0.6.5",
   "dependencies": {
     "com.geurts.gameforge.god": "0.47.0",
     "com.firstgeargames.fishnet": "4.7.2",
