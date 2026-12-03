@@ -53,8 +53,8 @@ namespace Geurts.GameForge.Multiplayer.Cooperative
             get
             {
                 if (!IsConnected) return -1;
-                LatencySnapshot latency = _latency.Read();
-                return latency.HasSamples ? (int)latency.AverageMilliseconds : -1;
+                double average = _latency.ReadAverageMilliseconds();
+                return double.IsNaN(average) ? -1 : (int)average;
             }
         }
         public int AdmittedPlayers { get { int count = 0; foreach (Admission value in _admissions.Values) if (value.Spawned) count++; return count; } }
