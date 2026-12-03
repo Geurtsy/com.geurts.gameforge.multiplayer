@@ -6,6 +6,8 @@ Release validation runs `Tools~/Validate-Release.ps1 -CommandmentsSource <valida
 
 Unity 6000.6.10f1 resolves the exact Multiplayer candidate from Git. The focused Editor checks exercise the RTT window, co-op settings, protocol contracts and shared native-owner callbacks with injected SDK calls. The Play Mode recipe exercises no-code Host and Join, host loss and restart, invalid configuration and CONTROL delivery during lossy BULK traffic on local Tugboat. The compiler replay restores default diagnostics and treats warnings as errors for the resolved fixture graph.
 
+The [0.6.5 reassembly measurement](AIUsabilityValidation.json) records matched receive-path timings with zero and eight incomplete messages. Expiry tests preserve the original deadline when a fragment is repeated, and the Tugboat recipe verifies CONTROL delivery during lossy BULK transfer.
+
 The [Editor admission observation](Validation/EditorAdmission063.json) records the current timed refresh, owner-stop and rebuild checks, fresh save refusal after guidance drift and the warmed allocation comparison.
 
 The historical [calibrated RTT report](Validation/RttQualification062.json) compares warmed fresh-sample reads in 0.6.1 and 0.6.2 at 256 and 4096 retained samples. For allocation counts it uses Unity's GC.Alloc marker, with a positive control before the measured reads. Across 128 repeated reads, 0.6.0 recorded 256 events and 0.6.1 and 0.6.2 each recorded zero. The managed bytes counter in the [0.6.1 report](AIUsabilityValidation.0.6.1.json) missed the baseline allocations. The calibrated counts describe the recorded Windows Editor workload.
