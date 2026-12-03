@@ -1,13 +1,13 @@
 {
   "schemaVersion": "1.0.0",
   "packageId": "com.geurts.gameforge.multiplayer",
-  "packageVersion": "0.6.6",
+  "packageVersion": "0.7.0",
   "publicationReady": true,
-  "recordedUtc": "2026-12-03T19:28:56.223089+00:00",
-  "documentationAuthorityCommit": "635cdb47dca7fa89b4c268e5f18a6e0de69d5d6c",
-  "fixtureCommandmentsVersion": "0.81.143",
+  "recordedUtc": "2026-12-03T22:48:36.700594+00:00",
+  "documentationAuthorityCommit": "8d6635d999d91525278911ead13d41e50e74a385",
+  "fixtureCommandmentsVersion": "0.81.156",
   "unityVersion": "6000.6.10f1",
-  "testedSourceCommit": "03009ebdb4ca4eaa845e04a53da90a8c76edad0d",
+  "testedSourceCommit": "021698853f5bcb844c1e82f9566893c4b5f8ebb5",
   "testedPackageSources": [
     {
       "packageId": "com.geurts.gameforge.compatibility",
@@ -18,17 +18,17 @@
     },
     {
       "packageId": "com.geurts.gameforge.god",
-      "version": "0.50.2",
+      "version": "0.50.4",
       "source": "git",
-      "commit": "b8cc552833eb930524597c73eaef25c050c409e8",
-      "gitUrl": "https://github.com/Geurtsy/com.geurts.gameforge.god.git#b8cc552833eb930524597c73eaef25c050c409e8"
+      "commit": "5c43ee19291ebd958ed52d3a3ea87e9508bb7f20",
+      "gitUrl": "https://github.com/Geurtsy/com.geurts.gameforge.god.git#5c43ee19291ebd958ed52d3a3ea87e9508bb7f20"
     },
     {
       "packageId": "com.geurts.gameforge.multiplayer",
-      "version": "0.6.6",
+      "version": "0.7.0",
       "source": "git",
-      "commit": "03009ebdb4ca4eaa845e04a53da90a8c76edad0d",
-      "gitUrl": "https://github.com/Geurtsy/com.geurts.gameforge.multiplayer.git#03009ebdb4ca4eaa845e04a53da90a8c76edad0d"
+      "commit": "021698853f5bcb844c1e82f9566893c4b5f8ebb5",
+      "gitUrl": "https://github.com/Geurtsy/com.geurts.gameforge.multiplayer.git#021698853f5bcb844c1e82f9566893c4b5f8ebb5"
     }
   ],
   "localDependencyProfile": {
@@ -65,11 +65,17 @@
       "source": "local prepared fixture input"
     }
   },
-  "passed": 5,
+  "passed": 11,
   "failed": 0,
   "skipped": 0,
   "passedTests": [
-    "Geurts.GameForge.Validation.MultiplayerDeclarationProbe.ReleasedManifestMatchesGodInstallReview",
+    "Geurts.GameForge.Multiplayer.Cooperative.Tests.MultiplayerFoundationTests.AverageOnlyReadsTrackSnapshotsThroughRingWrapAndClear",
+    "Geurts.GameForge.Multiplayer.Cooperative.Tests.MultiplayerFoundationTests.InvalidSamplesDoNotPolluteTheWindow",
+    "Geurts.GameForge.Multiplayer.Cooperative.Tests.MultiplayerFoundationTests.NoTelemetryIsUnknown",
+    "Geurts.GameForge.Multiplayer.Cooperative.Tests.MultiplayerFoundationTests.PercentilesUseOnlyRetainedChronologicalSamples",
+    "Geurts.GameForge.Multiplayer.Cooperative.Tests.MultiplayerFoundationTests.ReadRefreshesAfterOverwriteAndClear",
+    "Geurts.GameForge.Multiplayer.Cooperative.Tests.MultiplayerFoundationTests.RecordingUsesBoundedStorageWithoutAllocating",
+    "Geurts.GameForge.Validation.AverageRoundTripTimeProbe.MeasuresAverageReadAfterEachObservation",
     "Geurts.GameForge.Multiplayer.Tests.MultiplayerSessionControllerTests.GenericProtocolPreservesControlDuringLossyBulk",
     "Geurts.GameForge.Multiplayer.Tests.MultiplayerSessionControllerTests.InvalidConfigurationNeverClaimsOrStartsNetworking",
     "Geurts.GameForge.Multiplayer.Tests.MultiplayerSessionControllerTests.NoCodeHostJoinsDisablesAndRestartsThroughGod",
@@ -95,7 +101,7 @@
     "profile": "Windows batch-mode Editor test fixture",
     "scope": "Complete resolved native Unity Roslyn response closure for the isolated fixture. Replaced response outputs and references with replayed assemblies, retained native flags/analyzers, and treated all compiler warnings as errors with default diagnostics.",
     "diagnosticPolicyVersion": "native-default-diagnostics-v1",
-    "testedSourceCommit": "03009ebdb4ca4eaa845e04a53da90a8c76edad0d",
+    "testedSourceCommit": "021698853f5bcb844c1e82f9566893c4b5f8ebb5",
     "diagnostics": 0,
     "inputsUnchanged": true,
     "verifiedInputCount": 4962,
@@ -171,7 +177,7 @@
         "sourceCount": 1,
         "ownerSources": [],
         "nativeWarningOverridesOmitted": [
-          "-ruleset:\"F:/Projects/GFMPF66/Library/ImmutablePackage.ruleset\""
+          "-ruleset:\"F:/Projects/GFMPF70/Library/ImmutablePackage.ruleset\""
         ],
         "diagnostics": 0
       },
@@ -180,7 +186,7 @@
         "sourceCount": 17,
         "ownerSources": [],
         "nativeWarningOverridesOmitted": [
-          "-ruleset:\"F:/Projects/GFMPF66/Library/ImmutablePackage.ruleset\""
+          "-ruleset:\"F:/Projects/GFMPF70/Library/ImmutablePackage.ruleset\""
         ],
         "diagnostics": 0
       },
@@ -240,7 +246,7 @@
         "sourceCount": 8,
         "ownerSources": [],
         "nativeWarningOverridesOmitted": [
-          "-ruleset:\"F:/Projects/GFMPF66/Library/ImmutablePackage.ruleset\""
+          "-ruleset:\"F:/Projects/GFMPF70/Library/ImmutablePackage.ruleset\""
         ],
         "diagnostics": 0
       },
@@ -300,7 +306,7 @@
         "sourceCount": 70,
         "ownerSources": [],
         "nativeWarningOverridesOmitted": [
-          "-ruleset:\"F:/Projects/GFMPF66/Library/ImmutablePackage.ruleset\""
+          "-ruleset:\"F:/Projects/GFMPF70/Library/ImmutablePackage.ruleset\""
         ],
         "diagnostics": 0
       },
@@ -360,7 +366,7 @@
         "sourceCount": 4,
         "ownerSources": [],
         "nativeWarningOverridesOmitted": [
-          "-ruleset:\"F:/Projects/GFMPF66/Library/ImmutablePackage.ruleset\""
+          "-ruleset:\"F:/Projects/GFMPF70/Library/ImmutablePackage.ruleset\""
         ],
         "diagnostics": 0
       },
@@ -369,7 +375,7 @@
         "sourceCount": 2,
         "ownerSources": [],
         "nativeWarningOverridesOmitted": [
-          "-ruleset:\"F:/Projects/GFMPF66/Library/ImmutablePackage.ruleset\""
+          "-ruleset:\"F:/Projects/GFMPF70/Library/ImmutablePackage.ruleset\""
         ],
         "diagnostics": 0
       },
@@ -378,7 +384,7 @@
         "sourceCount": 1,
         "ownerSources": [],
         "nativeWarningOverridesOmitted": [
-          "-ruleset:\"F:/Projects/GFMPF66/Library/ImmutablePackage.ruleset\""
+          "-ruleset:\"F:/Projects/GFMPF70/Library/ImmutablePackage.ruleset\""
         ],
         "diagnostics": 0
       },
@@ -387,7 +393,7 @@
         "sourceCount": 1,
         "ownerSources": [],
         "nativeWarningOverridesOmitted": [
-          "-ruleset:\"F:/Projects/GFMPF66/Library/ImmutablePackage.ruleset\""
+          "-ruleset:\"F:/Projects/GFMPF70/Library/ImmutablePackage.ruleset\""
         ],
         "diagnostics": 0
       },
@@ -396,7 +402,7 @@
         "sourceCount": 1,
         "ownerSources": [],
         "nativeWarningOverridesOmitted": [
-          "-ruleset:\"F:/Projects/GFMPF66/Library/ImmutablePackage.ruleset\""
+          "-ruleset:\"F:/Projects/GFMPF70/Library/ImmutablePackage.ruleset\""
         ],
         "diagnostics": 0
       },
@@ -405,7 +411,7 @@
         "sourceCount": 1,
         "ownerSources": [],
         "nativeWarningOverridesOmitted": [
-          "-ruleset:\"F:/Projects/GFMPF66/Library/ImmutablePackage.ruleset\""
+          "-ruleset:\"F:/Projects/GFMPF70/Library/ImmutablePackage.ruleset\""
         ],
         "diagnostics": 0
       },
@@ -535,7 +541,7 @@
         "sourceCount": 1,
         "ownerSources": [],
         "nativeWarningOverridesOmitted": [
-          "-ruleset:\"F:/Projects/GFMPF66/Library/ImmutablePackage.ruleset\""
+          "-ruleset:\"F:/Projects/GFMPF70/Library/ImmutablePackage.ruleset\""
         ],
         "diagnostics": 0
       },
@@ -629,7 +635,7 @@
       },
       {
         "assembly": "Geurts.GameForge.God.Editor.Tests",
-        "sourceCount": 53,
+        "sourceCount": 52,
         "ownerSources": [],
         "nativeWarningOverridesOmitted": [
           "-warn:0"
@@ -701,7 +707,7 @@
       },
       {
         "assembly": "Geurts.GameForge.Multiplayer.Editor.Tests",
-        "sourceCount": 3,
+        "sourceCount": 4,
         "ownerSources": [
           "Tests/Editor/Cooperative/CoopAdmissionTests.cs",
           "Tests/Editor/Cooperative/MultiplayerFoundationTests.cs",
@@ -790,33 +796,215 @@
       }
     ]
   },
+  "averageRoundTripTimeRead": {
+    "baselineCommit": "96ab964a78b19def60e5422e17d78a79d2100d58",
+    "probeSource": "Documentation~/Validation/AverageRoundTripTimeProbe.cs.txt",
+    "workloads": [
+      {
+        "capacity": 256,
+        "updatedReadsPerSample": 256,
+        "samplePairs": 7,
+        "baselineMedianMilliseconds": 19.4732,
+        "candidateMedianMilliseconds": 0.2157,
+        "baselineSamples": [
+          {
+            "sample": 0,
+            "elapsedTicks": 184574,
+            "frequency": 10000000,
+            "averageSumBits": 4673561732138926080
+          },
+          {
+            "sample": 1,
+            "elapsedTicks": 184060,
+            "frequency": 10000000,
+            "averageSumBits": 4673561732138926080
+          },
+          {
+            "sample": 2,
+            "elapsedTicks": 243462,
+            "frequency": 10000000,
+            "averageSumBits": 4673561732138926080
+          },
+          {
+            "sample": 3,
+            "elapsedTicks": 194732,
+            "frequency": 10000000,
+            "averageSumBits": 4673561732138926080
+          },
+          {
+            "sample": 4,
+            "elapsedTicks": 175897,
+            "frequency": 10000000,
+            "averageSumBits": 4673561732138926080
+          },
+          {
+            "sample": 5,
+            "elapsedTicks": 275448,
+            "frequency": 10000000,
+            "averageSumBits": 4673561732138926080
+          },
+          {
+            "sample": 6,
+            "elapsedTicks": 201736,
+            "frequency": 10000000,
+            "averageSumBits": 4673561732138926080
+          }
+        ],
+        "candidateSamples": [
+          {
+            "sample": 0,
+            "elapsedTicks": 2097,
+            "frequency": 10000000,
+            "averageSumBits": 4673561732138926080
+          },
+          {
+            "sample": 1,
+            "elapsedTicks": 2272,
+            "frequency": 10000000,
+            "averageSumBits": 4673561732138926080
+          },
+          {
+            "sample": 2,
+            "elapsedTicks": 2157,
+            "frequency": 10000000,
+            "averageSumBits": 4673561732138926080
+          },
+          {
+            "sample": 3,
+            "elapsedTicks": 2095,
+            "frequency": 10000000,
+            "averageSumBits": 4673561732138926080
+          },
+          {
+            "sample": 4,
+            "elapsedTicks": 2421,
+            "frequency": 10000000,
+            "averageSumBits": 4673561732138926080
+          },
+          {
+            "sample": 5,
+            "elapsedTicks": 3203,
+            "frequency": 10000000,
+            "averageSumBits": 4673561732138926080
+          },
+          {
+            "sample": 6,
+            "elapsedTicks": 2097,
+            "frequency": 10000000,
+            "averageSumBits": 4673561732138926080
+          }
+        ]
+      },
+      {
+        "capacity": 4096,
+        "updatedReadsPerSample": 256,
+        "samplePairs": 7,
+        "baselineMedianMilliseconds": 404.1815,
+        "candidateMedianMilliseconds": 3.3237,
+        "baselineSamples": [
+          {
+            "sample": 0,
+            "elapsedTicks": 4041815,
+            "frequency": 10000000,
+            "averageSumBits": 4673566043279458304
+          },
+          {
+            "sample": 1,
+            "elapsedTicks": 4744888,
+            "frequency": 10000000,
+            "averageSumBits": 4673566043279458304
+          },
+          {
+            "sample": 2,
+            "elapsedTicks": 4094822,
+            "frequency": 10000000,
+            "averageSumBits": 4673566043279458304
+          },
+          {
+            "sample": 3,
+            "elapsedTicks": 3986985,
+            "frequency": 10000000,
+            "averageSumBits": 4673566043279458304
+          },
+          {
+            "sample": 4,
+            "elapsedTicks": 3800253,
+            "frequency": 10000000,
+            "averageSumBits": 4673566043279458304
+          },
+          {
+            "sample": 5,
+            "elapsedTicks": 4049309,
+            "frequency": 10000000,
+            "averageSumBits": 4673566043279458304
+          },
+          {
+            "sample": 6,
+            "elapsedTicks": 3987025,
+            "frequency": 10000000,
+            "averageSumBits": 4673566043279458304
+          }
+        ],
+        "candidateSamples": [
+          {
+            "sample": 0,
+            "elapsedTicks": 32712,
+            "frequency": 10000000,
+            "averageSumBits": 4673566043279458304
+          },
+          {
+            "sample": 1,
+            "elapsedTicks": 33686,
+            "frequency": 10000000,
+            "averageSumBits": 4673566043279458304
+          },
+          {
+            "sample": 2,
+            "elapsedTicks": 34048,
+            "frequency": 10000000,
+            "averageSumBits": 4673566043279458304
+          },
+          {
+            "sample": 3,
+            "elapsedTicks": 32588,
+            "frequency": 10000000,
+            "averageSumBits": 4673566043279458304
+          },
+          {
+            "sample": 4,
+            "elapsedTicks": 33237,
+            "frequency": 10000000,
+            "averageSumBits": 4673566043279458304
+          },
+          {
+            "sample": 5,
+            "elapsedTicks": 36209,
+            "frequency": 10000000,
+            "averageSumBits": 4673566043279458304
+          },
+          {
+            "sample": 6,
+            "elapsedTicks": 32815,
+            "frequency": 10000000,
+            "averageSumBits": 4673566043279458304
+          }
+        ]
+      }
+    ],
+    "scope": "Matched Unity Editor fixtures run sequentially with the published and candidate Git sources. Each timed batch records one synthetic observation before each average read. The previous path computes a full snapshot and the candidate reads only the mean. All accumulated results were bit-equal between profiles. A focused regression compares individual means through wrap and clear and verifies the full percentiles."
+  },
   "localTugboat": {
-    "scope": "Single Windows Editor Play Mode host and remote-client transport using local sockets.",
+    "scope": "Generic local Client-Host Play Mode recipe with the prepared dependency profile.",
     "configuredLatencyMilliseconds": 25,
     "configuredPacketLoss": 0.2,
     "transferredPayloadBytes": 60000,
-    "hostProtocolBytesSent": 82705,
-    "bulkRetries": 22,
+    "hostProtocolBytesSent": 72361,
+    "bulkRetries": 11,
     "controlDeliveredBeforeBulk": true
   },
-  "dependencyDeclarationReview": {
-    "baselineCommit": "87cf70ae28ad7e397123cbb3a633a592c56719c3",
-    "baselineRelease": "0.6.5",
-    "baselineDeclaredVersion": "0.6.2",
-    "candidateCommit": "03009ebdb4ca4eaa845e04a53da90a8c76edad0d",
-    "selectedRelease": "0.6.6",
-    "declaredVersion": "0.6.6",
-    "probeSha256": "85c47226fdb8e0bf1f25eae50d5b380cc5c4e47c4b7132e3f5220d6ebd25e7b3",
-    "previousDeclarationRejectedBeforeSdkResolution": true,
-    "expectedExternalSdkJobs": 2,
-    "releaseGateRejectsVersionMismatch": true,
-    "qualifiedDependencyPinsUnchanged": true,
-    "scope": "The real God install resolver consumed the exact previous and candidate declaration bytes. The fixture supplied qualified upstream responses from memory and did not submit a package transaction."
-  },
-  "previousValidation": "Documentation~/AIUsabilityValidation.0.6.5.json",
+  "previousValidation": "Documentation~/AIUsabilityValidation.0.6.6.json",
   "limits": [
-    "Install review reuses recorded SDK identities. Live upstream resolution and project-side package adoption are separate.",
-    "Local Tugboat included a 60,000-byte bulk transfer, configured 25 ms artificial latency and 20% packet loss, and checked CONTROL ordering and retry completion.",
-    "Native Steam account/device, relay and distribution acceptance remain outside these results."
+    "The measured timings are elapsed time for average reads in an isolated Editor fixture.",
+    "The local Tugboat recipe exercised generic session admission, loss, ordering and reconnect. It did not measure live cooperative RTT, native Steam, Windows player backends or installed consumer performance."
   ]
 }

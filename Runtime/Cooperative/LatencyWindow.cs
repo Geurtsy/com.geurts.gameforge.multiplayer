@@ -13,6 +13,10 @@ namespace Geurts.GameForge.Multiplayer.Cooperative
         private int _count;
         private LatencySnapshot _snapshot;
         private bool _snapshotCurrent;
+        private double _averageMilliseconds;
+        private bool _averageCurrent;
+
+        private int OldestIndex => _next < _count ? _samples.Length + _next - _count : _next - _count;
 
         /// <summary>Allocates a bounded window and reusable percentile scratch space.</summary>
         /// <param name="capacity">Number of retained samples, from 2 to 4096.</param>
@@ -31,6 +35,27 @@ namespace Geurts.GameForge.Multiplayer.Cooperative
             _samples[_next] = milliseconds; _next = (_next + 1) % _samples.Length;
             if (_count < _samples.Length) _count++;
             _snapshotCurrent = false;
+            _averageCurrent = false;
+        }
+
+        /// <summary>Reads the mean RTT without calculating percentiles.</summary>
+        /// <returns>The mean of retained samples, or <see cref="double.NaN"/> when no observation is available.</returns>
+        public double ReadAverageMilliseconds()
+        {
+            if (_count == 0) return double.NaN;
+            if (_averageCurrent) return _averageMilliseconds;
+
+            double total = 0;
+            int position = OldestIndex;
+            for (int index = 0; index < _count; index++)
+            {
+                total += _samples[position];
+                if (++position == _samples.Length) position = 0;
+            }
+
+            _averageMilliseconds = total / _count;
+            _averageCurrent = true;
+            return _averageMilliseconds;
         }
 
         /// <summary>Returns current nearest-rank percentiles, reusing the last result until the sample window changes.</summary>
@@ -41,8 +66,7 @@ namespace Geurts.GameForge.Multiplayer.Cooperative
             if (_snapshotCurrent) return _snapshot;
 
             // Visit retained observations from oldest to newest and sort their copy for the RTT percentile.
-            int first = _next - _count;
-            if (first < 0) first += _samples.Length;
+            int first = OldestIndex;
             int position = first;
             double total = 0;
             for (int i = 0; i < _count; i++)
@@ -68,7 +92,9 @@ namespace Geurts.GameForge.Multiplayer.Cooperative
             int variations = _count - 1;
             if (variations > 0) Array.Sort(_scratch, 0, variations);
             double variation = variations == 0 ? double.NaN : _scratch[(int)Math.Ceiling(variations * .95d) - 1];
-            _snapshot = new LatencySnapshot(_count, total / _count, p95, variation);
+            _averageMilliseconds = total / _count;
+            _averageCurrent = true;
+            _snapshot = new LatencySnapshot(_count, _averageMilliseconds, p95, variation);
             _snapshotCurrent = true;
             return _snapshot;
         }
@@ -79,6 +105,7 @@ namespace Geurts.GameForge.Multiplayer.Cooperative
             _next = 0;
             _count = 0;
             _snapshotCurrent = false;
+            _averageCurrent = false;
         }
     }
 

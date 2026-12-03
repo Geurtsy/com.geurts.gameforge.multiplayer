@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.7.0
+
+- Add an average-only latency read and use it for cooperative Diagnostics ping. The full RTT snapshot still reports nearest-rank percentiles.
+- Run the exact-source Multiplayer release contract and shared Unity metadata gate in GitHub Actions.
+
 ## 0.6.6
 
 - Synchronize the Multiplayer dependency declaration with the release so God's install and update review can resolve the qualified transports.

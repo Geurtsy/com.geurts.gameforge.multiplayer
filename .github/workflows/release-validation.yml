@@ -1,0 +1,25 @@
+name: Release documentation and capabilities
+on: [push, pull_request]
+
+permissions:
+  contents: read
+
+jobs:
+  release-contract:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          path: multiplayer
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          repository: Geurtsy/GeurtsGameForge_Commandments
+          ref: 8d6635d999d91525278911ead13d41e50e74a385
+          path: commandments
+          persist-credentials: false
+      - name: Verify exact-source Unity evidence and metadata
+        shell: pwsh
+        run: |
+          & ./multiplayer/Tools~/Validate-Release.ps1 -CommandmentsSource (Join-Path $env:GITHUB_WORKSPACE 'commandments') -RequireUnityEvidence

@@ -28,11 +28,15 @@ God provides `MultiplayerPreparationService` from assembly `Geurts.GameForge.Mul
 
 Verify that Host includes its local pawn, Join receives authoritative state, owner input predicts locally, invalid profiles are rejected and Leave/God disable release the backend, manager and diagnostics provider. Current executed checks and remaining limits are recorded in [validation](Validation.md). Local results do not establish native Steam routing, account policy, relay or customer distribution acceptance.
 
+## Reading RTT
+
+Use `LatencyWindow.ReadAverageMilliseconds()` when a consumer needs only the mean of retained RTT samples. It returns NaN until a sample has arrived and reuses a computed mean until a new sample or a session reset. Cooperative Diagnostics ping uses this path. Use `LatencyWindow.Read()` for the full count, mean, p95 RTT and p95 consecutive variation.
+
 <!-- GEURTS-RELEASE-CONTEXT:BEGIN -->
 ```json
 {
   "packageId": "com.geurts.gameforge.multiplayer",
-  "packageVersion": "0.6.6",
+  "packageVersion": "0.7.0",
   "dependencies": {
     "com.geurts.gameforge.god": "0.47.0",
     "com.firstgeargames.fishnet": "4.7.2",

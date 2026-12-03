@@ -86,6 +86,31 @@ namespace Geurts.GameForge.Multiplayer.Cooperative.Tests
             Assert.That(restarted.HasVariation, Is.False);
         }
 
+        /// <summary>Verifies average-only reads agree with the full observation through updates and session reset.</summary>
+        [Test]
+        public void AverageOnlyReadsTrackSnapshotsThroughRingWrapAndClear()
+        {
+            var samples = new LatencyWindow(3);
+            Assert.That(double.IsNaN(samples.ReadAverageMilliseconds()), Is.True);
+            foreach (double reading in new[] { 9.8, 0.1, 19.4, 39.1, 10.3, 599999.9, 0d })
+            {
+                samples.Record(reading);
+                double average = samples.ReadAverageMilliseconds();
+                var snapshot = samples.Read();
+                Assert.That(average, Is.EqualTo(snapshot.AverageMilliseconds));
+                Assert.That(samples.ReadAverageMilliseconds(), Is.EqualTo(average));
+            }
+
+            var retained = samples.Read();
+            Assert.That(retained.Count, Is.EqualTo(3));
+            Assert.That(retained.P95Milliseconds, Is.EqualTo(599999.9));
+            Assert.That(retained.P95VariationMilliseconds, Is.EqualTo(599999.9));
+            samples.Clear();
+            Assert.That(double.IsNaN(samples.ReadAverageMilliseconds()), Is.True);
+            samples.Record(2.5);
+            Assert.That(samples.Read().AverageMilliseconds, Is.EqualTo(2.5));
+            Assert.That(samples.ReadAverageMilliseconds(), Is.EqualTo(2.5));
+        }
         /// <summary>Invalid samples leave valid observations intact.</summary>
         [Test]
         public void InvalidSamplesDoNotPolluteTheWindow()
