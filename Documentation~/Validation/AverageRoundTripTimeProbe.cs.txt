@@ -1,0 +1,68 @@
+// IMPORTANT: This script must comply with GeurtsGameForgeCommandments/GeurtsTechniques/GeurtsTechnicalTechnique.md and folder placement rules in GeurtsGameForgeCommandments/GeurtsTechniques/GeurtsFolderStructureTechnique.md.
+using System;
+using System.Diagnostics;
+using System.IO;
+using Geurts.GameForge.Multiplayer.Cooperative;
+using NUnit.Framework;
+using UnityEngine;
+
+namespace Geurts.GameForge.Validation
+{
+    /// <summary>Times fresh cooperative RTT reads on matched published and candidate packages.</summary>
+    public sealed class AverageRoundTripTimeProbe
+    {
+        private const int Iterations = 256;
+        private const int Samples = 7;
+
+        /// <summary>Measures one new sample followed by an average read and emits a parity value for each workload.</summary>
+        [Test]
+        public void MeasuresAverageReadAfterEachObservation()
+        {
+            string project = Path.GetDirectoryName(Application.dataPath);
+            string profile = File.ReadAllText(Path.Combine(project, "AverageRttValidation.marker")).Trim();
+            var method = typeof(LatencyWindow).GetMethod("ReadAverageMilliseconds", Type.EmptyTypes);
+            Func<LatencyWindow, double> read;
+            if (profile == "baseline")
+            {
+                Assert.That(method, Is.Null);
+                read = window => window.Read().AverageMilliseconds;
+            }
+            else
+            {
+                Assert.That(profile, Is.EqualTo("candidate"));
+                Assert.That(method, Is.Not.Null);
+                read = (Func<LatencyWindow, double>)Delegate.CreateDelegate(typeof(Func<LatencyWindow, double>), method);
+            }
+
+            foreach (int capacity in new[] { 256, 4096 })
+            {
+                for (int sample = -1; sample < Samples; sample++)
+                {
+                    var window = new LatencyWindow(capacity);
+                    for (int index = 0; index < capacity; index++)
+                        window.Record(SampleValue(index));
+
+                    long start = Stopwatch.GetTimestamp();
+                    double sum = 0;
+                    for (int index = 0; index < Iterations; index++)
+                    {
+                        window.Record(SampleValue(capacity + index));
+                        sum += read(window);
+                    }
+
+                    long elapsed = Stopwatch.GetTimestamp() - start;
+                    Assert.That(window.Read().Count, Is.EqualTo(capacity));
+                    Assert.That(sum, Is.GreaterThan(0));
+                    if (sample >= 0)
+                        TestContext.WriteLine(FormattableString.Invariant(
+                            $"forge-average-rtt,{capacity},{sample},{Iterations},{elapsed},{Stopwatch.Frequency},{BitConverter.DoubleToInt64Bits(sum)}"));
+                }
+            }
+        }
+
+        /// <summary>Produces a deterministic nonnegative RTT input for both profiles.</summary>
+        /// <param name="index">Position in the synthetic input sequence.</param>
+        /// <returns>An observation in milliseconds.</returns>
+        private static double SampleValue(int index) => (index * 997 % 223) + (index & 3) * .25;
+    }
+}
