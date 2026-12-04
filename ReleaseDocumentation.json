@@ -1,8 +1,8 @@
 {
   "schemaVersion": "1.0.0",
   "packageId": "com.geurts.gameforge.multiplayer",
-  "packageVersion": "0.7.0",
-  "previousVersion": "0.6.6",
+  "packageVersion": "0.7.1",
+  "previousVersion": "0.7.0",
   "currentDocuments": [
     "README.md",
     "Documentation~/AIUsability.md",
@@ -25,7 +25,8 @@
     "Documentation~/AIUsabilityValidation.0.6.3.json",
     "Documentation~/AIUsabilityValidation.0.6.4.json",
     "Documentation~/AIUsabilityValidation.0.6.5.json",
-    "Documentation~/AIUsabilityValidation.0.6.6.json"
+    "Documentation~/AIUsabilityValidation.0.6.6.json",
+    "Documentation~/AIUsabilityValidation.0.7.0.json"
   ],
   "examples": [
     {
