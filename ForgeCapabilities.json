@@ -107,7 +107,7 @@
   "operations": [],
   "validation": {
     "unityVersion": "6000.6.10f1",
-    "scope": "Git-resolved strict Editor compilation, exact dependency declaration and God install review, and the local Tugboat Play Mode integration recipe.",
+    "scope": "Git-resolved strict Unity Editor compilation, paired bulk scheduler checks and the real local Tugboat Play Mode recipe.",
     "unverified": [
       "Real native Steam/FishySteamworks account/AppID/device acceptance, overlay and customer distribution; local/injected tests do not establish them.",
       "Other scripting backends, platforms, editors or rendering features beyond the recorded source/native compilation and focused workflows."
