@@ -43,7 +43,7 @@ namespace Geurts.GameForge.Multiplayer.FishNet
         /// <summary>Owns one outgoing logical message while its fragments are scheduled.</summary>
         private sealed class Outgoing
         {
-            internal int Peer, Index;
+            internal int Peer, Index, RemainingFragments;
             internal ushort Operation;
             internal byte[] Payload;
             internal uint Sequence;
@@ -141,6 +141,7 @@ namespace Geurts.GameForge.Multiplayer.FishNet
                 outgoing.Payload = (byte[])payload.Clone();
                 int fragments = Math.Max(1, (payload.Length + MultiplayerPacketCodec.FragmentBytes - 1) / MultiplayerPacketCodec.FragmentBytes);
                 outgoing.Acknowledged = new bool[fragments]; outgoing.LastSent = new double[fragments];
+                outgoing.RemainingFragments = fragments;
                 outgoing.Deadline = UnityEngine.Time.realtimeSinceStartupAsDouble + 10;
                 _bulk.Enqueue(outgoing); _pendingBulk.Add((peer, outgoing.Sequence), outgoing); _bulkBytes += payload.Length;
             }
@@ -162,9 +163,7 @@ namespace Geurts.GameForge.Multiplayer.FishNet
             while (visits-- > 0 && budget > 0 && _bulk.Count > 0)
             {
                 Outgoing outgoing = _bulk.Dequeue();
-                bool complete = true;
-                foreach (bool acknowledged in outgoing.Acknowledged) if (!acknowledged) { complete = false; break; }
-                if (complete || outgoing.Session != Session)
+                if (outgoing.RemainingFragments == 0 || outgoing.Session != Session)
                 { _pendingBulk.Remove((outgoing.Peer, outgoing.Sequence)); _bulkBytes -= outgoing.Payload.Length; continue; }
                 if (now >= outgoing.Deadline)
                 {
@@ -245,7 +244,14 @@ namespace Geurts.GameForge.Multiplayer.FishNet
                     uint sequence = (uint)(bytes[offset] | bytes[offset + 1] << 8 | bytes[offset + 2] << 16 | bytes[offset + 3] << 24);
                     int index = bytes[offset + 4];
                     if (_pendingBulk.TryGetValue((peer, sequence), out Outgoing pending))
-                    { if (index >= pending.Acknowledged.Length) throw new InvalidDataException("Fragment acknowledgement index rejected."); pending.Acknowledged[index] = true; }
+                    {
+                        if (index >= pending.Acknowledged.Length) throw new InvalidDataException("Fragment acknowledgement index rejected.");
+                        if (!pending.Acknowledged[index])
+                        {
+                            pending.Acknowledged[index] = true;
+                            pending.RemainingFragments--;
+                        }
+                    }
                     return;
                 }
                 MultiplayerReassembler assembly = state.Assemblies[(int)packet.Lane];

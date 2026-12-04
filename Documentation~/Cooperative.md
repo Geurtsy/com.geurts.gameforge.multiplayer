@@ -36,7 +36,7 @@ Use `LatencyWindow.ReadAverageMilliseconds()` when a consumer needs only the mea
 ```json
 {
   "packageId": "com.geurts.gameforge.multiplayer",
-  "packageVersion": "0.7.0",
+  "packageVersion": "0.7.1",
   "dependencies": {
     "com.geurts.gameforge.god": "0.47.0",
     "com.firstgeargames.fishnet": "4.7.2",

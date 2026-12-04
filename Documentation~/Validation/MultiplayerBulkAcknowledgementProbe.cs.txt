@@ -1,0 +1,107 @@
+// IMPORTANT: This script must comply with GeurtsGameForgeCommandments/GeurtsTechniques/GeurtsTechnicalTechnique.md and folder placement rules in GeurtsGameForgeCommandments/GeurtsTechniques/GeurtsFolderStructureTechnique.md.
+using System;
+using System.Collections;
+using System.Diagnostics;
+using System.Reflection;
+using FishNet.Transporting;
+using Geurts.GameForge.God;
+using Geurts.GameForge.Multiplayer.FishNet;
+using NUnit.Framework;
+using UnityEngine;
+using UnityEngine.SceneManagement;
+using UnityEngine.TestTools;
+
+namespace Geurts.GameForge.Multiplayer.Tests
+{
+    /// <summary>Exercises duplicate acknowledgements and scheduler work with four retained bulk messages.</summary>
+    public sealed class MultiplayerBulkAcknowledgementProbe
+    {
+        private const ulong Session = 41001;
+        private const BindingFlags PrivateInstance = BindingFlags.Instance | BindingFlags.NonPublic;
+        private const BindingFlags OutgoingFields = BindingFlags.Instance | BindingFlags.NonPublic;
+
+        /// <summary>Measures the real bulk scheduler with one outstanding fragment per transfer, then releases every queue entry.</summary>
+        /// <returns>The isolated Play Mode operation that owns its prepared manager.</returns>
+        [UnityTest]
+        public IEnumerator DuplicateAcknowledgementsRetainOneOutstandingFragment()
+        {
+            var arguments = Environment.GetCommandLineArgs();
+            Assert.That(Array.IndexOf(arguments, "-geurts-multiplayer-fixture"), Is.GreaterThanOrEqualTo(0));
+            Assert.That(Array.IndexOf(arguments, "-disable-audio"), Is.GreaterThanOrEqualTo(0));
+            if (!SceneManager.GetSceneByName("SCN_BigBang").isLoaded)
+                yield return SceneManager.LoadSceneAsync("SCN_BigBang", LoadSceneMode.Additive);
+            var configuration = Resources.Load<MultiplayerNetworkConfiguration>("GeurtsMultiplayer/DATA_Multiplayer_Qualification");
+            Assert.That(configuration, Is.Not.Null);
+            var manager = configuration.CreateManager(ForgeBootstrap.RequireOwnershipScene(), new MultiplayerSettings(), 12);
+            try
+            {
+                using var connection = new MultiplayerConnection(manager, Session);
+                Assert.That(manager.IsServerStarted || manager.IsClientStarted, Is.False);
+                var receive = (Action<int, MultiplayerDatagram, Channel>)typeof(MultiplayerConnection)
+                    .GetMethod("Receive", PrivateInstance).CreateDelegate(typeof(Action<int, MultiplayerDatagram, Channel>), connection);
+                var wire = new byte[MultiplayerPacketCodec.HeaderBytes + 5];
+                var ack = new byte[5];
+                var payload = new byte[MultiplayerPacketCodec.MaximumMessageBytes];
+                int fragments = (payload.Length + MultiplayerPacketCodec.FragmentBytes - 1) / MultiplayerPacketCodec.FragmentBytes;
+                uint ackSequence = 0;
+                const int messages = 4;
+                for (uint sequence = 1; sequence <= messages; sequence++)
+                {
+                    connection.Send(-1, 2, payload, MULTIPLAYER_LANE.BULK);
+                    for (int fragment = 0; fragment < fragments - 1; fragment++)
+                        Deliver(receive, wire, ack, ++ackSequence, sequence, fragment);
+                    // The first acknowledgement may be repeated before the last distinct fragment.
+                    Deliver(receive, wire, ack, ++ackSequence, sequence, 0);
+                }
+
+                // Hold all missing fragments inside the existing retry window during this CPU-only probe.
+                var queue = (IEnumerable)typeof(MultiplayerConnection).GetField("_bulk", PrivateInstance).GetValue(connection);
+                foreach (object item in queue)
+                {
+                    var lastSent = (double[])item.GetType().GetField("LastSent", OutgoingFields).GetValue(item);
+                    Array.Fill(lastSent, Time.realtimeSinceStartupAsDouble + 20);
+                }
+
+                for (int warmup = 0; warmup < 32; warmup++) connection.Flush();
+                Assert.That(connection.BulkBytes, Is.EqualTo(messages * payload.Length));
+                for (int sample = 0; sample < 7; sample++)
+                {
+                    const int calls = 256;
+                    long start = Stopwatch.GetTimestamp();
+                    for (int count = 0; count < calls; count++) connection.Flush();
+                    long ticks = Stopwatch.GetTimestamp() - start;
+                    TestContext.WriteLine(FormattableString.Invariant($"bulk-scheduler,{sample},{calls},{ticks},{Stopwatch.Frequency}"));
+                }
+                Assert.That(connection.BulkBytes, Is.EqualTo(messages * payload.Length));
+                Assert.That(connection.BulkBytesForPeer(-1), Is.EqualTo(messages * payload.Length));
+                Assert.That(connection.SentBytes, Is.Zero);
+                for (uint sequence = 1; sequence <= messages; sequence++)
+                {
+                    Deliver(receive, wire, ack, ++ackSequence, sequence, fragments - 1);
+                    Deliver(receive, wire, ack, ++ackSequence, sequence, fragments - 1);
+                }
+                connection.Flush();
+                Assert.That(connection.BulkBytes, Is.Zero);
+                Assert.That(connection.BulkBytesForPeer(-1), Is.Zero);
+                Assert.That(connection.ReceivedBytes, Is.EqualTo((long)ackSequence * wire.Length));
+            }
+            finally { UnityEngine.Object.Destroy(manager.gameObject); }
+        }
+
+        /// <summary>Routes a legitimate acknowledgement through the connection's current datagram reader.</summary>
+        /// <param name="receive">The isolated connection's delivery callback.</param>
+        /// <param name="wire">Reusable storage for the framed acknowledgement.</param>
+        /// <param name="payload">Reusable storage containing the acknowledged transfer and fragment.</param>
+        /// <param name="packetSequence">The acknowledgement's own realtime sequence.</param>
+        /// <param name="transfer">The outgoing bulk transfer sequence.</param>
+        /// <param name="fragment">The acknowledged fragment index.</param>
+        private static void Deliver(Action<int, MultiplayerDatagram, Channel> receive, byte[] wire, byte[] payload,
+            uint packetSequence, uint transfer, int fragment)
+        {
+            for (int index = 0; index < 4; index++) payload[index] = (byte)(transfer >> (index * 8));
+            payload[4] = (byte)fragment;
+            int bytes = MultiplayerPacketCodec.Write(wire, MULTIPLAYER_LANE.REALTIME, ushort.MaxValue, Session, packetSequence, payload, 0);
+            receive(-1, new MultiplayerDatagram { Bytes = new ArraySegment<byte>(wire, 0, bytes) }, Channel.Unreliable);
+        }
+    }
+}

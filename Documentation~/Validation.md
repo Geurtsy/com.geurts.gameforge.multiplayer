@@ -4,7 +4,9 @@ The current [machine-readable evidence](AIUsabilityValidation.json) records exac
 
 The hosted release workflow runs `Tools~/Validate-Release.ps1 -CommandmentsSource <validated-source> -RequireUnityEvidence` against a pinned Commandments revision. It checks the committed Unity metadata, the Multiplayer dependency declaration and the exact-source Unity evidence.
 
-Unity 6000.6.10f1 resolves the exact Multiplayer candidate from Git. The 0.7.0 Editor checks compare average-only reads with the previous full-snapshot path. They cover ring wrap, session reset, invalid samples, retained percentiles and the warmed recording allocation check. The Play Mode recipe exercises no-code Host and Join, host loss and restart, invalid configuration and CONTROL delivery during lossy BULK traffic on local Tugboat. The compiler replay restores default diagnostics and treats warnings as errors for the resolved fixture graph.
+Unity 6000.6.10f1 resolves the exact Multiplayer candidate from Git. The bulk fixture checks duplicate acknowledgement handling, queue release and scheduler timing. The Play Mode recipe exercises no-code Host and Join, host loss and restart, invalid configuration and CONTROL delivery during lossy BULK traffic on local Tugboat. The compiler replay restores default diagnostics and treats warnings as errors.
+
+The [0.7.0 RTT evidence](AIUsabilityValidation.0.7.0.json) retains the prior average and percentile checks.
 
 The [0.6.5 reassembly measurement](AIUsabilityValidation.0.6.5.json) records matched receive-path timings with zero and eight incomplete messages. Expiry tests preserve the original deadline when a fragment is repeated, and the Tugboat recipe verifies CONTROL delivery during lossy BULK transfer.
 
@@ -20,7 +22,7 @@ Real Steam on distinct accounts/devices, relay/lobby service behavior, native-pr
 ```json
 {
   "packageId": "com.geurts.gameforge.multiplayer",
-  "packageVersion": "0.7.0",
+  "packageVersion": "0.7.1",
   "dependencies": {
     "com.geurts.gameforge.god": "0.47.0",
     "com.firstgeargames.fishnet": "4.7.2",

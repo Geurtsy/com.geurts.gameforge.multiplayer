@@ -18,7 +18,7 @@ MultiplayerSessionController.Configure supplies typed templates/protocol, sessio
 
 MultiplayerProtocolDefinition.CreateContract captures unique operation numbers, lanes, payload bounds and sender direction. Connections retain an immutable captured table. Games can instead supply MultiplayerProtocolContract directly to MultiplayerSessionRuntime.CreateConnection. Custom message serialization, admission, authoritative spawning and permissions are documented code-required game-policy extensions; ordinary host/join remains no-code. Use FishNet's supported scene objects/RPC/prediction/observer facilities where appropriate rather than inventing game state in this brick.
 
-The existing reusable runtime owns one configured manager and all registered game adapters, callbacks and native leases. Dispose it on leave/disable. CONTROL is reliable; REALTIME is replaceable; BULK has bounded selective fragment repair, retained budgets and deadlines. Frames use the established GGF2/version1 format, 24-byte header, 960-byte fragment cap and 65535-byte logical cap. Protocol validation does not authenticate arbitrary gameplay requests. No bandwidth-saving delay is added to control. Measure latency first, then bandwidth.
+The existing reusable runtime owns one configured manager and all registered game adapters, callbacks and native leases. Dispose it on leave/disable. CONTROL is reliable; REALTIME is replaceable; BULK has bounded selective fragment repair, retained budgets and deadlines. Acknowledgements reduce the remaining fragment count once per fragment. Frames use the established GGF2/version1 format, 24-byte header, 960-byte fragment cap and 65535-byte logical cap. Protocol validation does not authenticate arbitrary gameplay requests. No bandwidth-saving delay is added to control. Measure latency first, then bandwidth.
 
 ## Native Steam and ownership
 
@@ -45,7 +45,7 @@ CreateCanonicalAt is the preferred new asset-authoring API; CreateAt retains its
 ```json
 {
   "packageId": "com.geurts.gameforge.multiplayer",
-  "packageVersion": "0.7.0",
+  "packageVersion": "0.7.1",
   "dependencies": {
     "com.geurts.gameforge.god": "0.47.0",
     "com.firstgeargames.fishnet": "4.7.2",

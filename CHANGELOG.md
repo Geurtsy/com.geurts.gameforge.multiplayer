@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.7.1
+
+- Track outstanding bulk fragments when valid acknowledgements arrive. Duplicate acknowledgements leave the remaining count unchanged.
+
 ## 0.7.0
 
 - Add an average-only latency read and use it for cooperative Diagnostics ping. The full RTT snapshot still reports nearest-rank percentiles.
