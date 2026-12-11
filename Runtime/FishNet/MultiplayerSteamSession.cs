@@ -70,7 +70,7 @@ namespace Geurts.GameForge.Multiplayer.FishNet
             if (failures.Count > 0) throw new AggregateException("Multiplayer Steam cleanup failed.", failures);
         }
 
-        /// <summary>Shares the Steam brick's process attempt marker, preventing double ownership and unsafe retry across reload.</summary>
+        /// <summary>Claims the shared Steam process marker until the Editor shuts its owned session down cleanly.</summary>
         private static IDisposable AcquireGuard()
         {
             if ((Application.platform != RuntimePlatform.WindowsEditor && Application.platform != RuntimePlatform.WindowsPlayer) || IntPtr.Size != 8)
@@ -83,7 +83,9 @@ namespace Geurts.GameForge.Multiplayer.FishNet
             if (Directory.Exists(directory) && (File.GetAttributes(directory) & FileAttributes.ReparsePoint) != 0) throw new IOException("Steam guard storage must be a regular directory.");
             Directory.CreateDirectory(directory);
             string path = Path.Combine(directory, process.Id + "_" + process.StartTime.ToUniversalTime().Ticks + ".attempt");
-            try { return new FileStream(path, FileMode.CreateNew, FileAccess.Write, FileShare.Read); }
+            var sharing = Application.platform == RuntimePlatform.WindowsEditor
+                ? FileShare.Read | FileShare.Delete : FileShare.Read;
+            try { return new FileStream(path, FileMode.CreateNew, FileAccess.Write, sharing); }
             catch (IOException error) { throw new InvalidOperationException("A Steam attempt already belongs to this process. Use a fresh Editor/player process for another native test.", error); }
         }
 
@@ -133,7 +135,14 @@ namespace Geurts.GameForge.Multiplayer.FishNet
             public void Dispose()
             {
                 if (_disposed) return; _disposed = true; Context = null;
-                try { if (_initialized) _shutdown(); }
+                try
+                {
+                    if (!_initialized) return;
+                    _shutdown();
+                    // Retire our marker while its handle is still open and only after a successful native shutdown.
+                    if (Application.platform == RuntimePlatform.WindowsEditor && _guard is FileStream attempt)
+                        File.Delete(attempt.Name);
+                }
                 finally { _initialized = false; _guard?.Dispose(); _guard = null; }
             }
         }

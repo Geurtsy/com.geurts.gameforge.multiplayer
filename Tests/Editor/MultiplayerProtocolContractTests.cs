@@ -137,6 +137,66 @@ namespace Geurts.GameForge.Multiplayer.Tests
             CollectionAssert.AreEqual(new[] { "connection", "shutdown" }, order);
         }
 
+        /// <summary>Two Editor sessions can acquire the same process marker after a clean shutdown.</summary>
+        [Test]
+        public void CleanEditorShutdownAllowsAnotherNativeSession()
+        {
+            if (UnityEngine.Application.platform != UnityEngine.RuntimePlatform.WindowsEditor)
+                Assert.Ignore("This verifies Windows Editor marker ownership.");
+
+            string path = Path.Combine(Path.GetTempPath(), Guid.NewGuid().ToString("N") + ".attempt");
+            try
+            {
+                int starts = 0, stops = 0;
+                using var registry = new Geurts.GameForge.God.ForgeNativeSessionRegistry();
+                for (int cycle = 0; cycle < 2; cycle++)
+                {
+                    using (var multiplayer = Create(registry, () => { starts++; return true; },
+                        () => 480, () => 123, () => { }, () => stops++, () => OpenEditorAttempt(path)))
+                    {
+                        Assert.That(multiplayer.IsNativeOwner, Is.True);
+                        Assert.That(File.Exists(path), Is.True);
+                        Assert.Throws<IOException>(() => OpenEditorAttempt(path));
+                    }
+                    Assert.That(File.Exists(path), Is.False);
+                }
+                Assert.That(starts, Is.EqualTo(2));
+                Assert.That(stops, Is.EqualTo(2));
+            }
+            finally { File.Delete(path); }
+        }
+
+        /// <summary>Only a completed native shutdown may retire the Editor's attempt marker.</summary>
+        [TestCase(false), TestCase(true)]
+        public void FailedStartupOrShutdownKeepsEditorMarker(bool initialized)
+        {
+            if (UnityEngine.Application.platform != UnityEngine.RuntimePlatform.WindowsEditor)
+                Assert.Ignore("This verifies Windows Editor marker ownership.");
+
+            string path = Path.Combine(Path.GetTempPath(), Guid.NewGuid().ToString("N") + ".attempt");
+            try
+            {
+                using var registry = new Geurts.GameForge.God.ForgeNativeSessionRegistry();
+                Func<IDisposable> guard = () => OpenEditorAttempt(path);
+                Action failingShutdown = () => throw new InvalidOperationException("Failed native shutdown.");
+                if (initialized)
+                {
+                    var multiplayer = Create(registry, () => true, () => 480, () => 123, () => { }, failingShutdown, guard);
+                    Assert.Throws<AggregateException>(multiplayer.Dispose);
+                }
+                else
+                    Assert.Throws<InvalidOperationException>(() =>
+                        Create(registry, () => false, () => 480, () => 123, () => { }, failingShutdown, guard));
+                Assert.That(File.Exists(path), Is.True);
+                Assert.Throws<IOException>(() => OpenEditorAttempt(path));
+            }
+            finally { File.Delete(path); }
+        }
+
+        /// <summary>Opens a scratch marker with the same sharing rules as the Windows Editor guard.</summary>
+        private static FileStream OpenEditorAttempt(string path) =>
+            new FileStream(path, FileMode.CreateNew, FileAccess.Write, FileShare.Read | FileShare.Delete);
+
         /// <summary>Failed initialization, mismatched app context and missing account release exactly the resources acquired.</summary>
         [TestCase(false, 480U, 123UL, 0), TestCase(true, 481U, 123UL, 1), TestCase(true, 480U, 0UL, 1)]
         public void FailedNativeContextsUnwindWithoutCallingSteam(bool initialized, uint app, ulong account, int expectedStops)
