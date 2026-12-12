@@ -107,9 +107,9 @@
   "operations": [],
   "validation": {
     "unityVersion": "6000.6.10f1",
-    "scope": "Git-resolved strict Unity Editor compilation, paired bulk scheduler checks and the real local Tugboat Play Mode recipe.",
+    "scope": "Git-resolved strict Unity Editor compilation, ownership guard regressions, the local Tugboat Play Mode recipe and two single-account Steam lobby creations across Play Mode runs in one Windows Editor.",
     "unverified": [
-      "Real native Steam/FishySteamworks account/AppID/device acceptance, overlay and customer distribution; local/injected tests do not establish them.",
+      "Remote Steam/FishySteamworks peers, relay, overlay and customer distribution remain unverified.",
       "Other scripting backends, platforms, editors or rendering features beyond the recorded source/native compilation and focused workflows."
     ]
   }
