@@ -22,7 +22,7 @@ The existing reusable runtime owns one configured manager and all registered gam
 
 ## Native Steam and ownership
 
-Steam mode is part of this same kit and requires an explicit matching AppID/client/account context. Multiplayer borrows God's matching registered native owner or reserves and initializes its own source when the optional Steam brick is absent. Both providers share one initializer, frame pump and shutdown owner. Register dependents with the lease and stop them before shutdown; borrower release does not shut down another owner. Use a fresh process after any native attempt. Native implementation and managed ownership checks do not establish actual Steam P2P/account/overlay behavior.
+Steam mode is part of this same kit and requires an explicit matching AppID/client/account context. Multiplayer borrows God's matching registered native owner or reserves and initializes its own source when the optional Steam brick is absent. Both providers share one initializer, frame pump and shutdown owner. Register dependents with the lease and stop them before shutdown; borrower release does not shut down another owner. On Windows, a clean shutdown of a Multiplayer-owned Steam session releases its Editor process marker. Stop Play Mode, then enter it again to create a fresh session in the same Editor. A failed initialization or shutdown keeps the marker and requires a fresh Editor process. If the Steam brick owns the session, its lifecycle and restart policy still apply. Native implementation and managed ownership checks do not establish actual Steam P2P/account/overlay behavior.
 
 Use distinct accounts/devices when performing real FishySteamworks validation. This is recommended test setup, not a required condition to publish or catalogue the brick. Record unperformed native cases as unverified, never passed. Direct Host/Join takes the host endpoint; the existing MultiplayerSteamLobbies APIs remain separate explicit extensions for discovery/invites. Host migration, automatic replacement-session reconnect and dedicated-server deployment are not promised.
 
@@ -45,7 +45,7 @@ CreateCanonicalAt is the preferred new asset-authoring API; CreateAt retains its
 ```json
 {
   "packageId": "com.geurts.gameforge.multiplayer",
-  "packageVersion": "0.7.1",
+  "packageVersion": "0.7.2",
   "dependencies": {
     "com.geurts.gameforge.god": "0.47.0",
     "com.firstgeargames.fishnet": "4.7.2",

@@ -23,7 +23,7 @@ namespace Geurts.GameForge.Multiplayer
         public string DisplayName => "Geurts Game Forge Multiplayer";
 
         /// <summary>Gets the package version supplied by this implementation.</summary>
-        public string Version => "0.7.1";
+        public string Version => "0.7.2";
 
         /// <summary>Gets the mandatory Geurts Game Forge God dependency.</summary>
         public string[] Dependencies => new[] { BrickHost.GodId };

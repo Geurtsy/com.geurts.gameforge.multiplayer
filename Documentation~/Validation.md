@@ -4,7 +4,7 @@ The current [machine-readable evidence](AIUsabilityValidation.json) records exac
 
 The hosted release workflow runs `Tools~/Validate-Release.ps1 -CommandmentsSource <validated-source> -RequireUnityEvidence` against a pinned Commandments revision. It checks the committed Unity metadata, the Multiplayer dependency declaration and the exact-source Unity evidence.
 
-Unity 6000.6.10f1 resolves the exact Multiplayer candidate from Git. The bulk fixture checks duplicate acknowledgement handling, queue release and scheduler timing. The Play Mode recipe exercises no-code Host and Join, host loss and restart, invalid configuration and CONTROL delivery during lossy BULK traffic on local Tugboat. The compiler replay restores default diagnostics and treats warnings as errors.
+Unity 6000.6.10f1 resolves the exact Multiplayer candidate from Git. The Editor tests verify that clean shutdown releases the attempt marker and failed native startup or shutdown retains it. The Play Mode recipe exercises no-code Host and Join, host loss and restart, invalid configuration and CONTROL delivery during lossy BULK traffic on local Tugboat. The compiler replay restores default diagnostics and treats warnings as errors. In a separate Windows Unity Editor, the real Steam client created a private lobby on App ID 480 in two consecutive Play Mode runs with a domain reload and clean shutdown between them.
 
 The [0.7.0 RTT evidence](AIUsabilityValidation.0.7.0.json) retains the prior average and percentile checks.
 
@@ -16,13 +16,13 @@ The historical [calibrated RTT report](Validation/RttQualification062.json) comp
 
 The [0.6.0 evidence](AIUsabilityValidation.0.6.0.json) retains eight separate-process co-op scenarios and its Windows x64 Mono build. Those scenarios retain their original source, Editor and dependency profile.
 
-Real Steam on distinct accounts/devices, relay/lobby service behavior, native-provider cooperation, customer distribution, IL2CPP and untested targets remain unverified. Local Tugboat or injected native ownership tests do not pass those gates. No visual checks are performed or required.
+The real Steam smoke used one account. Joining from a second account or device, Steam relay and overlay behavior, native-provider cooperation, customer distribution, IL2CPP and other targets remain unverified.
 
 <!-- GEURTS-RELEASE-CONTEXT:BEGIN -->
 ```json
 {
   "packageId": "com.geurts.gameforge.multiplayer",
-  "packageVersion": "0.7.1",
+  "packageVersion": "0.7.2",
   "dependencies": {
     "com.geurts.gameforge.god": "0.47.0",
     "com.firstgeargames.fishnet": "4.7.2",

@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.7.2
+
+- Allow another Windows Editor Steam session after the Multiplayer owner completes a clean shutdown. Preserve the process guard after initialization or shutdown failures.
+
 ## 0.7.1
 
 - Track outstanding bulk fragments when valid acknowledgements arrive. Duplicate acknowledgements leave the remaining count unchanged.
